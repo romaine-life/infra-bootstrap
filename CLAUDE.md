@@ -36,7 +36,7 @@ Tofu outputs → Key Vault → ExternalSecrets Operator → K8s Secrets. No manu
 
 ## Cluster Components
 
-- **AKS** (`infra-aks`) — Free tier, system-mode pool is `system` autoscaled 3-5× Standard_E2bs_v5 (2 vCPU, 16 GiB), Azure CNI Overlay, workload identity. The cluster intentionally runs mixed platform and app workloads in one pool; add a separate pool only for a concrete scheduling boundary such as GPU, spot, isolation, or a high-churn workload class.
+- **AKS** (`infra-aks`) — Free tier, system-mode pool is `system`, pinned at one Standard_B2s_v2 (2 vCPU, 8 GiB) since the 2026-06-21 cost spin-down (`tofu/aks.tf`), Azure CNI Overlay, workload identity. The cluster intentionally runs mixed platform and app workloads in one pool; add a separate pool only for a concrete scheduling boundary such as GPU, spot, isolation, or a high-churn workload class. The one such pool is `chess_trainer` (`tofu/aks-trainer-pool.tf`), a scale-to-zero Standard_D8als_v7 for training jobs.
 - **ACR** (`romainecr`) — Basic SKU, AcrPull for kubelet identity
 - **Envoy Gateway** — Gateway API controller + shared Gateway with HTTP/HTTPS listeners
 - **ExternalDNS** — Azure DNS via workload identity, watches HTTPRoute resources
