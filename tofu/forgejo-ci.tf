@@ -40,6 +40,7 @@ locals {
       "romaine-life-2/pokemon-generator-178" = module.app_org["pokemon-generator"].application_id
       "romaine-life-2/pokosmari-180"         = module.app_org["pokosmari"].application_id
       "romaine-life-2/dungeon-crawler-182"   = module.app_org["dungeon-crawler"].application_id
+      "romaine-life-2/travel-190"            = module.app_org["travel"].application_id
     },
     # nelsong6/openbao and nelsong6/openproject had Actions before that upgrade: their
     # Actions units' config in Forgejo's database reads

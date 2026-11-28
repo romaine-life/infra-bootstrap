@@ -147,9 +147,10 @@ locals {
     "terminal-share",
     "dungeon-crawler",
     "logline",
+    "travel",
   ])
 
-  org_apps      = toset(["ambience", "auth", "bender-world", "chess-tactics", "crenellation", "dungeon-crawler", "eight-queens", "fzt", "fzt-automate", "fzt-browser", "fzt-desktop", "fzt-picker", "fzt-terminal", "glimmung", "house-hunt", "kill-me", "lights", "llm-explorer", "logline", "macrocraft", "mcp-argocd", "mcp-auth", "mcp-azure-personal", "mcp-grafana", "mcp-github", "mcp-glimmung", "mcp-k8s", "mcp-tank-operator", "my-homepage", "platform-mcp", "pokemon-generator", "pokosmari", "spirelens", "tank-operator", "terminal-share"])
+  org_apps      = toset(["ambience", "auth", "bender-world", "chess-tactics", "crenellation", "dungeon-crawler", "eight-queens", "fzt", "fzt-automate", "fzt-browser", "fzt-desktop", "fzt-picker", "fzt-terminal", "glimmung", "house-hunt", "kill-me", "lights", "llm-explorer", "logline", "macrocraft", "mcp-argocd", "mcp-auth", "mcp-azure-personal", "mcp-grafana", "mcp-github", "mcp-glimmung", "mcp-k8s", "mcp-tank-operator", "my-homepage", "platform-mcp", "pokemon-generator", "pokosmari", "spirelens", "tank-operator", "terminal-share", "travel"])
   personal_apps = setsubtract(local.app_names, local.org_apps)
 
   app_service_principal_object_ids = merge(
@@ -162,7 +163,7 @@ locals {
   # Apps deployed on AKS — gives the app SP AcrPush on romainecr (for CI to
   # push images). Expand as each app migrates off the shared api onto its
   # own K8s Deployment.
-  k8s_apps = toset(["ambience", "auth", "chess-tactics", "crenellation", "dungeon-crawler", "house-hunt", "kill-me", "my-homepage", "llm-explorer", "tank-operator", "glimmung", "mcp-argocd", "mcp-auth", "mcp-azure-personal", "mcp-grafana", "mcp-github", "mcp-glimmung", "mcp-k8s", "mcp-tank-operator", "pokemon-generator", "pokosmari", "terminal-share"])
+  k8s_apps = toset(["ambience", "auth", "chess-tactics", "crenellation", "dungeon-crawler", "house-hunt", "kill-me", "my-homepage", "llm-explorer", "tank-operator", "glimmung", "mcp-argocd", "mcp-auth", "mcp-azure-personal", "mcp-grafana", "mcp-github", "mcp-glimmung", "mcp-k8s", "mcp-tank-operator", "pokemon-generator", "pokosmari", "terminal-share", "travel"])
 
   # Subset of k8s_apps whose pods federate to infra-shared-identity via
   # `system:serviceaccount:<app>:infra-shared`. Empty: every app has
@@ -182,7 +183,7 @@ locals {
   app_default_branch = {
     "fzt" = "main"
   }
-  private_apps    = toset(["dungeon-crawler", "lights"])
+  private_apps    = toset(["dungeon-crawler", "lights", "travel"])
   auto_merge_apps = toset(["ambience"])
   app_topics = {
     "fzt-desktop"        = ["fzt-downstream"]
