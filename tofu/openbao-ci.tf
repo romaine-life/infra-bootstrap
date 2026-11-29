@@ -52,6 +52,10 @@ locals {
     "romaine-kv/home-cluster-acme"         = data.azurerm_key_vault.main.id
     "ng6-auth/openbao-oidc-client-secret"  = data.azurerm_key_vault.auth.id
     "ng6-auth/openproject-machine-clients" = data.azurerm_key_vault.auth.id
+    # The at-terminal signing certificate and its password (AHT-229): the store copies
+    # them for the home PCs, which sign their local builds with it as a release is signed.
+    "romaine-kv/at-terminal-signing-pfx"      = data.azurerm_key_vault.main.id
+    "romaine-kv/at-terminal-signing-password" = data.azurerm_key_vault.main.id
   }
 }
 
