@@ -3,13 +3,6 @@
 gateway-helm:
   config:
     envoyGateway:
-      # Enable the experimental XListenerSet API so apps can declare their
-      # own HTTPS listeners in their own namespaces and attach to the shared
-      # `main` Gateway cross-namespace. Without this flag the controller
-      # ignores XListenerSet resources.
-      gatewayAPI:
-        enabled:
-          - XListenerSet
       # Enable the Backend extension API so Gateway routes can target external
       # FQDN destinations (e.g. api.github.com) via Backend resources. The
       # locked-down implementation-agent egress path uses a TLSRoute (SNI

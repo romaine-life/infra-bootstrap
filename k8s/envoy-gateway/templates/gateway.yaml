@@ -1,8 +1,9 @@
 # Shared Gateway. Platform-team-owned: controls port/protocol exposure and
 # which namespaces may contribute listeners. Apps do NOT add listeners here —
-# each app defines its own XListenerSet in its own namespace (experimental
-# Gateway API feature, gateway.networking.x-k8s.io/v1alpha1) that attaches
-# to this Gateway cross-namespace.
+# each app defines its own ListenerSet in its own namespace (standard Gateway
+# API, gateway.networking.k8s.io/v1, which Envoy Gateway v1.8+ watches
+# whenever its CRD is installed) that attaches to this Gateway cross-namespace
+# through allowedListeners below.
 #
 # The port-80 HTTP listener stays on this Gateway because cert-manager's
 # letsencrypt-prod ClusterIssuer solves HTTP-01 challenges via a temporary
