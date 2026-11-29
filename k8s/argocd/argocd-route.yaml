@@ -1,10 +1,8 @@
 # HTTPRoute for the ArgoCD UI. Dual parentRef:
-#   - XListenerSet (app-owned HTTPS listener on 443, with cert)
+#   - ListenerSet (app-owned HTTPS listener on 443, with cert)
 #   - Gateway main (platform HTTP listener on 80 — also the source ExternalDNS
-#     reads to create the A record; ExternalDNS v0.20 doesn't yet follow
-#     XListenerSet parents, tracked by external-dns#5694)
-#   - ListenerSet (the same listener, which Envoy Gateway v1.8+ reads in place of
-#     XListenerSet; AUT-13)
+#     reads to create the A record; ExternalDNS v0.20 doesn't follow
+#     ListenerSet parents)
 # Auth handled by ArgoCD's native OIDC, direct to auth.romaine.life (no Dex).
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -19,9 +17,6 @@ spec:
       kind: Gateway
       name: main
       namespace: envoy-gateway-system
-    - group: gateway.networking.x-k8s.io
-      kind: XListenerSet
-      name: argocd
     - group: gateway.networking.k8s.io
       kind: ListenerSet
       name: argocd

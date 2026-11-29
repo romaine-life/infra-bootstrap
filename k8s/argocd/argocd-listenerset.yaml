@@ -1,7 +1,6 @@
-# Argo CD's HTTPS listener as a standard ListenerSet, beside the XListenerSet that serves
-# it today (AUT-13). Envoy Gateway v1.7.2 reads only XListenerSet and v1.8+ only
-# ListenerSet, so both carry it until the gateway's upgrade, after which the XListenerSet
-# is removed.
+# ArgoCD's HTTPS listener. Attaches to the shared `main` Gateway in
+# envoy-gateway-system via a cross-namespace ListenerSet (standard Gateway API,
+# gateway.networking.k8s.io/v1). Same pattern the app namespaces use.
 apiVersion: gateway.networking.k8s.io/v1
 kind: ListenerSet
 metadata:
