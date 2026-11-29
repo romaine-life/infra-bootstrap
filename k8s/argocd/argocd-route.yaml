@@ -21,7 +21,13 @@ spec:
       kind: ListenerSet
       name: argocd
   rules:
-    - backendRefs:
+    # No request timeout: Argo CD's /api/v1/stream/* answers nothing until an app
+    # changes, and Envoy's default 15s cut a quiet stream off with a 504 (strip-owner's
+    # watch, AUT-13). "0s" turns it off, as ambience's and chess-tactics' routes do.
+    - timeouts:
+        request: "0s"
+        backendRequest: "0s"
+      backendRefs:
         - group: ""
           kind: Service
           name: argocd-server
