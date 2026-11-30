@@ -11,7 +11,7 @@ Two layers:
 
 ### Kubernetes Layout
 
-```
+```text
 k8s/
   apps/              # ArgoCD Application manifests (one per component)
   argocd/            # Kustomize: Helm chart + ArgoCD-specific resources (cert, route, reference grant)
