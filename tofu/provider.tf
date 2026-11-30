@@ -25,6 +25,13 @@ terraform {
     external = {
       source = "hashicorp/external"
     }
+    # argocd.tf: Argo CD's install and root app on infra-aks.
+    helm = {
+      source = "hashicorp/helm"
+    }
+    kubernetes = {
+      source = "hashicorp/kubernetes"
+    }
   }
   backend "azurerm" {
     resource_group_name  = "infra"
