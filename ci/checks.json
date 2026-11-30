@@ -1,0 +1,3 @@
+{
+  "nats-chart": {"run": ["node", "scripts/check-nats-chart.mjs"], "platform": "linux"}
+}

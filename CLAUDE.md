@@ -31,7 +31,7 @@ Tofu outputs → Key Vault → ExternalSecrets Operator → K8s Secrets. No manu
 
 ### Bootstrap
 
-`tofu/argocd.tf` installs ArgoCD once on `infra-aks`, with the chart and values ArgoCD then self-manages from (`k8s/argocd`), and never changes or uninstalls that release afterwards; it also keeps the Docker Hub registry secret (from `romaine-kv`) and the root app, the app of apps over `k8s/apps/`, which ArgoCD doesn't manage itself. After that, ArgoCD owns everything. `.forgejo/workflows/checks.yaml` keeps the file conventions and the NATS chart guard; providers come from the tofu suite's shared set (pipeline-templates `suites/tofu/providers`).
+`tofu/argocd.tf` installs ArgoCD once on `infra-aks`, with the chart and values ArgoCD then self-manages from (`k8s/argocd`), and never changes or uninstalls that release afterwards; it also keeps the Docker Hub registry secret (from `romaine-kv`) and the root app, the app of apps over `k8s/apps/`, which ArgoCD doesn't manage itself. After that, ArgoCD owns everything. `.forgejo/workflows/checks.yaml` keeps the file conventions, the NATS chart guard is a declared check (`ci/checks.json`); providers come from the tofu suite's shared set (pipeline-templates `suites/tofu/providers`).
 
 ## Cluster Components
 

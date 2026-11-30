@@ -1,9 +1,10 @@
 name: Checks
 
-# The checks no suite runs here: this repository's file conventions (a trailing newline,
+# The check no suite runs here yet: this repository's file conventions (a trailing newline,
 # .yaml rather than .yml, no underscores in names but where a format expects them), which
-# read every tracked file and so run on every change; and the NATS chart guard. The tofu
-# suite formats, validates and plans tofu/ (pipeline-templates fleet.json).
+# read every tracked file and so run on every change; the default suite takes it over
+# (PIPT-85). The NATS chart guard is a declared check (ci/checks.json), and the tofu suite
+# formats, validates and plans tofu/ (pipeline-templates fleet.json).
 
 on:
   pull_request:
@@ -22,7 +23,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
           persist-credentials: false
       - name: Every tracked file follows the conventions
         run: |
@@ -37,12 +37,3 @@ jobs:
               if '_' in file and not re.search(r'PULL_REQUEST_TEMPLATE|ISSUE_TEMPLATE|\.(md|js|py|webp|png|jpe?g|gif|svg|ico|txt)$', file):
                   raise SystemExit(f'Underscore in filename: {file}')
           PY
-      - id: diff
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
-        run: |
-          files=$(git diff --name-only "$BASE...HEAD")
-          if grep -qE '^k8s/nats/|^scripts/check-nats-chart\.mjs$|^\.forgejo/workflows/checks\.yaml$' <<< "$files"; then echo nats=true >> "$GITHUB_OUTPUT"; fi
-      - name: The NATS chart keeps its hardening
-        if: steps.diff.outputs.nats == 'true'
-        run: node scripts/check-nats-chart.mjs
