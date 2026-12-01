@@ -272,6 +272,12 @@ resource "forgejo_collaborator" "bump_pusher" {
   repository_id = data.forgejo_repository.listed[each.key].id
   user          = local.forgejo_bump_pusher
   permission    = "write"
+
+  # Forgejo reads a site administrator's permission back as owner, whatever the grant says, so
+  # the grant is what's kept: what matters is the access of its own the whitelist needs.
+  lifecycle {
+    ignore_changes = [permission]
+  }
 }
 
 # A go suite repository's default branch: protected as listed's are, and pushed to by
