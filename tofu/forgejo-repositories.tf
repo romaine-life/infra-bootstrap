@@ -8,7 +8,8 @@
 # on Forgejo is taken off by the next apply. Its default branch, once it has a commit, requires
 # its pull requests to pass every suite it runs: the default suite and each
 # ci-<suite> topic's, as one glob per suite over its pull-request statuses, so renaming a suite's
-# job needs no change here. An empty repository is protected once its first commit is pushed,
+# job needs no change here. An entry's checks are more status contexts its default branch requires
+# beside its suites': its own workflows' (pipeline-templates' "CI / ..."). An empty repository is protected once its first commit is pushed,
 # since a protected one could never take it. archived = true archives the repository; taking it
 # out unarchives it.
 #
@@ -126,6 +127,7 @@ locals {
     "romaine-life/ozzy-mari-extravaganza"         = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/pcloud-backup"                  = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/phone"                          = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
+    "romaine-life/pipeline-templates"             = { topics = ["ci-release", "release-module"], checks = ["CI / * (pull_request)"] }
     "romaine-life/pokemon-generator"              = { topics = ["ci-cluster-service", "ci-go", "ci-web-app", "web-image"] }
     "romaine-life/pokosmari"                      = { topics = ["ci-cluster-service", "ci-go", "ci-web-app", "web-image"] }
     "romaine-life/power-lines-gba"                = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-gba"] }
@@ -216,7 +218,7 @@ resource "forgejo_branch_protection" "listed" {
   branch_name           = data.forgejo_repository.listed[each.key].default_branch
   enable_push           = false
   enable_status_check   = true
-  status_check_contexts = [for suite in concat(["default"], each.value) : "Suite ${suite} / * (pull_request)"]
+  status_check_contexts = concat([for suite in concat(["default"], each.value) : "Suite ${suite} / * (pull_request)"], try(local.forgejo_repositories[each.key].checks, []))
 
   # The list decides which suites a pull request must pass. A new rule also refuses pushes, as
   # Fleet made them; after that, whether pushes are taken (romaine-life/at takes fzt-frontend's
@@ -437,4 +439,16 @@ import {
   for_each = local.forgejo_adopted_archived
   to       = forgejo_repository_archive.listed[each.key]
   id       = each.key
+}
+
+# pipeline-templates joined the list with a protection rule and topics of its own, which tofu
+# adopts (MQ-9). Its own CI (.forgejo/workflows/ci.yml, "CI / ...") stays required beside its
+# suites, through its entry's checks.
+import {
+  to = forgejo_branch_protection.listed["romaine-life/pipeline-templates"]
+  id = "romaine-life/pipeline-templates/main"
+}
+import {
+  to = forgejo_repository_topics.listed["romaine-life/pipeline-templates"]
+  id = "romaine-life/pipeline-templates"
 }
