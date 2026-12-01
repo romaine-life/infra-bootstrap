@@ -8,10 +8,12 @@
 # on Forgejo is taken off by the next apply. Its default branch, once it has a commit, requires
 # its pull requests to pass every suite it runs: the default suite and each
 # ci-<suite> topic's, as one glob per suite over its pull-request statuses, so renaming a suite's
-# job needs no change here. An entry's checks are more status contexts its default branch requires
-# beside its suites': its own workflows' (pipeline-templates' "CI / ..."). An empty repository is protected once its first commit is pushed,
-# since a protected one could never take it. archived = true archives the repository; taking it
-# out unarchives it.
+# job needs no change here. An entry's checks are more status contexts its default branch
+# requires beside its suites': its own workflows' (pipeline-templates' "CI / ..."). A go suite
+# repository's default branch takes pushes from merge-queue alone, which writes its dependency
+# bumps there (MQ-8). An empty repository is protected once its first commit is pushed, since a
+# protected one could never take it. archived = true archives the repository; taking it out
+# unarchives it.
 #
 # Signed in by this job's own token (forgejo-variables.tf).
 
@@ -201,7 +203,7 @@ resource "forgejo_repository_archive" "listed" {
 
   # Forgejo freezes an archived repository's branch protection (it refuses a change with 423),
   # so protection is set before the repository is archived. Topics can change either way.
-  depends_on = [forgejo_branch_protection.listed]
+  depends_on = [forgejo_branch_protection.listed, forgejo_branch_protection.bumped]
 }
 
 locals {
@@ -210,10 +212,16 @@ locals {
     for name, suites in local.forgejo_suites : name => suites
     if length(suites) > 0 && !data.forgejo_repository.listed[name].empty
   }
+
+  # merge-queue writes each user's go.mod and go.sum bump straight onto its default branch once
+  # a library it tested them with lands (MQ-8, RLMQ-6), so a go suite repository's branch takes
+  # pushes from merge-queue's Forgejo user alone (forgejo_branch_protection.bumped).
+  forgejo_bump_pusher = "merge-queue"
+  forgejo_bumped      = { for name, suites in local.forgejo_protected : name => suites if contains(suites, "go") }
 }
 
 resource "forgejo_branch_protection" "listed" {
-  for_each              = local.forgejo_protected
+  for_each              = { for name, suites in local.forgejo_protected : name => suites if !contains(suites, "go") }
   repository_id         = data.forgejo_repository.listed[each.key].id
   branch_name           = data.forgejo_repository.listed[each.key].default_branch
   enable_push           = false
@@ -223,7 +231,9 @@ resource "forgejo_branch_protection" "listed" {
   # The list decides which suites a pull request must pass. A new rule also refuses pushes, as
   # Fleet made them; after that, whether pushes are taken (romaine-life/at takes fzt-frontend's
   # menu edits straight to main) and the other rules (rejected reviews, an outdated branch, who
-  # may push) stay as each repository has them.
+  # may push) stay as each repository has them. A go suite repository's rule is bumped's below:
+  # one that gains or loses the go suite moves between the two with a moved block, or the apply
+  # deletes its rule and creates it again.
   lifecycle {
     ignore_changes = [
       enable_push,
@@ -237,6 +247,42 @@ resource "forgejo_branch_protection" "listed" {
       push_whitelist_usernames,
       push_whitelist_teams,
       push_whitelist_deploy_keys,
+      enable_merge_whitelist,
+      merge_whitelist_usernames,
+      merge_whitelist_teams,
+      enable_approvals_whitelist,
+      approvals_whitelist_usernames,
+      approvals_whitelist_teams,
+      protected_file_patterns,
+      unprotected_file_patterns,
+    ]
+  }
+}
+
+# A go suite repository's default branch: protected as listed's are, and pushed to by
+# merge-queue alone, which writes the bumps there. Who may push is the list's here, so a push
+# setting made by hand on Forgejo is undone by the next apply; the other rules stay as each
+# repository has them.
+resource "forgejo_branch_protection" "bumped" {
+  for_each                   = local.forgejo_bumped
+  repository_id              = data.forgejo_repository.listed[each.key].id
+  branch_name                = data.forgejo_repository.listed[each.key].default_branch
+  enable_push                = true
+  enable_push_whitelist      = true
+  push_whitelist_usernames   = [local.forgejo_bump_pusher]
+  push_whitelist_teams       = []
+  push_whitelist_deploy_keys = false
+  enable_status_check        = true
+  status_check_contexts      = concat([for suite in concat(["default"], each.value) : "Suite ${suite} / * (pull_request)"], try(local.forgejo_repositories[each.key].checks, []))
+
+  lifecycle {
+    ignore_changes = [
+      block_on_rejected_reviews,
+      block_on_outdated_branch,
+      block_on_official_review_requests,
+      dismiss_stale_approvals,
+      required_approvals,
+      require_signed_commits,
       enable_merge_whitelist,
       merge_whitelist_usernames,
       merge_whitelist_teams,
@@ -424,8 +470,14 @@ locals {
 }
 
 import {
-  for_each = { for name in local.forgejo_adopted : name => name if length(local.forgejo_suites[name]) > 0 }
+  for_each = { for name in local.forgejo_adopted : name => name if length(local.forgejo_suites[name]) > 0 && !contains(local.forgejo_suites[name], "go") }
   to       = forgejo_branch_protection.listed[each.key]
+  id       = "${each.key}/${contains(local.forgejo_adopted_master, each.key) ? "master" : "main"}"
+}
+
+import {
+  for_each = { for name in local.forgejo_adopted : name => name if contains(local.forgejo_suites[name], "go") }
+  to       = forgejo_branch_protection.bumped[each.key]
   id       = "${each.key}/${contains(local.forgejo_adopted_master, each.key) ? "master" : "main"}"
 }
 
@@ -451,4 +503,465 @@ import {
 import {
   to = forgejo_repository_topics.listed["romaine-life/pipeline-templates"]
   id = "romaine-life/pipeline-templates"
+}
+
+# The go suite repositories' rules, listed's until merge-queue was let push to them (MQ-8).
+moved {
+  from = forgejo_branch_protection.listed["nelsong6/avatar-pack"]
+  to   = forgejo_branch_protection.bumped["nelsong6/avatar-pack"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["nelsong6/avatars"]
+  to   = forgejo_branch_protection.bumped["nelsong6/avatars"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["nelsong6/home-hub"]
+  to   = forgejo_branch_protection.bumped["nelsong6/home-hub"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["nelsong6/session-index"]
+  to   = forgejo_branch_protection.bumped["nelsong6/session-index"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/agent-guidance"]
+  to   = forgejo_branch_protection.bumped["romaine-life/agent-guidance"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/alertstate"]
+  to   = forgejo_branch_protection.bumped["romaine-life/alertstate"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/ambience"]
+  to   = forgejo_branch_protection.bumped["romaine-life/ambience"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/at-claude"]
+  to   = forgejo_branch_protection.bumped["romaine-life/at-claude"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/at-update"]
+  to   = forgejo_branch_protection.bumped["romaine-life/at-update"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/attend"]
+  to   = forgejo_branch_protection.bumped["romaine-life/attend"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/auth"]
+  to   = forgejo_branch_protection.bumped["romaine-life/auth"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/authenticode"]
+  to   = forgejo_branch_protection.bumped["romaine-life/authenticode"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/browser-test"]
+  to   = forgejo_branch_protection.bumped["romaine-life/browser-test"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/buildinfo"]
+  to   = forgejo_branch_protection.bumped["romaine-life/buildinfo"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/chrome-tab"]
+  to   = forgejo_branch_protection.bumped["romaine-life/chrome-tab"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/claude-pane"]
+  to   = forgejo_branch_protection.bumped["romaine-life/claude-pane"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/claude-transcripts"]
+  to   = forgejo_branch_protection.bumped["romaine-life/claude-transcripts"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/claudeplugin"]
+  to   = forgejo_branch_protection.bumped["romaine-life/claudeplugin"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/cluster"]
+  to   = forgejo_branch_protection.bumped["romaine-life/cluster"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/codexguidance"]
+  to   = forgejo_branch_protection.bumped["romaine-life/codexguidance"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/composer"]
+  to   = forgejo_branch_protection.bumped["romaine-life/composer"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/cursor-record"]
+  to   = forgejo_branch_protection.bumped["romaine-life/cursor-record"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/dungeon-crawler"]
+  to   = forgejo_branch_protection.bumped["romaine-life/dungeon-crawler"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/event-logs"]
+  to   = forgejo_branch_protection.bumped["romaine-life/event-logs"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/eventlogs"]
+  to   = forgejo_branch_protection.bumped["romaine-life/eventlogs"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/feed"]
+  to   = forgejo_branch_protection.bumped["romaine-life/feed"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/feed-client"]
+  to   = forgejo_branch_protection.bumped["romaine-life/feed-client"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/forgejo-api"]
+  to   = forgejo_branch_protection.bumped["romaine-life/forgejo-api"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/forgejo-management"]
+  to   = forgejo_branch_protection.bumped["romaine-life/forgejo-management"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/forgejo-sync"]
+  to   = forgejo_branch_protection.bumped["romaine-life/forgejo-sync"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/fzt"]
+  to   = forgejo_branch_protection.bumped["romaine-life/fzt"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/fzt-automate"]
+  to   = forgejo_branch_protection.bumped["romaine-life/fzt-automate"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/fzt-browser"]
+  to   = forgejo_branch_protection.bumped["romaine-life/fzt-browser"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/fzt-emoji"]
+  to   = forgejo_branch_protection.bumped["romaine-life/fzt-emoji"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/fzt-frontend"]
+  to   = forgejo_branch_protection.bumped["romaine-life/fzt-frontend"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/fzt-picker"]
+  to   = forgejo_branch_protection.bumped["romaine-life/fzt-picker"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/fzt-terminal"]
+  to   = forgejo_branch_protection.bumped["romaine-life/fzt-terminal"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/guitar-tabs"]
+  to   = forgejo_branch_protection.bumped["romaine-life/guitar-tabs"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/gvoice-tui"]
+  to   = forgejo_branch_protection.bumped["romaine-life/gvoice-tui"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/home-sync"]
+  to   = forgejo_branch_protection.bumped["romaine-life/home-sync"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/homesvc"]
+  to   = forgejo_branch_protection.bumped["romaine-life/homesvc"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/ics-to-gcal"]
+  to   = forgejo_branch_protection.bumped["romaine-life/ics-to-gcal"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/log-ship"]
+  to   = forgejo_branch_protection.bumped["romaine-life/log-ship"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/logline"]
+  to   = forgejo_branch_protection.bumped["romaine-life/logline"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/logline-cli"]
+  to   = forgejo_branch_protection.bumped["romaine-life/logline-cli"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/logship"]
+  to   = forgejo_branch_protection.bumped["romaine-life/logship"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/magnet-open"]
+  to   = forgejo_branch_protection.bumped["romaine-life/magnet-open"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/menu-save"]
+  to   = forgejo_branch_protection.bumped["romaine-life/menu-save"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/merge-queue"]
+  to   = forgejo_branch_protection.bumped["romaine-life/merge-queue"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/nas"]
+  to   = forgejo_branch_protection.bumped["romaine-life/nas"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/nas-admin"]
+  to   = forgejo_branch_protection.bumped["romaine-life/nas-admin"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/nascred"]
+  to   = forgejo_branch_protection.bumped["romaine-life/nascred"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/netclient"]
+  to   = forgejo_branch_protection.bumped["romaine-life/netclient"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/netfs"]
+  to   = forgejo_branch_protection.bumped["romaine-life/netfs"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/one-copy"]
+  to   = forgejo_branch_protection.bumped["romaine-life/one-copy"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/owner-guard"]
+  to   = forgejo_branch_protection.bumped["romaine-life/owner-guard"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/ownsettings"]
+  to   = forgejo_branch_protection.bumped["romaine-life/ownsettings"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/ozzy-mari-extravaganza"]
+  to   = forgejo_branch_protection.bumped["romaine-life/ozzy-mari-extravaganza"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/pcloud-backup"]
+  to   = forgejo_branch_protection.bumped["romaine-life/pcloud-backup"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/phone"]
+  to   = forgejo_branch_protection.bumped["romaine-life/phone"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/pokemon-generator"]
+  to   = forgejo_branch_protection.bumped["romaine-life/pokemon-generator"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/pokosmari"]
+  to   = forgejo_branch_protection.bumped["romaine-life/pokosmari"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/pr"]
+  to   = forgejo_branch_protection.bumped["romaine-life/pr"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/preview"]
+  to   = forgejo_branch_protection.bumped["romaine-life/preview"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/prompt-links"]
+  to   = forgejo_branch_protection.bumped["romaine-life/prompt-links"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/pull-request"]
+  to   = forgejo_branch_protection.bumped["romaine-life/pull-request"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/recorder"]
+  to   = forgejo_branch_protection.bumped["romaine-life/recorder"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/repo-read"]
+  to   = forgejo_branch_protection.bumped["romaine-life/repo-read"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/router"]
+  to   = forgejo_branch_protection.bumped["romaine-life/router"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/routerfw"]
+  to   = forgejo_branch_protection.bumped["romaine-life/routerfw"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/search"]
+  to   = forgejo_branch_protection.bumped["romaine-life/search"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/sessionnote"]
+  to   = forgejo_branch_protection.bumped["romaine-life/sessionnote"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/sign-build"]
+  to   = forgejo_branch_protection.bumped["romaine-life/sign-build"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/spawn"]
+  to   = forgejo_branch_protection.bumped["romaine-life/spawn"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/spirelens"]
+  to   = forgejo_branch_protection.bumped["romaine-life/spirelens"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/strip"]
+  to   = forgejo_branch_protection.bumped["romaine-life/strip"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/strip-owner"]
+  to   = forgejo_branch_protection.bumped["romaine-life/strip-owner"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/strip-protocol"]
+  to   = forgejo_branch_protection.bumped["romaine-life/strip-protocol"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/strip-store"]
+  to   = forgejo_branch_protection.bumped["romaine-life/strip-store"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/term-share"]
+  to   = forgejo_branch_protection.bumped["romaine-life/term-share"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/termconsole"]
+  to   = forgejo_branch_protection.bumped["romaine-life/termconsole"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/terminal-share"]
+  to   = forgejo_branch_protection.bumped["romaine-life/terminal-share"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/terraform-provider-forgejo"]
+  to   = forgejo_branch_protection.bumped["romaine-life/terraform-provider-forgejo"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/terraform-provider-openproject"]
+  to   = forgejo_branch_protection.bumped["romaine-life/terraform-provider-openproject"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/tmux-preview"]
+  to   = forgejo_branch_protection.bumped["romaine-life/tmux-preview"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/tmux-strip"]
+  to   = forgejo_branch_protection.bumped["romaine-life/tmux-strip"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/tmux-throwaway"]
+  to   = forgejo_branch_protection.bumped["romaine-life/tmux-throwaway"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/transcript"]
+  to   = forgejo_branch_protection.bumped["romaine-life/transcript"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/where-nelson"]
+  to   = forgejo_branch_protection.bumped["romaine-life/where-nelson"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/window-shot"]
+  to   = forgejo_branch_protection.bumped["romaine-life/window-shot"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/work-item-management"]
+  to   = forgejo_branch_protection.bumped["romaine-life/work-item-management"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/worktree"]
+  to   = forgejo_branch_protection.bumped["romaine-life/worktree"]
 }
