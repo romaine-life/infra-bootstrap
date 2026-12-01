@@ -6,7 +6,7 @@ Root infrastructure repo. Creates shared Azure resources (tofu) and manages the 
 
 Two layers:
 
-- **`tofu/`** — OpenTofu run by pipeline-templates' tofu suite (its `fleet.json` entry). Creates AKS cluster, VNet, ACR, DNS zone, Cosmos DB, App Configuration, Key Vault references, managed identity, federated credentials, Entra app registrations. Plan on PR, apply on push to main.
+- **`tofu/`** — OpenTofu run by pipeline-templates' tofu suite (its `ci-tofu` topic, which `tofu/forgejo-repositories.tf` sets). Creates AKS cluster, VNet, ACR, DNS zone, Cosmos DB, App Configuration, Key Vault references, managed identity, federated credentials, Entra app registrations. Plan on PR, apply on push to main.
 - **`k8s/`** — Kubernetes manifests managed by ArgoCD. Everything deployed to the cluster lives here. ArgoCD auto-syncs from git.
 
 ### Kubernetes Layout

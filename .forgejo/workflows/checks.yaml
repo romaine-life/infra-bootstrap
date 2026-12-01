@@ -3,7 +3,7 @@ name: Checks
 # The checks no suite runs here: this repository's file conventions (a trailing newline,
 # .yaml rather than .yml, no underscores in names but where a format expects them), which
 # read every tracked file and so run on every change; and the NATS chart guard. The tofu
-# suite formats, validates and plans tofu/ (pipeline-templates fleet.json).
+# suite formats, validates and plans tofu/ (its ci-tofu topic, tofu/forgejo-repositories.tf).
 
 on:
   pull_request:
