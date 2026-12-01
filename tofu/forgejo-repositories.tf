@@ -36,7 +36,7 @@ locals {
     "nelsong6/journal-politics"                   = { topics = ["ci-docs", "release-source"] }
     "nelsong6/journal-psychology-philosophy"      = { topics = ["ci-docs", "release-source"] }
     "nelsong6/journal-technology-philosophy"      = { topics = ["ci-docs"] }
-    "nelsong6/lights-phone"                       = { topics = ["ci-release", "release-external"] }
+    "nelsong6/lights-phone"                       = { topics = ["ci-android", "ci-release", "release-android"] }
     "nelsong6/looper"                             = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "nelsong6/music-core"                         = { topics = ["ci-release", "ci-rust", "release-external", "rust-test-windows"] }
     "nelsong6/nas-backup"                         = { topics = ["ci-python", "nas"] }
@@ -44,11 +44,11 @@ locals {
     "nelsong6/openbao"                            = { topics = ["ci-cluster-service", "ci-tofu"] }
     "nelsong6/openproject"                        = { topics = ["ci-cluster-service", "ci-tofu", "cluster-image", "service-postgres"] }
     "nelsong6/pcloud-sync"                        = { topics = ["ci-python", "nas"] }
-    "nelsong6/phone-helper"                       = { topics = ["ci-release", "release-external"] }
+    "nelsong6/phone-helper"                       = { topics = ["ci-android", "ci-release", "release-android"] }
     "nelsong6/session-index"                      = { topics = ["ci-cluster-service", "ci-go", "cluster-image", "service-manticore"] }
     "nelsong6/sf6-nelson-lab"                     = { topics = ["ci-python"] }
     "nelsong6/shows"                              = { topics = ["ci-powershell", "ci-release", "ci-rust", "release-archive", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
-    "nelsong6/shows-phone"                        = { topics = ["ci-release", "release-external"] }
+    "nelsong6/shows-phone"                        = { topics = ["ci-android", "ci-release", "release-android"] }
     "nelsong6/shows-remote"                       = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-linux", "rust-test-windows"] }
     "nelsong6/spotify-player"                     = { topics = ["app", "ci-cluster-service", "ci-release", "ci-rust", "cluster-image", "release-rust", "release-source-list", "rust-build-linux-amd64", "rust-build-windows-amd64", "rust-machete", "rust-test-windows", "rust-typos", "version-from-manifest"] }
     "nelsong6/torrent"                            = { topics = ["ci-cluster-service", "cluster-image"] }
