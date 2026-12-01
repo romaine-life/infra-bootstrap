@@ -14,7 +14,6 @@ locals {
     "ambience",
     "auth",
     "chess-tactics",
-    "crenellation",
     "eight-queens",
     "fzt-browser",
     "kill-me",

@@ -116,7 +116,6 @@ locals {
     "auth",
     "bender-world",
     "chess-tactics",
-    "crenellation",
     "spirelens",
     "eight-queens",
     "fzt",
@@ -150,7 +149,7 @@ locals {
     "travel",
   ])
 
-  org_apps      = toset(["ambience", "auth", "bender-world", "chess-tactics", "crenellation", "dungeon-crawler", "eight-queens", "fzt", "fzt-automate", "fzt-browser", "fzt-desktop", "fzt-picker", "fzt-terminal", "glimmung", "house-hunt", "kill-me", "lights", "llm-explorer", "logline", "macrocraft", "mcp-argocd", "mcp-auth", "mcp-azure-personal", "mcp-grafana", "mcp-github", "mcp-glimmung", "mcp-k8s", "mcp-tank-operator", "my-homepage", "platform-mcp", "pokemon-generator", "pokosmari", "spirelens", "tank-operator", "terminal-share", "travel"])
+  org_apps      = toset(["ambience", "auth", "bender-world", "chess-tactics", "dungeon-crawler", "eight-queens", "fzt", "fzt-automate", "fzt-browser", "fzt-desktop", "fzt-picker", "fzt-terminal", "glimmung", "house-hunt", "kill-me", "lights", "llm-explorer", "logline", "macrocraft", "mcp-argocd", "mcp-auth", "mcp-azure-personal", "mcp-grafana", "mcp-github", "mcp-glimmung", "mcp-k8s", "mcp-tank-operator", "my-homepage", "platform-mcp", "pokemon-generator", "pokosmari", "spirelens", "tank-operator", "terminal-share", "travel"])
   personal_apps = setsubtract(local.app_names, local.org_apps)
 
   app_service_principal_object_ids = merge(
@@ -163,7 +162,7 @@ locals {
   # Apps deployed on AKS — gives the app SP AcrPush on romainecr (for CI to
   # push images). Expand as each app migrates off the shared api onto its
   # own K8s Deployment.
-  k8s_apps = toset(["ambience", "auth", "chess-tactics", "crenellation", "dungeon-crawler", "house-hunt", "kill-me", "my-homepage", "llm-explorer", "tank-operator", "glimmung", "mcp-argocd", "mcp-auth", "mcp-azure-personal", "mcp-grafana", "mcp-github", "mcp-glimmung", "mcp-k8s", "mcp-tank-operator", "pokemon-generator", "pokosmari", "terminal-share", "travel"])
+  k8s_apps = toset(["ambience", "auth", "chess-tactics", "dungeon-crawler", "house-hunt", "kill-me", "my-homepage", "llm-explorer", "tank-operator", "glimmung", "mcp-argocd", "mcp-auth", "mcp-azure-personal", "mcp-grafana", "mcp-github", "mcp-glimmung", "mcp-k8s", "mcp-tank-operator", "pokemon-generator", "pokosmari", "terminal-share", "travel"])
 
   # Subset of k8s_apps whose pods federate to infra-shared-identity via
   # `system:serviceaccount:<app>:infra-shared`. Empty: every app has
@@ -188,7 +187,6 @@ locals {
   app_topics = {
     "fzt-desktop"        = ["fzt-downstream"]
     "chess-tactics"      = ["game", "roguelike", "chess"]
-    "crenellation"       = ["game", "arcade", "rampart"]
     "macrocraft"         = ["game", "rts", "godot"]
     "mcp-argocd"         = ["mcp-server", "tank-operator"]
     "mcp-auth"           = ["mcp-server", "tank-operator", "auth"]
@@ -225,7 +223,7 @@ locals {
   # Add a repo here when its CI grows an `infra/` directory + `tofu`
   # workflow.
   runs_own_tofu_apps = toset([
-    "ambience", "auth", "bender-world", "chess-tactics", "crenellation", "spirelens", "eight-queens",
+    "ambience", "auth", "bender-world", "chess-tactics", "spirelens", "eight-queens",
     "glimmung", "house-hunt", "kill-me", "lights",
     "llm-explorer", "mcp-azure-personal", "mcp-github", "my-homepage", "tank-operator",
     "terminal-share",

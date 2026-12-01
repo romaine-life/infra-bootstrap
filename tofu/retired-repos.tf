@@ -19,8 +19,16 @@ moved {
   to   = github_repository.retired["shows"]
 }
 
+# crenellation, retired 2026-11-30 (CREN-2): its Azure resource group and AKS app were torn
+# down and its Forgejo repository archived (forgejo-repositories.tf).
+moved {
+  from = module.app_org["crenellation"].github_repository.repo
+  to   = github_repository.retired["crenellation"]
+}
+
 resource "github_repository" "retired" {
   for_each = toset([
+    "crenellation",
     "emma-birthday",
     "hermes",
     "shows",
