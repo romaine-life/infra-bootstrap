@@ -259,12 +259,25 @@ resource "forgejo_branch_protection" "listed" {
   }
 }
 
+# merge-queue's write access to each go suite repository. Forgejo keeps in a push whitelist only a
+# user with access to the repository of their own (a site administrator's isn't), and drops any
+# other without a word, so bumped's whitelist names merge-queue only once it is a collaborator: the
+# first apply of bumped without it failed on every rule ("push_whitelist_usernames ... does not
+# correlate", MQ-8).
+resource "forgejo_collaborator" "bump_pusher" {
+  for_each      = local.forgejo_bumped
+  repository_id = data.forgejo_repository.listed[each.key].id
+  user          = local.forgejo_bump_pusher
+  permission    = "write"
+}
+
 # A go suite repository's default branch: protected as listed's are, and pushed to by
 # merge-queue alone, which writes the bumps there. Who may push is the list's here, so a push
 # setting made by hand on Forgejo is undone by the next apply; the other rules stay as each
 # repository has them.
 resource "forgejo_branch_protection" "bumped" {
   for_each                   = local.forgejo_bumped
+  depends_on                 = [forgejo_collaborator.bump_pusher]
   repository_id              = data.forgejo_repository.listed[each.key].id
   branch_name                = data.forgejo_repository.listed[each.key].default_branch
   enable_push                = true
