@@ -77,7 +77,7 @@ locals {
     "romaine-life/cluster"                        = { topics = ["ci-go", "ci-release", "go-test-linux", "release-module"] }
     "romaine-life/codexguidance"                  = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
     "romaine-life/composer"                       = { topics = ["ci-go", "ci-release", "go-test-linux", "go-test-windows", "release-module"] }
-    "romaine-life/crenellation"                   = { topics = ["arcade", "ci-cluster-service", "ci-tofu", "ci-web-app", "game", "rampart", "service-postgres", "web-image"] }
+    "romaine-life/crenellation"                   = { topics = ["arcade", "game", "rampart"], archived = true }
     "romaine-life/cursor-record"                  = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/dungeon-crawler"                = { topics = ["ci-cluster-service", "ci-go", "ci-web-app", "web-image"] }
     "romaine-life/eight-queens"                   = { topics = ["ci-tofu", "ci-web-app", "web-static"] }
@@ -427,8 +427,14 @@ import {
   id       = "${each.key}/${contains(local.forgejo_adopted_master, each.key) ? "master" : "main"}"
 }
 
+# Only a repository already archived when it was adopted is imported: one archived later has no
+# archive to import yet, so tofu archives it (CREN-2, crenellation).
+locals {
+  forgejo_adopted_archived = toset(["romaine-life/at-home-tools"])
+}
+
 import {
-  for_each = { for name in local.forgejo_adopted : name => name if try(local.forgejo_repositories[name].archived, false) }
+  for_each = local.forgejo_adopted_archived
   to       = forgejo_repository_archive.listed[each.key]
   id       = each.key
 }
