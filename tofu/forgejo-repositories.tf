@@ -91,7 +91,7 @@ locals {
     "romaine-life/forgejo-api"                    = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
     "romaine-life/forgejo-management"             = { topics = ["app", "ci-go", "ci-release", "go-race", "go-test-linux", "go-test-windows", "release-go"] }
     "romaine-life/forgejo-sync"                   = { topics = ["ci-cluster-service", "ci-go", "cluster-image"] }
-    "romaine-life/fzt"                            = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
+    "romaine-life/fzt"                            = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-windows"] }
     "romaine-life/fzt-automate"                   = { topics = ["app", "ci-go", "ci-release", "go-test-linux", "go-test-windows", "release-go"] }
     "romaine-life/fzt-browser"                    = { topics = ["ci-go", "ci-release", "release-go"] }
     "romaine-life/fzt-desktop"                    = { topics = ["ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
