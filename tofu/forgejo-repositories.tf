@@ -69,6 +69,7 @@ locals {
     "romaine-life/at-update"                      = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/attend"                         = { topics = ["ci-go", "ci-release", "go-test-linux", "release-module"] }
     "romaine-life/auth"                           = { topics = ["app", "ci-go", "ci-release", "ci-tofu", "ci-web-app", "go-test-linux", "go-test-windows", "release-go", "web-image"] }
+    "romaine-life/auth-client"                    = { topics = ["ci-go", "ci-release", "go-test-linux", "go-test-windows", "release-module"] }
     "romaine-life/authenticode"                   = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
     "romaine-life/browser-test"                   = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/buildinfo"                      = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
@@ -78,6 +79,7 @@ locals {
     "romaine-life/claude-transcripts"             = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/claudeplugin"                   = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
     "romaine-life/cluster"                        = { topics = ["ci-go", "ci-release", "go-test-linux", "release-module"] }
+    "romaine-life/cluster-read"                   = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/codexguidance"                  = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
     "romaine-life/composer"                       = { topics = ["ci-go", "ci-release", "go-test-linux", "go-test-windows", "release-module"] }
     "romaine-life/crenellation"                   = { topics = ["arcade", "game", "rampart"], archived = true }
@@ -105,6 +107,7 @@ locals {
     "romaine-life/homesvc"                        = { topics = ["app", "ci-go", "ci-release", "go-race", "go-test-linux", "go-test-windows", "release-go"] }
     "romaine-life/ics-to-gcal"                    = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/infra-bootstrap"                = { topics = ["ci-tofu"] }
+    "romaine-life/kb"                             = { topics = ["app", "ci-cluster-service", "ci-go", "ci-release", "cluster-image", "go-test-windows", "release-go"] }
     "romaine-life/kill-me"                        = { topics = ["ci-cluster-service", "ci-tofu", "ci-web-app", "web-image"] }
     "romaine-life/landing-page"                   = { topics = ["ci-cluster-service", "ci-web-app", "web-image"] }
     "romaine-life/lights"                         = { topics = ["ci-tofu", "ci-web-app", "web-static"] }
@@ -363,6 +366,7 @@ locals {
     "romaine-life/at-update",
     "romaine-life/attend",
     "romaine-life/auth",
+    "romaine-life/auth-client",
     "romaine-life/authenticode",
     "romaine-life/browser-test",
     "romaine-life/buildinfo",
@@ -372,6 +376,7 @@ locals {
     "romaine-life/claude-transcripts",
     "romaine-life/claudeplugin",
     "romaine-life/cluster",
+    "romaine-life/cluster-read",
     "romaine-life/codexguidance",
     "romaine-life/composer",
     "romaine-life/crenellation",
@@ -399,6 +404,7 @@ locals {
     "romaine-life/homesvc",
     "romaine-life/ics-to-gcal",
     "romaine-life/infra-bootstrap",
+    "romaine-life/kb",
     "romaine-life/kill-me",
     "romaine-life/landing-page",
     "romaine-life/lights",
