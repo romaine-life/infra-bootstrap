@@ -131,7 +131,7 @@ locals {
     "romaine-life/netclient"                      = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/netfs"                          = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-windows"] }
     "romaine-life/one-copy"                       = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-linux", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
-    "romaine-life/owner-guard"                    = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
+    "romaine-life/owner-guard"                    = { topics = ["app", "ci-go", "ci-release", "ci-rust", "go-test-windows", "release-go", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/ownsettings"                    = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/ozzy-mari-extravaganza"         = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/pcloud-backup"                  = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
@@ -148,7 +148,7 @@ locals {
     "romaine-life/repo-read"                      = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/router"                         = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/routerfw"                       = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
-    "romaine-life/search"                         = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
+    "romaine-life/search"                         = { topics = ["app", "ci-release", "ci-rust", "no-take-up", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/sessionnote"                    = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/shell-config"                   = { topics = ["ci-powershell"] }
     "romaine-life/shell-config-profile-1"         = { topics = ["ci-powershell", "windows-powershell"] }
@@ -835,11 +835,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/search"]
-  to   = forgejo_branch_protection.bumped["romaine-life/search"]
-}
-
-moved {
   from = forgejo_branch_protection.listed["romaine-life/sessionnote"]
   to   = forgejo_branch_protection.bumped["romaine-life/sessionnote"]
 }
@@ -999,6 +994,11 @@ moved {
 moved {
   from = forgejo_branch_protection.bumped["romaine-life/prompt-links"]
   to   = forgejo_branch_protection.listed["romaine-life/prompt-links"]
+}
+
+moved {
+  from = forgejo_branch_protection.bumped["romaine-life/search"]
+  to   = forgejo_branch_protection.listed["romaine-life/search"]
 }
 
 moved {
