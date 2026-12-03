@@ -69,10 +69,10 @@ locals {
     "romaine-life/at-update"                      = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/attend"                         = { topics = ["ci-go", "ci-release", "go-test-linux", "release-module"] }
     "romaine-life/auth"                           = { topics = ["app", "ci-go", "ci-release", "ci-tofu", "ci-web-app", "go-test-linux", "go-test-windows", "release-go", "web-image"] }
-    "romaine-life/auth-client"                    = { topics = ["ci-go", "ci-release", "go-test-linux", "go-test-windows", "release-module"] }
+    "romaine-life/auth-client"                    = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-linux", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/authenticode"                   = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
     "romaine-life/browser-test"                   = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
-    "romaine-life/buildinfo"                      = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
+    "romaine-life/buildinfo"                      = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/chess-tactics"                  = { topics = ["chess", "ci-cluster-service", "ci-tofu", "ci-web-app", "game", "roguelike", "service-postgres", "web-history", "web-image"] }
     "romaine-life/chrome-tab"                     = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/claude-pane"                    = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
@@ -124,11 +124,11 @@ locals {
     "romaine-life/nas"                            = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/nas-admin"                      = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
     "romaine-life/nascred"                        = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
-    "romaine-life/netclient"                      = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
+    "romaine-life/netclient"                      = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/netfs"                          = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
     "romaine-life/one-copy"                       = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-linux", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/owner-guard"                    = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
-    "romaine-life/ownsettings"                    = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
+    "romaine-life/ownsettings"                    = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/ozzy-mari-extravaganza"         = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/pcloud-backup"                  = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/phone"                          = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
