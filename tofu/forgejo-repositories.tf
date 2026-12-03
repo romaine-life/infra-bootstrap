@@ -34,6 +34,7 @@ locals {
     "nelsong6/forgejo-runner"                     = { topics = ["app", "ci-cluster-service", "ci-release", "cluster-image", "release-external", "version-from-manifest"] }
     "nelsong6/forgejo-runner-source"              = { topics = [] }
     "nelsong6/forgejo-source"                     = { topics = [] }
+    "nelsong6/gluetun-source"                     = { topics = [] }
     "nelsong6/hardware"                           = { topics = ["ci-docs"] }
     "nelsong6/home-cluster"                       = { topics = ["ci-cluster-service", "ci-powershell"] }
     "nelsong6/home-hub"                           = { topics = ["ci-cluster-service", "ci-go", "cluster-image"] }
