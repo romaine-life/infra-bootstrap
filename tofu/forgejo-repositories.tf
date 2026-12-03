@@ -74,7 +74,7 @@ locals {
     "romaine-life/browser-test"                   = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/buildinfo"                      = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/chess-tactics"                  = { topics = ["chess", "ci-cluster-service", "ci-tofu", "ci-web-app", "game", "roguelike", "service-postgres", "web-history", "web-image"] }
-    "romaine-life/chrome-tab"                     = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
+    "romaine-life/chrome-tab"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/claude-pane"                    = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/claude-transcripts"             = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/claudeplugin"                   = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
@@ -97,7 +97,7 @@ locals {
     "romaine-life/fzt-automate"                   = { topics = ["app", "ci-go", "ci-release", "go-test-linux", "go-test-windows", "release-go"] }
     "romaine-life/fzt-browser"                    = { topics = ["ci-go", "ci-release", "release-go"] }
     "romaine-life/fzt-desktop"                    = { topics = ["ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
-    "romaine-life/fzt-emoji"                      = { topics = ["ci-go", "go-test-windows"] }
+    "romaine-life/fzt-emoji"                      = { topics = ["ci-rust", "rust-test-windows"] }
     "romaine-life/fzt-frontend"                   = { topics = ["ci-cluster-service", "ci-go", "ci-release", "ci-web-app", "cluster-image", "go-test-windows", "release-module"] }
     "romaine-life/fzt-picker"                     = { topics = ["app", "ci-go", "ci-release", "ci-rust", "go-test-windows", "release-go", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/fzt-terminal"                   = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
@@ -609,11 +609,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/chrome-tab"]
-  to   = forgejo_branch_protection.bumped["romaine-life/chrome-tab"]
-}
-
-moved {
   from = forgejo_branch_protection.listed["romaine-life/claude-pane"]
   to   = forgejo_branch_protection.bumped["romaine-life/claude-pane"]
 }
@@ -696,11 +691,6 @@ moved {
 moved {
   from = forgejo_branch_protection.listed["romaine-life/fzt-browser"]
   to   = forgejo_branch_protection.bumped["romaine-life/fzt-browser"]
-}
-
-moved {
-  from = forgejo_branch_protection.listed["romaine-life/fzt-emoji"]
-  to   = forgejo_branch_protection.bumped["romaine-life/fzt-emoji"]
 }
 
 moved {
@@ -981,8 +971,18 @@ moved {
 }
 
 moved {
+  from = forgejo_branch_protection.bumped["romaine-life/chrome-tab"]
+  to   = forgejo_branch_protection.listed["romaine-life/chrome-tab"]
+}
+
+moved {
   from = forgejo_branch_protection.bumped["romaine-life/cursor-record"]
   to   = forgejo_branch_protection.listed["romaine-life/cursor-record"]
+}
+
+moved {
+  from = forgejo_branch_protection.bumped["romaine-life/fzt-emoji"]
+  to   = forgejo_branch_protection.listed["romaine-life/fzt-emoji"]
 }
 
 moved {
