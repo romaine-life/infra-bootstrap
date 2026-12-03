@@ -164,6 +164,7 @@ locals {
     "romaine-life/strip-owner"                    = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/strip-protocol"                 = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-windows"] }
     "romaine-life/strip-store"                    = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
+    "romaine-life/tcell-types"                    = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/term-share"                     = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/termconsole"                    = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
     "romaine-life/terminal-share"                 = { topics = ["ci-cluster-service", "ci-go", "ci-tofu", "ci-web-app", "web-image"] }
@@ -179,7 +180,7 @@ locals {
     "romaine-life/where-nelson"                   = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/window-shot"                    = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/work-item-management"           = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
-    "romaine-life/worktree"                       = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
+    "romaine-life/worktree"                       = { topics = ["app", "ci-release", "ci-rust", "no-take-up", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
   }
 
   forgejo_suites = {
@@ -936,11 +937,6 @@ moved {
   to   = forgejo_branch_protection.bumped["romaine-life/work-item-management"]
 }
 
-moved {
-  from = forgejo_branch_protection.listed["romaine-life/worktree"]
-  to   = forgejo_branch_protection.bumped["romaine-life/worktree"]
-}
-
 # The rules of repositories that left the go suite for the rust one (ATT-52), bumped's again
 # listed's. Each is moved back rather than its block above deleted: without a move, the apply
 # would delete the bumped rule while the adopted repositories' import took the same rule into
@@ -1011,4 +1007,9 @@ moved {
 moved {
   from = forgejo_branch_protection.bumped["romaine-life/spirelens"]
   to   = forgejo_branch_protection.listed["romaine-life/spirelens"]
+}
+
+moved {
+  from = forgejo_branch_protection.bumped["romaine-life/worktree"]
+  to   = forgejo_branch_protection.listed["romaine-life/worktree"]
 }
