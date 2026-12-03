@@ -155,7 +155,7 @@ locals {
     "romaine-life/site-login"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/spawn"                          = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
     "romaine-life/spire-pad"                      = { topics = ["ci-docs"] }
-    "romaine-life/spirelens"                      = { topics = ["app", "ci-dotnet", "ci-go", "ci-release", "dotnet-test-windows", "go-test-linux", "go-test-windows", "release-dotnet", "release-go"] }
+    "romaine-life/spirelens"                      = { topics = ["app", "ci-dotnet", "ci-release", "ci-rust", "dotnet-test-windows", "no-take-up", "release-dotnet", "release-rust", "rust-build-windows-amd64", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/spirelens-mcp"                  = { topics = ["ci-docs", "ci-python"] }
     "romaine-life/string-box"                     = { topics = ["ci-docs", "ci-python", "release-source"] }
     "romaine-life/string-lab"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
@@ -866,11 +866,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/spirelens"]
-  to   = forgejo_branch_protection.bumped["romaine-life/spirelens"]
-}
-
-moved {
   from = forgejo_branch_protection.listed["romaine-life/strip"]
   to   = forgejo_branch_protection.bumped["romaine-life/strip"]
 }
@@ -1010,4 +1005,9 @@ moved {
 moved {
   from = forgejo_branch_protection.bumped["romaine-life/prompt-links"]
   to   = forgejo_branch_protection.listed["romaine-life/prompt-links"]
+}
+
+moved {
+  from = forgejo_branch_protection.bumped["romaine-life/spirelens"]
+  to   = forgejo_branch_protection.listed["romaine-life/spirelens"]
 }
