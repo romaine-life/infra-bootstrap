@@ -141,7 +141,7 @@ locals {
     "romaine-life/netclient"                      = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/netfs"                          = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-windows"] }
     "romaine-life/one-copy"                       = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-linux", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
-    "romaine-life/owner-guard"                    = { topics = ["app", "ci-go", "ci-release", "ci-rust", "go-test-windows", "release-go", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
+    "romaine-life/owner-guard"                    = { topics = ["app", "ci-release", "ci-rust", "no-take-up", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/ownsettings"                    = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/ozzy-mari-extravaganza"         = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/pcloud-backup"                  = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
@@ -780,11 +780,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/owner-guard"]
-  to   = forgejo_branch_protection.bumped["romaine-life/owner-guard"]
-}
-
-moved {
   from = forgejo_branch_protection.listed["romaine-life/ownsettings"]
   to   = forgejo_branch_protection.bumped["romaine-life/ownsettings"]
 }
@@ -989,6 +984,11 @@ moved {
 moved {
   from = forgejo_branch_protection.bumped["romaine-life/magnet-open"]
   to   = forgejo_branch_protection.listed["romaine-life/magnet-open"]
+}
+
+moved {
+  from = forgejo_branch_protection.bumped["romaine-life/owner-guard"]
+  to   = forgejo_branch_protection.listed["romaine-life/owner-guard"]
 }
 
 moved {
