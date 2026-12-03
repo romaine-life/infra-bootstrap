@@ -275,8 +275,19 @@ resource "forgejo_collaborator" "bump_pusher" {
 
   # Forgejo reads a site administrator's permission back as owner, whatever the grant says, so
   # the grant is what's kept: what matters is the access of its own the whitelist needs.
+  #
+  # A repository that leaves the go suite loses its grant while its rule moves to listed and is
+  # updated. The rule's state still names bumped's dependency on the grant, and OpenTofu runs a
+  # dependent's update after its dependency's destroy unless the dependency is
+  # create_before_destroy. Destroyed first, the grant takes merge-queue off the whitelist Forgejo
+  # returns, and the update, which still sends it (listed ignores the whitelist), fails as an
+  # inconsistent result: all six rules in infra-bootstrap pull request 63's apply (ATT-52, IB-5).
+  # create_before_destroy turns that edge round, so the rule is updated before its grant goes.
+  # A grant is only replaced for another repository or user, so creating the new one first
+  # never removes it.
   lifecycle {
-    ignore_changes = [permission]
+    create_before_destroy = true
+    ignore_changes        = [permission]
   }
 }
 
@@ -964,11 +975,10 @@ moved {
 # The rules of repositories that left the go suite for the rust one (ATT-52), bumped's again
 # listed's. Each is moved back rather than its block above deleted: without a move, the apply
 # would delete the bumped rule while the adopted repositories' import took the same rule into
-# listed. merge-queue's grant on each goes with it, and once it has gone Forgejo returns the rule
-# without merge-queue in its push whitelist. The apply that made these moves destroyed the grants
-# before updating the rules, so each update, which still sent merge-queue, failed as an
-# inconsistent result although Forgejo took the new checks; listed ignores the whitelist, so the
-# next apply reads it as Forgejo has it and settles.
+# listed. merge-queue's grant on each goes with it, after the rule's update (bump_pusher's
+# create_before_destroy). The apply that moved these six destroyed the grants first, before that
+# was in place, and failed each update as an inconsistent result although Forgejo took the new
+# checks; listed ignores the whitelist, so the next apply read it as Forgejo had it and settled.
 moved {
   from = forgejo_branch_protection.bumped["nelsong6/avatar-pack"]
   to   = forgejo_branch_protection.listed["nelsong6/avatar-pack"]
