@@ -121,7 +121,7 @@ locals {
     "romaine-life/homesvc"                        = { topics = ["app", "ci-go", "ci-release", "go-race", "go-test-linux", "go-test-windows", "release-go"] }
     "romaine-life/ics-to-gcal"                    = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/infra-bootstrap"                = { topics = ["ci-tofu"] }
-    "romaine-life/kb"                             = { topics = ["app", "ci-cluster-service", "ci-go", "ci-release", "cluster-image", "go-test-windows", "release-go"] }
+    "romaine-life/kb"                             = { topics = ["app", "ci-cluster-service", "ci-release", "ci-rust", "cluster-image", "no-take-up", "release-rust", "rust-build-windows-amd64", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/kill-me"                        = { topics = ["ci-cluster-service", "ci-tofu", "ci-web-app", "web-image"] }
     "romaine-life/landing-page"                   = { topics = ["ci-cluster-service", "ci-web-app", "web-image"] }
     "romaine-life/lights"                         = { topics = ["ci-tofu", "ci-web-app", "web-static"] }
@@ -974,6 +974,11 @@ moved {
 moved {
   from = forgejo_branch_protection.bumped["romaine-life/ics-to-gcal"]
   to   = forgejo_branch_protection.listed["romaine-life/ics-to-gcal"]
+}
+
+moved {
+  from = forgejo_branch_protection.bumped["romaine-life/kb"]
+  to   = forgejo_branch_protection.listed["romaine-life/kb"]
 }
 
 moved {
