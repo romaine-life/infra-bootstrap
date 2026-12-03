@@ -964,8 +964,11 @@ moved {
 # The rules of repositories that left the go suite for the rust one (ATT-52), bumped's again
 # listed's. Each is moved back rather than its block above deleted: without a move, the apply
 # would delete the bumped rule while the adopted repositories' import took the same rule into
-# listed. merge-queue's grant on each goes with it; its name stays in the push whitelist, which
-# listed leaves as each repository has it, and an unchanged whitelist is kept as stored.
+# listed. merge-queue's grant on each goes with it, and once it has gone Forgejo returns the rule
+# without merge-queue in its push whitelist. The apply that made these moves destroyed the grants
+# before updating the rules, so each update, which still sent merge-queue, failed as an
+# inconsistent result although Forgejo took the new checks; listed ignores the whitelist, so the
+# next apply reads it as Forgejo has it and settles.
 moved {
   from = forgejo_branch_protection.bumped["nelsong6/avatar-pack"]
   to   = forgejo_branch_protection.listed["nelsong6/avatar-pack"]
