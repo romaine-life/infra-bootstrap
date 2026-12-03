@@ -282,9 +282,10 @@ resource "forgejo_collaborator" "bump_pusher" {
   # create_before_destroy. Destroyed first, the grant takes merge-queue off the whitelist Forgejo
   # returns, and the update, which still sends it (listed ignores the whitelist), fails as an
   # inconsistent result: all six rules in infra-bootstrap pull request 63's apply (ATT-52, IB-5).
-  # create_before_destroy turns that edge round, so the rule is updated before its grant goes.
-  # A grant is only replaced for another repository or user, so creating the new one first
-  # never removes it.
+  # create_before_destroy turns that edge round, so the rule is updated before its grant goes:
+  # cursor-record, the first repository to leave after it, applied rule then grant cleanly
+  # (infra-bootstrap pull request 67, main run 509, IB-7). A grant is only replaced for another
+  # repository or user, so creating the new one first never removes it.
   lifecycle {
     create_before_destroy = true
     ignore_changes        = [permission]
