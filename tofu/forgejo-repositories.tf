@@ -99,9 +99,10 @@ locals {
     "romaine-life/fzt-desktop"                    = { topics = ["ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/fzt-emoji"                      = { topics = ["ci-rust", "rust-test-windows"] }
     "romaine-life/fzt-frontend"                   = { topics = ["ci-cluster-service", "ci-go", "ci-release", "ci-web-app", "cluster-image", "go-test-windows", "release-module"] }
-    "romaine-life/fzt-picker"                     = { topics = ["app", "ci-go", "ci-release", "ci-rust", "go-test-windows", "release-go", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
+    "romaine-life/fzt-picker"                     = { topics = ["app", "ci-release", "ci-rust", "no-take-up", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/fzt-terminal"                   = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/gojson"                         = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
+    "romaine-life/gotime"                         = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/guitar-tabs"                    = { topics = ["app", "ci-go", "ci-release", "go-test-linux", "go-test-windows", "release-go"] }
     "romaine-life/gvoice-tui"                     = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/home-sync"                      = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
@@ -132,7 +133,7 @@ locals {
     "romaine-life/ownsettings"                    = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/ozzy-mari-extravaganza"         = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/pcloud-backup"                  = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
-    "romaine-life/phone"                          = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
+    "romaine-life/phone"                          = { topics = ["app", "ci-release", "ci-rust", "no-take-up", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/pipeline-templates"             = { topics = ["ci-release", "release-module"], checks = ["CI / * (pull_request)"] }
     "romaine-life/pokemon-generator"              = { topics = ["ci-cluster-service", "ci-go", "ci-web-app", "web-image"] }
     "romaine-life/pokosmari"                      = { topics = ["ci-cluster-service", "ci-go", "ci-web-app", "web-image"] }
@@ -161,7 +162,7 @@ locals {
     "romaine-life/string-lab"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/strip"                          = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
     "romaine-life/strip-owner"                    = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
-    "romaine-life/strip-protocol"                 = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
+    "romaine-life/strip-protocol"                 = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-windows"] }
     "romaine-life/strip-store"                    = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
     "romaine-life/term-share"                     = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/termconsole"                    = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
@@ -696,11 +697,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/fzt-picker"]
-  to   = forgejo_branch_protection.bumped["romaine-life/fzt-picker"]
-}
-
-moved {
   from = forgejo_branch_protection.listed["romaine-life/fzt-terminal"]
   to   = forgejo_branch_protection.bumped["romaine-life/fzt-terminal"]
 }
@@ -793,11 +789,6 @@ moved {
 moved {
   from = forgejo_branch_protection.listed["romaine-life/ozzy-mari-extravaganza"]
   to   = forgejo_branch_protection.bumped["romaine-life/ozzy-mari-extravaganza"]
-}
-
-moved {
-  from = forgejo_branch_protection.listed["romaine-life/phone"]
-  to   = forgejo_branch_protection.bumped["romaine-life/phone"]
 }
 
 moved {
@@ -983,6 +974,11 @@ moved {
 }
 
 moved {
+  from = forgejo_branch_protection.bumped["romaine-life/fzt-picker"]
+  to   = forgejo_branch_protection.listed["romaine-life/fzt-picker"]
+}
+
+moved {
   from = forgejo_branch_protection.bumped["romaine-life/ics-to-gcal"]
   to   = forgejo_branch_protection.listed["romaine-life/ics-to-gcal"]
 }
@@ -1000,6 +996,11 @@ moved {
 moved {
   from = forgejo_branch_protection.bumped["romaine-life/pcloud-backup"]
   to   = forgejo_branch_protection.listed["romaine-life/pcloud-backup"]
+}
+
+moved {
+  from = forgejo_branch_protection.bumped["romaine-life/phone"]
+  to   = forgejo_branch_protection.listed["romaine-life/phone"]
 }
 
 moved {
