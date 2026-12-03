@@ -15,6 +15,11 @@
 # protected one could never take it. archived = true archives the repository; taking it out
 # unarchives it.
 #
+# A fork of an upstream project, <owner>/<upstream>-source (upstream's history with our commits
+# on ours/<tag>, FRUN-3), carries no topics: no suite fits upstream's tree, so its own
+# .forgejo/workflows/ci.yml is its check, and forgejo-management protect makes its default
+# branch require it.
+#
 # Signed in by this job's own token (forgejo-variables.tf).
 
 locals {
@@ -27,6 +32,7 @@ locals {
     "nelsong6/fisch"                              = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "nelsong6/forgejo"                            = { topics = ["ci-cluster-service", "cluster-image", "version-from-manifest"] }
     "nelsong6/forgejo-runner"                     = { topics = ["app", "ci-cluster-service", "ci-release", "cluster-image", "release-external", "version-from-manifest"] }
+    "nelsong6/forgejo-runner-source"              = { topics = [] }
     "nelsong6/hardware"                           = { topics = ["ci-docs"] }
     "nelsong6/home-cluster"                       = { topics = ["ci-cluster-service", "ci-powershell"] }
     "nelsong6/home-hub"                           = { topics = ["ci-cluster-service", "ci-go", "cluster-image"] }
