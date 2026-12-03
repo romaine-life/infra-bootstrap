@@ -71,7 +71,7 @@ locals {
     "romaine-life/auth"                           = { topics = ["app", "ci-go", "ci-release", "ci-tofu", "ci-web-app", "go-test-linux", "go-test-windows", "release-go", "web-image"] }
     "romaine-life/auth-client"                    = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-linux", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/authenticode"                   = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-windows"] }
-    "romaine-life/browser-test"                   = { topics = ["app", "ci-release", "ci-rust", "no-take-up", "release-rust", "rust-build-linux-amd64", "rust-build-windows-amd64", "rust-test-linux", "rust-test-windows"] }
+    "romaine-life/browser-test"                   = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-build-windows-amd64", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/buildinfo"                      = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/chess-tactics"                  = { topics = ["chess", "ci-cluster-service", "ci-tofu", "ci-web-app", "game", "roguelike", "service-postgres", "web-history", "web-image"] }
     "romaine-life/chrome-tab"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
@@ -148,7 +148,7 @@ locals {
     "romaine-life/repo-read"                      = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/router"                         = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/routerfw"                       = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
-    "romaine-life/search"                         = { topics = ["app", "ci-release", "ci-rust", "no-take-up", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
+    "romaine-life/search"                         = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/sessionnote"                    = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/shell-config"                   = { topics = ["ci-powershell"] }
     "romaine-life/shell-config-profile-1"         = { topics = ["ci-powershell", "windows-powershell"] }
@@ -179,7 +179,7 @@ locals {
     "romaine-life/travel"                         = { topics = ["ci-cluster-service", "ci-docs", "ci-web-app", "web-image"] }
     "romaine-life/tuimail"                        = { topics = ["app", "ci-cluster-service", "ci-release", "ci-rust", "cluster-image", "release-archive", "release-rust", "rust-audit", "rust-build-linux-amd64", "rust-build-linux-arm64", "rust-build-windows-amd64", "rust-build-windows-arm64", "rust-test-linux", "rust-test-windows", "service-greenmail", "version-from-manifest"] }
     "romaine-life/uniseg"                         = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
-    "romaine-life/where-nelson"                   = { topics = ["app", "ci-release", "ci-rust", "no-take-up", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
+    "romaine-life/where-nelson"                   = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/window-shot"                    = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/work-item-management"           = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/worktree"                       = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
