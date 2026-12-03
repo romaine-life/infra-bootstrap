@@ -71,7 +71,7 @@ locals {
     "romaine-life/auth"                           = { topics = ["app", "ci-go", "ci-release", "ci-tofu", "ci-web-app", "go-test-linux", "go-test-windows", "release-go", "web-image"] }
     "romaine-life/auth-client"                    = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-linux", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/authenticode"                   = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-windows"] }
-    "romaine-life/browser-test"                   = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
+    "romaine-life/browser-test"                   = { topics = ["app", "ci-release", "ci-rust", "no-take-up", "release-rust", "rust-build-linux-amd64", "rust-build-windows-amd64", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/buildinfo"                      = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/chess-tactics"                  = { topics = ["chess", "ci-cluster-service", "ci-tofu", "ci-web-app", "game", "roguelike", "service-postgres", "web-history", "web-image"] }
     "romaine-life/chrome-tab"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
@@ -99,7 +99,7 @@ locals {
     "romaine-life/fzt-desktop"                    = { topics = ["ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/fzt-emoji"                      = { topics = ["ci-rust", "rust-test-windows"] }
     "romaine-life/fzt-frontend"                   = { topics = ["ci-cluster-service", "ci-go", "ci-release", "ci-web-app", "cluster-image", "go-test-windows", "release-module"] }
-    "romaine-life/fzt-picker"                     = { topics = ["app", "ci-release", "ci-rust", "no-take-up", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
+    "romaine-life/fzt-picker"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/fzt-terminal"                   = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/gojson"                         = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/gotime"                         = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
@@ -156,11 +156,11 @@ locals {
     "romaine-life/site-login"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/spawn"                          = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
     "romaine-life/spire-pad"                      = { topics = ["ci-docs"] }
-    "romaine-life/spirelens"                      = { topics = ["app", "ci-dotnet", "ci-release", "ci-rust", "dotnet-test-windows", "no-take-up", "release-dotnet", "release-rust", "rust-build-windows-amd64", "rust-test-linux", "rust-test-windows"] }
+    "romaine-life/spirelens"                      = { topics = ["app", "ci-dotnet", "ci-release", "ci-rust", "dotnet-test-windows", "release-dotnet", "release-rust", "rust-build-windows-amd64", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/spirelens-mcp"                  = { topics = ["ci-docs", "ci-python"] }
     "romaine-life/string-box"                     = { topics = ["ci-docs", "ci-python", "release-source"] }
     "romaine-life/string-lab"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
-    "romaine-life/strip"                          = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
+    "romaine-life/strip"                          = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-windows"] }
     "romaine-life/strip-owner"                    = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/strip-protocol"                 = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-windows"] }
     "romaine-life/strip-store"                    = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-windows"] }
@@ -177,10 +177,10 @@ locals {
     "romaine-life/travel"                         = { topics = ["ci-cluster-service", "ci-docs", "ci-web-app", "web-image"] }
     "romaine-life/tuimail"                        = { topics = ["app", "ci-cluster-service", "ci-release", "ci-rust", "cluster-image", "release-archive", "release-rust", "rust-audit", "rust-build-linux-amd64", "rust-build-linux-arm64", "rust-build-windows-amd64", "rust-build-windows-arm64", "rust-test-linux", "rust-test-windows", "service-greenmail", "version-from-manifest"] }
     "romaine-life/uniseg"                         = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
-    "romaine-life/where-nelson"                   = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
+    "romaine-life/where-nelson"                   = { topics = ["app", "ci-release", "ci-rust", "no-take-up", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/window-shot"                    = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/work-item-management"           = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
-    "romaine-life/worktree"                       = { topics = ["app", "ci-release", "ci-rust", "no-take-up", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
+    "romaine-life/worktree"                       = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
   }
 
   forgejo_suites = {
@@ -603,11 +603,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/browser-test"]
-  to   = forgejo_branch_protection.bumped["romaine-life/browser-test"]
-}
-
-moved {
   from = forgejo_branch_protection.listed["romaine-life/buildinfo"]
   to   = forgejo_branch_protection.bumped["romaine-life/buildinfo"]
 }
@@ -923,11 +918,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/where-nelson"]
-  to   = forgejo_branch_protection.bumped["romaine-life/where-nelson"]
-}
-
-moved {
   from = forgejo_branch_protection.listed["romaine-life/window-shot"]
   to   = forgejo_branch_protection.bumped["romaine-life/window-shot"]
 }
@@ -947,6 +937,11 @@ moved {
 moved {
   from = forgejo_branch_protection.bumped["nelsong6/avatar-pack"]
   to   = forgejo_branch_protection.listed["nelsong6/avatar-pack"]
+}
+
+moved {
+  from = forgejo_branch_protection.bumped["romaine-life/browser-test"]
+  to   = forgejo_branch_protection.listed["romaine-life/browser-test"]
 }
 
 moved {
@@ -1007,6 +1002,11 @@ moved {
 moved {
   from = forgejo_branch_protection.bumped["romaine-life/spirelens"]
   to   = forgejo_branch_protection.listed["romaine-life/spirelens"]
+}
+
+moved {
+  from = forgejo_branch_protection.bumped["romaine-life/where-nelson"]
+  to   = forgejo_branch_protection.listed["romaine-life/where-nelson"]
 }
 
 moved {
