@@ -133,7 +133,7 @@ locals {
     "romaine-life/ownsettings"                    = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/ozzy-mari-extravaganza"         = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/pcloud-backup"                  = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
-    "romaine-life/phone"                          = { topics = ["app", "ci-release", "ci-rust", "no-take-up", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
+    "romaine-life/phone"                          = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/pipeline-templates"             = { topics = ["ci-release", "release-module"], checks = ["CI / * (pull_request)"] }
     "romaine-life/pokemon-generator"              = { topics = ["ci-cluster-service", "ci-go", "ci-web-app", "web-image"] }
     "romaine-life/pokosmari"                      = { topics = ["ci-cluster-service", "ci-go", "ci-web-app", "web-image"] }
@@ -163,7 +163,7 @@ locals {
     "romaine-life/strip"                          = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
     "romaine-life/strip-owner"                    = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/strip-protocol"                 = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-windows"] }
-    "romaine-life/strip-store"                    = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
+    "romaine-life/strip-store"                    = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-windows"] }
     "romaine-life/tcell-types"                    = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/term-share"                     = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/termconsole"                    = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
