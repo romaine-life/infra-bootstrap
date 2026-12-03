@@ -101,6 +101,7 @@ locals {
     "romaine-life/fzt-frontend"                   = { topics = ["ci-cluster-service", "ci-go", "ci-release", "ci-web-app", "cluster-image", "go-test-windows", "release-module"] }
     "romaine-life/fzt-picker"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/fzt-terminal"                   = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
+    "romaine-life/goflag"                         = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/gojson"                         = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/gopath"                         = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/gostrings"                      = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
