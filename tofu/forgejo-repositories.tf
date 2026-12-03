@@ -91,7 +91,7 @@ locals {
     "romaine-life/feed"                           = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/feed-client"                    = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/forgejo-api"                    = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
-    "romaine-life/forgejo-management"             = { topics = ["app", "ci-go", "ci-release", "go-race", "go-test-linux", "go-test-windows", "release-go"] }
+    "romaine-life/forgejo-management"             = { topics = ["app", "ci-release", "ci-rust", "no-take-up", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/forgejo-sync"                   = { topics = ["ci-cluster-service", "ci-go", "cluster-image"] }
     "romaine-life/fzt"                            = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-windows"] }
     "romaine-life/fzt-automate"                   = { topics = ["app", "ci-go", "ci-release", "go-test-linux", "go-test-windows", "release-go"] }
@@ -672,11 +672,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/forgejo-management"]
-  to   = forgejo_branch_protection.bumped["romaine-life/forgejo-management"]
-}
-
-moved {
   from = forgejo_branch_protection.listed["romaine-life/forgejo-sync"]
   to   = forgejo_branch_protection.bumped["romaine-life/forgejo-sync"]
 }
@@ -951,6 +946,11 @@ moved {
 moved {
   from = forgejo_branch_protection.bumped["romaine-life/cursor-record"]
   to   = forgejo_branch_protection.listed["romaine-life/cursor-record"]
+}
+
+moved {
+  from = forgejo_branch_protection.bumped["romaine-life/forgejo-management"]
+  to   = forgejo_branch_protection.listed["romaine-life/forgejo-management"]
 }
 
 moved {
