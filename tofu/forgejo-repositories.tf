@@ -21,7 +21,7 @@ locals {
   forgejo_repositories = {
     "nelsong6/artifact-keeper"                    = { topics = ["ci-cluster-service"] }
     "nelsong6/at-tmux"                            = { topics = ["app", "ci-cmake", "ci-release", "cmake-test-windows", "release-cmake", "version-from-manifest"] }
-    "nelsong6/avatar-pack"                        = { topics = ["applier-avatars.home", "ci-go", "ci-release", "release-module"] }
+    "nelsong6/avatar-pack"                        = { topics = ["applier-avatars.home", "ci-release", "ci-rust", "release-module"] }
     "nelsong6/avatars"                            = { topics = ["ci-cluster-service", "ci-go", "cluster-image"] }
     "nelsong6/emulation-screensaver"              = { topics = ["ci-docs"] }
     "nelsong6/fisch"                              = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
@@ -105,7 +105,7 @@ locals {
     "romaine-life/gvoice-tui"                     = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/home-sync"                      = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/homesvc"                        = { topics = ["app", "ci-go", "ci-release", "go-race", "go-test-linux", "go-test-windows", "release-go"] }
-    "romaine-life/ics-to-gcal"                    = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
+    "romaine-life/ics-to-gcal"                    = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/infra-bootstrap"                = { topics = ["ci-tofu"] }
     "romaine-life/kb"                             = { topics = ["app", "ci-cluster-service", "ci-go", "ci-release", "cluster-image", "go-test-windows", "release-go"] }
     "romaine-life/kill-me"                        = { topics = ["ci-cluster-service", "ci-tofu", "ci-web-app", "web-image"] }
@@ -113,10 +113,10 @@ locals {
     "romaine-life/lights"                         = { topics = ["ci-tofu", "ci-web-app", "web-static"] }
     "romaine-life/log-ship"                       = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/logline"                        = { topics = ["ci-cmake", "ci-dotnet", "ci-go", "ci-release", "ci-rust", "ci-web-app", "cmake-test-linux", "cmake-test-windows", "dotnet-test-windows", "go-test-windows", "release-module", "rust-test-windows"] }
-    "romaine-life/logline-cli"                    = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
+    "romaine-life/logline-cli"                    = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-build-windows-amd64", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/logship"                        = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
     "romaine-life/macrocraft"                     = { topics = ["ci-docs", "game", "godot", "rts"] }
-    "romaine-life/magnet-open"                    = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
+    "romaine-life/magnet-open"                    = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/menu-save"                      = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/merge-queue"                    = { topics = ["ci-cluster-service", "ci-go", "cluster-image", "go-race"] }
     "romaine-life/mgba"                           = { topics = ["app", "ci-release", "version-from-manifest"] }
@@ -130,7 +130,7 @@ locals {
     "romaine-life/owner-guard"                    = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/ownsettings"                    = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
     "romaine-life/ozzy-mari-extravaganza"         = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
-    "romaine-life/pcloud-backup"                  = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
+    "romaine-life/pcloud-backup"                  = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/phone"                          = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/pipeline-templates"             = { topics = ["ci-release", "release-module"], checks = ["CI / * (pull_request)"] }
     "romaine-life/pokemon-generator"              = { topics = ["ci-cluster-service", "ci-go", "ci-web-app", "web-image"] }
@@ -138,7 +138,7 @@ locals {
     "romaine-life/power-lines-gba"                = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-gba"] }
     "romaine-life/pr"                             = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
     "romaine-life/preview"                        = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"] }
-    "romaine-life/prompt-links"                   = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
+    "romaine-life/prompt-links"                   = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/pull-request"                   = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/recorder"                       = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/repo-read"                      = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
@@ -532,11 +532,6 @@ import {
 
 # The go suite repositories' rules, listed's until merge-queue was let push to them (MQ-8).
 moved {
-  from = forgejo_branch_protection.listed["nelsong6/avatar-pack"]
-  to   = forgejo_branch_protection.bumped["nelsong6/avatar-pack"]
-}
-
-moved {
   from = forgejo_branch_protection.listed["nelsong6/avatars"]
   to   = forgejo_branch_protection.bumped["nelsong6/avatars"]
 }
@@ -737,11 +732,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/ics-to-gcal"]
-  to   = forgejo_branch_protection.bumped["romaine-life/ics-to-gcal"]
-}
-
-moved {
   from = forgejo_branch_protection.listed["romaine-life/log-ship"]
   to   = forgejo_branch_protection.bumped["romaine-life/log-ship"]
 }
@@ -752,18 +742,8 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/logline-cli"]
-  to   = forgejo_branch_protection.bumped["romaine-life/logline-cli"]
-}
-
-moved {
   from = forgejo_branch_protection.listed["romaine-life/logship"]
   to   = forgejo_branch_protection.bumped["romaine-life/logship"]
-}
-
-moved {
-  from = forgejo_branch_protection.listed["romaine-life/magnet-open"]
-  to   = forgejo_branch_protection.bumped["romaine-life/magnet-open"]
 }
 
 moved {
@@ -822,11 +802,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/pcloud-backup"]
-  to   = forgejo_branch_protection.bumped["romaine-life/pcloud-backup"]
-}
-
-moved {
   from = forgejo_branch_protection.listed["romaine-life/phone"]
   to   = forgejo_branch_protection.bumped["romaine-life/phone"]
 }
@@ -849,11 +824,6 @@ moved {
 moved {
   from = forgejo_branch_protection.listed["romaine-life/preview"]
   to   = forgejo_branch_protection.bumped["romaine-life/preview"]
-}
-
-moved {
-  from = forgejo_branch_protection.listed["romaine-life/prompt-links"]
-  to   = forgejo_branch_protection.bumped["romaine-life/prompt-links"]
 }
 
 moved {
@@ -989,4 +959,39 @@ moved {
 moved {
   from = forgejo_branch_protection.listed["romaine-life/worktree"]
   to   = forgejo_branch_protection.bumped["romaine-life/worktree"]
+}
+
+# The rules of repositories that left the go suite for the rust one (ATT-52), bumped's again
+# listed's. Each is moved back rather than its block above deleted: without a move, the apply
+# would delete the bumped rule while the adopted repositories' import took the same rule into
+# listed. merge-queue's grant on each goes with it; its name stays in the push whitelist, which
+# listed leaves as each repository has it, and an unchanged whitelist is kept as stored.
+moved {
+  from = forgejo_branch_protection.bumped["nelsong6/avatar-pack"]
+  to   = forgejo_branch_protection.listed["nelsong6/avatar-pack"]
+}
+
+moved {
+  from = forgejo_branch_protection.bumped["romaine-life/ics-to-gcal"]
+  to   = forgejo_branch_protection.listed["romaine-life/ics-to-gcal"]
+}
+
+moved {
+  from = forgejo_branch_protection.bumped["romaine-life/logline-cli"]
+  to   = forgejo_branch_protection.listed["romaine-life/logline-cli"]
+}
+
+moved {
+  from = forgejo_branch_protection.bumped["romaine-life/magnet-open"]
+  to   = forgejo_branch_protection.listed["romaine-life/magnet-open"]
+}
+
+moved {
+  from = forgejo_branch_protection.bumped["romaine-life/pcloud-backup"]
+  to   = forgejo_branch_protection.listed["romaine-life/pcloud-backup"]
+}
+
+moved {
+  from = forgejo_branch_protection.bumped["romaine-life/prompt-links"]
+  to   = forgejo_branch_protection.listed["romaine-life/prompt-links"]
 }
