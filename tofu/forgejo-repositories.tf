@@ -70,6 +70,8 @@ locals {
     "romaine-life/agent-guidance"                 = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/alertstate"                     = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/ambience"                       = { topics = ["ci-go", "ci-tofu", "ci-web-app", "web-image"] }
+    "romaine-life/anvil-proof-app"                = { topics = ["anvil-cargo", "ci-rust", "rust-test-windows"] }
+    "romaine-life/anvil-proof-lib"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-module", "rust-test-windows"] }
     "romaine-life/at"                             = { topics = ["app", "ci-powershell", "ci-release", "release-powershell", "windows-powershell"] }
     "romaine-life/at-claude"                      = { topics = ["app", "ci-go", "ci-release", "release-go"] }
     "romaine-life/at-home-tools"                  = { topics = ["ci-docs"], archived = true }
@@ -134,7 +136,7 @@ locals {
     "romaine-life/macrocraft"                     = { topics = ["ci-docs", "game", "godot", "rts"] }
     "romaine-life/magnet-open"                    = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/menu-save"                      = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
-    "romaine-life/merge-queue"                    = { topics = ["ci-cluster-service", "ci-go", "cluster-image", "go-race"] }
+    "romaine-life/merge-queue"                    = { topics = ["ci-cluster-service", "ci-go", "cluster-image", "go-cargo", "go-race"] }
     "romaine-life/mgba"                           = { topics = ["app", "ci-release", "version-from-manifest"] }
     "romaine-life/my-homepage"                    = { topics = ["ci-cluster-service", "ci-tofu", "ci-web-app", "fzt-downstream", "web-image"] }
     "romaine-life/nas"                            = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
@@ -217,6 +219,18 @@ resource "forgejo_repository_topics" "listed" {
   topics   = each.value.topics
 }
 
+# merge-queue lands a library with Cargo users, and each pull request of a set, as its own commit
+# and then marks the pull request manually-merged (ATT-55; merge-queue queue.go and sets.go),
+# which Forgejo refuses unless the repository allows it. A new repository doesn't: every
+# repository carrying an anvil topic does, and one that loses its last anvil topic refuses it
+# again. Forgejo never returns the setting, so a change made by hand on its settings page isn't
+# seen (romaine-life/terraform-provider-forgejo forgejo_repository_manual_merge).
+resource "forgejo_repository_manual_merge" "anvil" {
+  for_each = { for name, repo in local.forgejo_repositories : name => repo if length(setintersection(repo.topics, local.forgejo_anvil_topics)) > 0 }
+  owner    = split("/", each.key)[0]
+  name     = split("/", each.key)[1]
+}
+
 resource "forgejo_repository_archive" "listed" {
   for_each = { for name, repo in local.forgejo_repositories : name => repo if try(repo.archived, false) }
   owner    = split("/", each.key)[0]
@@ -236,13 +250,21 @@ locals {
 
   # merge-queue writes each user's go.mod and go.sum bump straight onto its default branch once
   # a library it tested them with lands (MQ-8, RLMQ-6), so a go suite repository's branch takes
-  # pushes from merge-queue's Forgejo user alone (forgejo_branch_protection.bumped).
-  forgejo_bump_pusher = "merge-queue"
-  forgejo_bumped      = { for name, suites in local.forgejo_protected : name => suites if contains(suites, "go") }
+  # pushes from merge-queue's Forgejo user alone (forgejo_branch_protection.bumped). So does a
+  # repository whose crates or pull requests anvil reads (the topics in forgejo_anvil_topics,
+  # ATT-55): merge-queue pushes its Cargo bumps (a tag edit and cargo update -p) and its own
+  # landing commit for a library with Cargo users or a set, which a Rust-only repository runs no
+  # go suite to be given. A repository without them is bumped exactly as before.
+  forgejo_bump_pusher  = "merge-queue"
+  forgejo_anvil_topics = ["anvil-cargo", "anvil-sets"]
+  forgejo_bumped = {
+    for name, suites in local.forgejo_protected : name => suites
+    if contains(suites, "go") || length(setintersection(local.forgejo_repositories[name].topics, local.forgejo_anvil_topics)) > 0
+  }
 }
 
 resource "forgejo_branch_protection" "listed" {
-  for_each              = { for name, suites in local.forgejo_protected : name => suites if !contains(suites, "go") }
+  for_each              = { for name, suites in local.forgejo_protected : name => suites if !contains(keys(local.forgejo_bumped), name) }
   repository_id         = data.forgejo_repository.listed[each.key].id
   branch_name           = data.forgejo_repository.listed[each.key].default_branch
   enable_push           = false
@@ -252,9 +274,10 @@ resource "forgejo_branch_protection" "listed" {
   # The list decides which suites a pull request must pass. A new rule also refuses pushes, as
   # Fleet made them; after that, whether pushes are taken (romaine-life/at takes fzt-frontend's
   # menu edits straight to main) and the other rules (rejected reviews, an outdated branch, who
-  # may push) stay as each repository has them. A go suite repository's rule is bumped's below:
-  # one that gains or loses the go suite moves between the two with a moved block, or the apply
-  # deletes its rule and creates it again.
+  # may push) stay as each repository has them. A go suite repository's rule is bumped's below,
+  # as is one carrying an anvil topic: one that gains or loses the go suite or its last anvil
+  # topic moves between the two with a moved block, or the apply deletes its rule and creates it
+  # again.
   lifecycle {
     ignore_changes = [
       enable_push,
