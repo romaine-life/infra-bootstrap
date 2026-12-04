@@ -39,14 +39,15 @@ locals {
     "nelsong6/home-cluster"                       = { topics = ["ci-cluster-service", "ci-powershell"] }
     "nelsong6/home-hub"                           = { topics = ["ci-cluster-service", "ci-go", "cluster-image"] }
     "nelsong6/jellyfin"                           = { topics = ["ci-cluster-service", "nas"] }
-    "nelsong6/journal-biking"                     = { topics = ["ci-docs"] }
-    "nelsong6/journal-career"                     = { topics = ["ci-docs", "release-source"] }
-    "nelsong6/journal-dreams"                     = { topics = ["ci-docs"] }
-    "nelsong6/journal-llm-philosophy"             = { topics = ["ci-docs", "release-source"] }
-    "nelsong6/journal-music"                      = { topics = ["ci-docs"] }
-    "nelsong6/journal-politics"                   = { topics = ["ci-docs", "release-source"] }
-    "nelsong6/journal-psychology-philosophy"      = { topics = ["ci-docs", "release-source"] }
-    "nelsong6/journal-technology-philosophy"      = { topics = ["ci-docs"] }
+    "nelsong6/journal-biking"                     = { topics = ["ci-docs"], archived = true }
+    "nelsong6/journal-career"                     = { topics = ["ci-docs", "release-source"], archived = true }
+    "nelsong6/journal-dreams"                     = { topics = ["ci-docs"], archived = true }
+    "nelsong6/journal-llm-philosophy"             = { topics = ["ci-docs", "release-source"], archived = true }
+    "nelsong6/journal-music"                      = { topics = ["ci-docs"], archived = true }
+    "nelsong6/journal-politics"                   = { topics = ["ci-docs", "release-source"], archived = true }
+    "nelsong6/journal-psychology-philosophy"      = { topics = ["ci-docs", "release-source"], archived = true }
+    "nelsong6/journal-technology-philosophy"      = { topics = ["ci-docs"], archived = true }
+    "nelsong6/journals"                           = { topics = ["ci-docs"] }
     "nelsong6/lights-phone"                       = { topics = ["ci-release", "release-external"] }
     "nelsong6/looper"                             = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "nelsong6/music-core"                         = { topics = ["ci-release", "ci-rust", "release-external", "rust-test-windows"] }
@@ -64,7 +65,7 @@ locals {
     "nelsong6/spotify-player"                     = { topics = ["app", "ci-cluster-service", "ci-release", "ci-rust", "cluster-image", "release-rust", "release-source-list", "rust-build-linux-amd64", "rust-build-windows-amd64", "rust-machete", "rust-test-windows", "rust-typos", "version-from-manifest"] }
     "nelsong6/torrent"                            = { topics = ["ci-cluster-service", "cluster-image"] }
     "nelsong6/tuner"                              = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
-    "nelsong6/ux-journal"                         = { topics = ["ci-docs", "release-source"] }
+    "nelsong6/ux-journal"                         = { topics = ["ci-docs", "release-source"], archived = true }
     "romaine-life/agalmata"                       = { topics = ["ci-docs"] }
     "romaine-life/agent-guidance"                 = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/alertstate"                     = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
