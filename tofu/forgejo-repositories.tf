@@ -70,7 +70,7 @@ locals {
     "romaine-life/agent-guidance"                 = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/alertstate"                     = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/ambience"                       = { topics = ["ci-go", "ci-tofu", "ci-web-app", "web-image"] }
-    "romaine-life/anvil-proof-app"                = { topics = ["anvil-cargo", "ci-rust", "rust-test-windows"] }
+    "romaine-life/anvil-proof-app"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-test-windows"] }
     "romaine-life/anvil-proof-lib"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-module", "rust-test-windows"] }
     "romaine-life/at"                             = { topics = ["app", "ci-powershell", "ci-release", "release-powershell", "windows-powershell"] }
     "romaine-life/at-claude"                      = { topics = ["app", "ci-go", "ci-release", "release-go"] }
