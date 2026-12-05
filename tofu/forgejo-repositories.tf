@@ -80,6 +80,7 @@ locals {
     "romaine-life/anvil-proof-app"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-test-windows"] }
     "romaine-life/anvil-proof-lib"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-module", "rust-test-windows"] }
     "romaine-life/at"                             = { topics = ["app", "ci-powershell", "ci-release", "release-powershell", "windows-powershell"] }
+    "ordos/at-app"                                = { topics = ["ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"] }
     "ordos/at-claude"                             = { topics = ["anvil-sets", "ci-go", "ci-release", "release-module"] }
     "romaine-life/at-home-tools"                  = { topics = ["ci-docs"], archived = true }
     "ordos/language"                              = { topics = ["ci-cmake", "ci-go", "ci-release", "ci-rust", "cmake-test-linux", "cmake-test-windows", "go-test-windows", "release-module", "rust-test-windows"] }
