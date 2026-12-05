@@ -81,7 +81,7 @@ locals {
     "romaine-life/at"                             = { topics = ["app", "ci-powershell", "ci-release", "release-powershell", "windows-powershell"] }
     "ordos/at-claude"                             = { topics = ["app", "ci-go", "ci-release", "release-go"] }
     "romaine-life/at-home-tools"                  = { topics = ["ci-docs"], archived = true }
-    "ordos/language"                              = { topics = ["ci-cmake", "cmake-test-linux", "cmake-test-windows"] }
+    "ordos/language"                              = { topics = ["ci-cmake", "ci-go", "ci-release", "ci-rust", "cmake-test-linux", "cmake-test-windows", "go-test-windows", "release-module", "rust-test-windows"] }
     "ordos/window"                                = { topics = ["app", "ci-release", "ci-rust", "release-archive", "release-rust", "rust-build-windows-amd64", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/at-update"                      = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "ordos/attend"                                = { topics = ["ci-go", "ci-release", "go-test-linux", "library", "release-module"] }
