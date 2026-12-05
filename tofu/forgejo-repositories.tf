@@ -199,7 +199,7 @@ locals {
     "ordos/replicant"                             = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-windows", "release-module"] }
     "ordos/transcript"                            = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-linux", "library", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/travel"                         = { topics = ["ci-cluster-service", "ci-docs", "ci-web-app", "web-image"] }
-    "ordos/tuimail"                               = { topics = ["anvil-cargo", "anvil-sets", "ci-cluster-service", "ci-release", "ci-rust", "cluster-image", "release-module", "rust-audit", "rust-test-linux", "rust-test-windows", "service-greenmail"] }
+    "ordos/tuimail"                               = { topics = ["anvil-cargo", "anvil-sets", "ci-cluster-service", "ci-release", "ci-rust", "cluster-image", "release-module", "rust-audit", "rust-test-linux", "rust-test-windows"] }
     "ordos/uniseg"                                = { topics = ["ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"] }
     "ordos/where-nelson"                          = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"] }
     "ordos/window-shot"                           = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-windows", "release-module"] }
