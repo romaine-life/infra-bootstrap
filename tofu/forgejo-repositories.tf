@@ -31,7 +31,7 @@ locals {
     "ordos/roles"                                 = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "ordos/requests"                              = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "ordos/move"                                  = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
-    "ordos/ordos"                                 = { topics = ["app", "ci-go", "ci-release", "ci-rust", "go-test-windows", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
+    "ordos/ordos"                                 = { topics = ["anvil-cargo", "anvil-sets", "app", "ci-go", "ci-release", "ci-rust", "go-test-windows", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "nelsong6/avatar-pack"                        = { topics = ["applier-avatars.home", "ci-release", "ci-rust", "release-module"] }
     "nelsong6/avatars"                            = { topics = ["ci-cluster-service", "ci-go", "cluster-image"] }
     "nelsong6/emulation-screensaver"              = { topics = ["ci-docs"] }
