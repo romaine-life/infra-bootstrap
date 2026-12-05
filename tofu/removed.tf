@@ -33,7 +33,7 @@ removed {
 
 # OSMS owns Loki storage and workload identity from romaine-life/osms/tofu.
 # Forget the old shared-infra state entries without deleting the live storage
-# account, containers, identity, role assignment, or GitHub variable.
+# account, containers, identity or role assignment.
 
 removed {
   from = azurerm_storage_account.loki
@@ -57,8 +57,4 @@ removed {
 
 removed {
   from = azurerm_federated_identity_credential.cluster_loki
-}
-
-removed {
-  from = github_actions_variable.loki_identity_client_id
 }

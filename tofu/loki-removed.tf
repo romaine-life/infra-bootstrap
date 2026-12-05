@@ -45,11 +45,3 @@ removed {
     destroy = false
   }
 }
-
-removed {
-  from = github_actions_variable.loki_identity_client_id
-
-  lifecycle {
-    destroy = false
-  }
-}

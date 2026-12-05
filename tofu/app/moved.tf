@@ -23,8 +23,3 @@ moved {
   from = azuread_application_federated_identity_credential.github_actions_prod
   to   = module.web[0].azuread_application_federated_identity_credential.github_actions_prod
 }
-
-moved {
-  from = github_actions_variable.google_client_id
-  to   = module.web[0].github_actions_variable.google_client_id
-}

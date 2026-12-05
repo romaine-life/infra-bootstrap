@@ -46,11 +46,11 @@ Tofu outputs → Key Vault → ExternalSecrets Operator → K8s Secrets. No manu
 
 ## App Onboarding
 
-The app module (`tofu/app/main.tf`) creates per-app: GitHub repo, Azure AD app registration + service principal, OIDC federated credentials, and GitHub Actions variables. Setting `ci_only = true` skips web roles.
+The app module (`tofu/app/main.tf`) creates per-app: Azure AD app registration + service principal and OIDC federated credentials (its Forgejo CI's in `tofu/forgejo-ci.tf`, its Actions variables in `tofu/forgejo-variables.tf`). Tofu makes no GitHub API call: GitHub repositories and their settings are outside tofu (IB-15). Setting `ci_only = true` skips web roles.
 
 ## Tofu → workflow wiring
 
-For values produced by tofu that an internal workflow needs (SP client IDs, storage account names, secret URIs), use `output "x" { value = ... }` + `tofu output -raw x` at runtime against this repo's state. State stays the single source of truth, no drift between vars and reality, rotations don't need a tofu re-apply just to push the new value. App repos read the state by minting their CI SP an OIDC Azure token and granting it `Storage Blob Data Reader` on `nelsontofu/tfstate` (see e.g. `tofu/agent-screenshots.tf::glimmung_ci_tfstate_reader`); the workflow then runs `tofu init -backend-config=...` against the infra-bootstrap state and reads outputs. Avoid `github_actions_variable` for tofu-produced values — the only unavoidable exceptions are Tier-0 vars the workflow needs *before* it can `tofu init`: `ARM_CLIENT_ID`, `ARM_TENANT_ID`, `ARM_SUBSCRIPTION_ID`.
+For values produced by tofu that an internal workflow needs (SP client IDs, storage account names, secret URIs), use `output "x" { value = ... }` + `tofu output -raw x` at runtime against this repo's state. State stays the single source of truth, no drift between vars and reality, rotations don't need a tofu re-apply just to push the new value. App repos read the state by minting their CI SP an OIDC Azure token and granting it `Storage Blob Data Reader` on `nelsontofu/tfstate` (see e.g. `tofu/agent-screenshots.tf::glimmung_ci_tfstate_reader`); the workflow then runs `tofu init -backend-config=...` against the infra-bootstrap state and reads outputs. The only Actions variables tofu writes are the Tier-0 ones a workflow needs *before* it can `tofu init` (`ARM_CLIENT_ID`, `ARM_TENANT_ID`, `ARM_SUBSCRIPTION_ID`), on Forgejo (`tofu/forgejo-variables.tf`).
 
 ## SSO
 
@@ -62,7 +62,7 @@ ArgoCD authenticates humans as a **native OIDC relying party** directly to **aut
 - **my-homepage**, **kill-me**, **plant-agent**, **investing**, **house-hunt**, **llm-explorer**, **ambience**, **tank-operator**, **glimmung**, **chess-tactics**, **pokemon-generator**, **pokosmari**, **dungeon-crawler**, **travel** — apps on AKS (each namespace + Deployment + HTTPRoute)
 - **bender-world**, **eight-queens**, **lights**, **landing-page** — frontend-only SWAs (intentional, kept as SWAs)
 - **macrocraft** — Godot RTS about programmable unit behavior; desktop game, repo + CI identity only (`ci_only`, no hosting)
-- **pipeline-templates** — reusable GitHub Actions workflows
+- **pipeline-templates** — the shared CI suites
 
 ## Historical Notes
 

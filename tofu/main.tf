@@ -16,9 +16,7 @@ data "azurerm_resource_group" "main" {
 }
 
 locals {
-  # `cluster_subscription_id` is still emitted as a `github_actions_variable`
-  # for downstream app workflows (see app/main.tf). The `var.* != ""` shape is
-  # preserved because the variable is optional from the workflow's POV.
+  # The `var.* != ""` shape is preserved because the variable is optional.
   cluster_subscription_id         = var.cluster_subscription_id != "" ? var.cluster_subscription_id : data.azurerm_client_config.current.subscription_id
   cluster_resource_group_name     = azurerm_resource_group.cluster.name
   cluster_resource_group_location = azurerm_resource_group.cluster.location
@@ -182,24 +180,49 @@ locals {
   app_default_branch = {
     "fzt" = "main"
   }
-  private_apps    = toset(["dungeon-crawler", "lights", "travel"])
-  auto_merge_apps = toset(["ambience"])
-  app_topics = {
-    "fzt-desktop"        = ["fzt-downstream"]
-    "chess-tactics"      = ["game", "roguelike", "chess"]
-    "macrocraft"         = ["game", "rts", "godot"]
-    "mcp-argocd"         = ["mcp-server", "tank-operator"]
-    "mcp-auth"           = ["mcp-server", "tank-operator", "auth"]
-    "mcp-azure-personal" = ["mcp-server", "tank-operator"]
-    "mcp-grafana"        = ["mcp-server", "tank-operator", "observability"]
-    "mcp-github"         = ["mcp-server", "tank-operator"]
-    "mcp-glimmung"       = ["mcp-server", "glimmung"]
-    "mcp-k8s"            = ["mcp-server", "tank-operator"]
-    "mcp-tank-operator"  = ["mcp-server", "tank-operator"]
-    "platform-mcp"       = ["mcp-server", "tank-operator"]
-    "my-homepage"        = ["fzt-downstream"]
+
+  # GitHub's numeric IDs for the romaine-life organization and each app's repository, which
+  # the durable-ID GitHub Actions federated credentials embed (app/main.tf). Recorded from the
+  # state the GitHub provider left when tofu stopped reading GitHub (IB-15); GitHub never
+  # changes either.
+  github_owner_id = 289759153
+  github_repo_ids = {
+    "ambience"           = 1215364466
+    "auth"               = 1240096366
+    "bender-world"       = 249341013
+    "chess-tactics"      = 1261641826
+    "dungeon-crawler"    = 1472442545
+    "eight-queens"       = 1171414424
+    "fzt"                = 1199810575
+    "fzt-automate"       = 1204245443
+    "fzt-browser"        = 1212844432
+    "fzt-desktop"        = 1215643051
+    "fzt-picker"         = 1203088221
+    "fzt-terminal"       = 1204271283
+    "glimmung"           = 1223844612
+    "house-hunt"         = 1202999875
+    "kill-me"            = 1163732529
+    "lights"             = 1195947285
+    "llm-explorer"       = 1211104156
+    "logline"            = 1472801713
+    "macrocraft"         = 1420193522
+    "mcp-argocd"         = 1229422004
+    "mcp-auth"           = 1240362618
+    "mcp-azure-personal" = 1229422038
+    "mcp-github"         = 1229422020
+    "mcp-glimmung"       = 1229422077
+    "mcp-grafana"        = 1258741513
+    "mcp-k8s"            = 1229421992
+    "mcp-tank-operator"  = 1233261960
+    "my-homepage"        = 191744554
+    "platform-mcp"       = 1229422060
+    "pokemon-generator"  = 1469530690
+    "pokosmari"          = 1471237028
+    "spirelens"          = 1215449366
+    "tank-operator"      = 1220499061
+    "terminal-share"     = 1463840215
+    "travel"             = 1475962041
   }
-  app_pages_branch = {}
   # Let each app CI principal grant Microsoft Graph app-role assignments,
   # including tenant-wide roles that a downstream app stack may need.
   default_graph_app_role_values = toset([
@@ -244,59 +267,6 @@ resource "azurerm_key_vault_secret" "card_utility_stats_vm_admin_password" {
   name         = "card-utility-stats-vm-admin-password"
   key_vault_id = data.azurerm_key_vault.main.id
   value        = random_password.card_utility_stats_vm_admin.result
-}
-
-import {
-  to = module.app_org["fzt"].github_repository.repo
-  id = "fzt"
-}
-
-# chess-tactics: created during the name migration so app code could be pushed
-# before infra-bootstrap's next apply. Import lets tofu manage the repo settings
-# and app CI identity from here onward.
-import {
-  to = module.app_org["chess-tactics"].github_repository.repo
-  id = "chess-tactics"
-}
-
-# ambience: pre-existing repo created manually during the initial AKS
-# bring-up. Bringing into tofu so CI federated creds + AcrPush get managed
-# alongside the other k8s_apps.
-import {
-  to = module.app_org["ambience"].github_repository.repo
-  id = "ambience"
-}
-
-# The following repos were created outside infra-bootstrap (fzt-frontend and
-# fzt-automate on 2026-04-07 as stubs, fzt-browser on 2026-04-16 during the
-# split, fzt-picker pre-split). Import tells tofu they already exist.
-
-import {
-  to = module.app_org["fzt-automate"].github_repository.repo
-  id = "fzt-automate"
-}
-
-import {
-  to = module.app_org["fzt-browser"].github_repository.repo
-  id = "fzt-browser"
-}
-
-import {
-  to = module.app_org["fzt-picker"].github_repository.repo
-  id = "fzt-picker"
-}
-
-# llm-explorer: pre-existing repo on master branch. Needs the full web
-# sub-module (not ci_only) since it's an app with a frontend; currently
-# local-only but will be deployed as a SWA later.
-import {
-  to = module.app_org["llm-explorer"].github_repository.repo
-  id = "llm-explorer"
-}
-
-import {
-  to = module.app_org["spirelens"].github_repository.repo
-  id = "spirelens"
 }
 
 # card-utility-stats was renamed to spirelens on github.com. Rename the
@@ -486,10 +456,8 @@ module "app" {
   manages_subscription_resources = contains(local.runs_own_tofu_apps, each.key)
   manages_role_assignments       = contains(local.runs_own_tofu_apps, each.key)
   default_branch                 = lookup(local.app_default_branch, each.key, "main")
-  visibility                     = contains(local.private_apps, each.key) ? "private" : "public"
-  topics                         = lookup(local.app_topics, each.key, [])
-  pages_branch                   = lookup(local.app_pages_branch, each.key, "")
-  allow_auto_merge               = contains(local.auto_merge_apps, each.key)
+  github_owner_id                = local.github_owner_id
+  github_repo_id                 = local.github_repo_ids[each.key]
   key_vault_name                 = data.azurerm_key_vault.main.name
   key_vault_id                   = data.azurerm_key_vault.main.id
   app_config_id                  = azurerm_app_configuration.main.id
@@ -499,14 +467,12 @@ module "app" {
   arm_tenant_id                  = data.azurerm_client_config.current.tenant_id
   arm_subscription_id            = data.azurerm_client_config.current.subscription_id
   cluster_subscription_id        = local.cluster_subscription_id
-  google_client_id               = data.azurerm_key_vault_secret.google_oauth_client_id.value
   extra_graph_app_role_values    = setunion(local.default_graph_app_role_values, lookup(local.extra_graph_app_role_values, each.key, toset([])))
 }
 
 module "app_org" {
   source = "./app"
   providers = {
-    github          = github
     azurerm         = azurerm
     azurerm.cluster = azurerm.cluster
   }
@@ -518,10 +484,8 @@ module "app_org" {
   manages_subscription_resources = contains(local.runs_own_tofu_apps, each.key)
   manages_role_assignments       = contains(local.runs_own_tofu_apps, each.key)
   default_branch                 = lookup(local.app_default_branch, each.key, "main")
-  visibility                     = contains(local.private_apps, each.key) ? "private" : "public"
-  topics                         = lookup(local.app_topics, each.key, [])
-  pages_branch                   = lookup(local.app_pages_branch, each.key, "")
-  allow_auto_merge               = contains(local.auto_merge_apps, each.key)
+  github_owner_id                = local.github_owner_id
+  github_repo_id                 = local.github_repo_ids[each.key]
   key_vault_name                 = data.azurerm_key_vault.main.name
   key_vault_id                   = data.azurerm_key_vault.main.id
   app_config_id                  = azurerm_app_configuration.main.id
@@ -531,6 +495,5 @@ module "app_org" {
   arm_tenant_id                  = data.azurerm_client_config.current.tenant_id
   arm_subscription_id            = data.azurerm_client_config.current.subscription_id
   cluster_subscription_id        = local.cluster_subscription_id
-  google_client_id               = data.azurerm_key_vault_secret.google_oauth_client_id.value
   extra_graph_app_role_values    = setunion(local.default_graph_app_role_values, lookup(local.extra_graph_app_role_values, each.key, toset([])))
 }

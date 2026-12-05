@@ -46,7 +46,7 @@ Tofu outputs → Key Vault → ExternalSecrets Operator → K8s Secrets. No manu
 
 ## App Onboarding
 
-The app module (`tofu/app/main.tf`) creates per-app: GitHub repo, Azure AD app registration + service principal, OIDC federated credentials, and GitHub Actions variables. Setting `ci_only = true` skips web roles.
+The app module (`tofu/app/main.tf`) creates per-app: Azure AD app registration + service principal and OIDC federated credentials (its Forgejo CI's in `tofu/forgejo-ci.tf`, its Actions variables in `tofu/forgejo-variables.tf`). Tofu makes no GitHub API call: GitHub repositories and their settings are outside tofu (IB-15). Setting `ci_only = true` skips web roles.
 
 ## SSO
 

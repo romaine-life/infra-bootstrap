@@ -11,9 +11,6 @@ terraform {
     azurerm = {
       source = "hashicorp/azurerm"
     }
-    github = {
-      source = "integrations/github"
-    }
   }
 }
 
@@ -54,10 +51,6 @@ variable "cosmos_account_name" {
 }
 
 variable "cosmos_resource_group_name" {
-  type = string
-}
-
-variable "google_client_id" {
   type = string
 }
 
@@ -123,11 +116,4 @@ resource "azuread_application_federated_identity_credential" "github_actions_dev
   audiences      = ["api://AzureADTokenExchange"]
   issuer         = "https://token.actions.githubusercontent.com"
   subject        = "repo:${var.repo_full_name}:environment:dev"
-}
-
-# GitHub Actions variables
-resource "github_actions_variable" "google_client_id" {
-  repository    = var.repo_name
-  variable_name = "GOOGLE_CLIENT_ID"
-  value         = var.google_client_id
 }

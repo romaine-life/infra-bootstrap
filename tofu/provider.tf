@@ -7,9 +7,6 @@ terraform {
     azuread = {
       source = "hashicorp/azuread"
     }
-    github = {
-      source = "integrations/github"
-    }
     azapi = {
       source = "azure/azapi"
     }
@@ -59,25 +56,4 @@ provider "azurerm" {
 
 provider "azuread" {
   use_oidc = true
-}
-
-# Single GitHub provider for the romaine-life org, authenticating as the
-# org-owned `infra-bootstrap-github-app` (app id 3942172, app-auth). Its
-# credentials are read from romaine-kv as ephemeral values, so they stay out of
-# the state and the plan.
-ephemeral "azurerm_key_vault_secret" "github_app" {
-  for_each = toset(["id", "installation-id", "private-key"])
-
-  name         = "infra-bootstrap-github-app-${each.key}"
-  key_vault_id = data.azurerm_key_vault.main.id
-}
-
-provider "github" {
-  owner = "romaine-life"
-
-  app_auth {
-    id              = ephemeral.azurerm_key_vault_secret.github_app["id"].value
-    installation_id = ephemeral.azurerm_key_vault_secret.github_app["installation-id"].value
-    pem_file        = ephemeral.azurerm_key_vault_secret.github_app["private-key"].value
-  }
 }

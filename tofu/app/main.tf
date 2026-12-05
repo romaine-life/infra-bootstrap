@@ -1,8 +1,5 @@
 terraform {
   required_providers {
-    github = {
-      source = "integrations/github"
-    }
     azuread = {
       source = "hashicorp/azuread"
     }
@@ -40,13 +37,29 @@ variable "arm_subscription_id" {
 }
 
 variable "cluster_subscription_id" {
-  description = "Azure subscription ID for the AKS cluster. Per-app SPs get Owner here unconditionally — app-specific cluster-scope grants (workload UAMIs, federated credentials, etc.) belong in the app's own tofu, not in infra-bootstrap, and Owner is what enables that. The CLUSTER_SUBSCRIPTION_ID GitHub Actions variable is also set on every app's repo so per-app tofu can reference this sub without hardcoding the GUID."
+  description = "Azure subscription ID for the AKS cluster. Per-app SPs get Owner here unconditionally — app-specific cluster-scope grants (workload UAMIs, federated credentials, etc.) belong in the app's own tofu, not in infra-bootstrap, and Owner is what enables that."
   type        = string
 }
 
 variable "default_branch" {
   type    = string
   default = "main"
+}
+
+variable "github_owner" {
+  description = "Owner of the app's GitHub repository, for its GitHub Actions federated credentials."
+  type        = string
+  default     = "romaine-life"
+}
+
+variable "github_owner_id" {
+  description = "Numeric GitHub ID of github_owner, for the durable-ID federated credential subjects."
+  type        = number
+}
+
+variable "github_repo_id" {
+  description = "Numeric GitHub ID of the app's repository, for the durable-ID federated credential subjects."
+  type        = number
 }
 
 variable "ci_only" {
@@ -56,12 +69,12 @@ variable "ci_only" {
 }
 
 # ── Optional capability opt-ins ──────────────────────────────────────
-# Independent of ci_only. Each flag turns on the specific Azure / GitHub
-# Actions plumbing required for a downstream capability. Defaults are
+# Independent of ci_only. Each flag turns on the specific Azure plumbing
+# required for a downstream capability. Defaults are
 # false; the root module enables them per-app via locals.
 
 variable "tfstate_access" {
-  description = "When true, grant Storage Blob Data Contributor at subscription scope and set the TFSTATE_STORAGE_ACCOUNT repo variable so this app's CI SP can read/write the shared `nelsontofu` state backend. Required for any repo that runs its own `tofu` pipeline."
+  description = "When true, grant Storage Blob Data Contributor at subscription scope so this app's CI SP can read/write the shared `nelsontofu` state backend. Required for any repo that runs its own `tofu` pipeline."
   type        = bool
   default     = false
 }
@@ -76,30 +89,6 @@ variable "manages_role_assignments" {
   description = "When true, grant Role Based Access Control Administrator at subscription scope so this app's CI SP can create/destroy `azurerm_role_assignment` resources. Contributor explicitly excludes role assignment write, so apps whose `tofu` declares role assignments need this in addition to `manages_subscription_resources`."
   type        = bool
   default     = false
-}
-
-variable "visibility" {
-  description = "GitHub repository visibility: public or private."
-  type        = string
-  default     = "public"
-}
-
-variable "topics" {
-  description = "GitHub repository topics for categorization and discovery."
-  type        = list(string)
-  default     = []
-}
-
-variable "allow_auto_merge" {
-  description = "Allow PRs to be set to merge automatically once checks pass."
-  type        = bool
-  default     = false
-}
-
-variable "pages_branch" {
-  description = "Branch to serve GitHub Pages from. Empty string disables Pages."
-  type        = string
-  default     = ""
 }
 
 # ── Web-only variables (ignored when ci_only = true) ────────────────
@@ -124,11 +113,6 @@ variable "cosmos_resource_group_name" {
   default = ""
 }
 
-variable "google_client_id" {
-  type    = string
-  default = ""
-}
-
 variable "extra_graph_app_role_values" {
   description = "Additional Microsoft Graph application role values to grant to the app CI service principal."
   type        = set(string)
@@ -136,34 +120,6 @@ variable "extra_graph_app_role_values" {
 }
 
 # ── Core resources (all apps) ──────────────────────────────────────
-
-resource "github_repository" "repo" {
-  name       = var.name
-  visibility = var.visibility
-  auto_init  = true
-  topics     = var.topics
-
-  # terraform-github-provider defaults has_issues to false, unlike GitHub's
-  # web UI which defaults it to true. Explicitly enable so new apps land
-  # with issues on.
-  has_issues = true
-
-  allow_merge_commit     = false
-  allow_squash_merge     = true
-  allow_rebase_merge     = false
-  delete_branch_on_merge = true
-  allow_auto_merge       = var.allow_auto_merge
-
-  dynamic "pages" {
-    for_each = var.pages_branch != "" ? [1] : []
-    content {
-      source {
-        branch = var.pages_branch
-        path   = "/"
-      }
-    }
-  }
-}
 
 # `azuread_client_config` resolves to whichever identity is currently
 # running this apply — i.e. infra-bootstrap's own tofu CI SP. Used below
@@ -259,13 +215,20 @@ resource "azurerm_role_assignment" "cluster_subscription_owner" {
   principal_id         = azuread_service_principal.app.object_id
 }
 
-# OIDC federated credentials — default branch + pull requests
+# OIDC federated credentials for the app's GitHub Actions — default branch + pull requests.
+# Tofu no longer reads GitHub (IB-15): the repository's owner, its owner's numeric ID and the
+# repository's numeric ID are fixed values, recorded from the state the GitHub provider left.
+locals {
+  github_full_name = "${var.github_owner}/${var.name}"
+  github_durable   = "${var.github_owner}@${var.github_owner_id}/${var.name}@${var.github_repo_id}"
+}
+
 resource "azuread_application_federated_identity_credential" "github_actions_main" {
   application_id = azuread_application.app.id
   display_name   = "${var.name}-github-actions-${var.default_branch}"
   audiences      = ["api://AzureADTokenExchange"]
   issuer         = "https://token.actions.githubusercontent.com"
-  subject        = "repo:${github_repository.repo.full_name}:ref:refs/heads/${var.default_branch}"
+  subject        = "repo:${local.github_full_name}:ref:refs/heads/${var.default_branch}"
 }
 
 resource "azuread_application_federated_identity_credential" "github_actions_pr" {
@@ -273,7 +236,7 @@ resource "azuread_application_federated_identity_credential" "github_actions_pr"
   display_name   = "${var.name}-github-actions-pr"
   audiences      = ["api://AzureADTokenExchange"]
   issuer         = "https://token.actions.githubusercontent.com"
-  subject        = "repo:${github_repository.repo.full_name}:pull_request"
+  subject        = "repo:${local.github_full_name}:pull_request"
 }
 
 # GitHub mints repos created after its durable-ID OIDC rollout with subjects
@@ -283,16 +246,12 @@ resource "azuread_application_federated_identity_credential" "github_actions_pr"
 # failed Azure login with AADSTS700213 three times, template pinned or not).
 # Pre-rollout repos still present classic subjects. Register both forms: FIC
 # matching is exact, so whichever form a repo doesn't present is inert.
-data "github_user" "repo_owner" {
-  username = split("/", github_repository.repo.full_name)[0]
-}
-
 resource "azuread_application_federated_identity_credential" "github_actions_main_durable" {
   application_id = azuread_application.app.id
   display_name   = "${var.name}-github-actions-${var.default_branch}-durable"
   audiences      = ["api://AzureADTokenExchange"]
   issuer         = "https://token.actions.githubusercontent.com"
-  subject        = "repo:${split("/", github_repository.repo.full_name)[0]}@${data.github_user.repo_owner.id}/${github_repository.repo.name}@${github_repository.repo.repo_id}:ref:refs/heads/${var.default_branch}"
+  subject        = "repo:${local.github_durable}:ref:refs/heads/${var.default_branch}"
 }
 
 resource "azuread_application_federated_identity_credential" "github_actions_pr_durable" {
@@ -300,42 +259,7 @@ resource "azuread_application_federated_identity_credential" "github_actions_pr_
   display_name   = "${var.name}-github-actions-pr-durable"
   audiences      = ["api://AzureADTokenExchange"]
   issuer         = "https://token.actions.githubusercontent.com"
-  subject        = "repo:${split("/", github_repository.repo.full_name)[0]}@${data.github_user.repo_owner.id}/${github_repository.repo.name}@${github_repository.repo.repo_id}:pull_request"
-}
-
-resource "github_actions_variable" "key_vault_name" {
-  repository    = github_repository.repo.name
-  variable_name = "KEY_VAULT_NAME"
-  value         = var.key_vault_name
-}
-
-resource "github_actions_variable" "arm_client_id" {
-  repository    = github_repository.repo.name
-  variable_name = "ARM_CLIENT_ID"
-  value         = azuread_application.app.client_id
-}
-
-resource "github_actions_variable" "arm_tenant_id" {
-  repository    = github_repository.repo.name
-  variable_name = "ARM_TENANT_ID"
-  value         = var.arm_tenant_id
-}
-
-resource "github_actions_variable" "arm_subscription_id" {
-  repository    = github_repository.repo.name
-  variable_name = "ARM_SUBSCRIPTION_ID"
-  value         = var.arm_subscription_id
-}
-
-# CLUSTER_SUBSCRIPTION_ID — set on every app's repo regardless of whether
-# the app touches the cluster sub. Cheap to publish, useful for any per-app
-# tofu that wants to construct cross-sub data lookups / scope strings
-# without hardcoding the GUID. Empty string allowed for setups with no
-# dedicated cluster sub.
-resource "github_actions_variable" "cluster_subscription_id" {
-  repository    = github_repository.repo.name
-  variable_name = "CLUSTER_SUBSCRIPTION_ID"
-  value         = var.cluster_subscription_id
+  subject        = "repo:${local.github_durable}:pull_request"
 }
 
 # ── Tofu state backend access (opt-in via var.tfstate_access) ──────
@@ -351,25 +275,14 @@ resource "azurerm_role_assignment" "storage_blob_contributor" {
   principal_id         = azuread_service_principal.app.object_id
 }
 
-resource "github_actions_variable" "tfstate_storage_account" {
-  count         = var.tfstate_access ? 1 : 0
-  repository    = github_repository.repo.name
-  variable_name = "TFSTATE_STORAGE_ACCOUNT"
-  value         = "nelsontofu"
-}
-
 # ── Web app resources (skipped when ci_only = true) ────────────────
 
 module "web" {
   source = "./web"
   count  = var.ci_only ? 0 : 1
 
-  # Pass the repo's resource attribute (not the input string) so tofu sees
-  # this submodule's `github_actions_variable` resources as dependent on
-  # the repo's creation. Without this, on a brand-new app's first apply,
-  # the variable POSTs race the repo create and 404.
-  repo_name                   = github_repository.repo.name
-  repo_full_name              = github_repository.repo.full_name
+  repo_name                   = var.name
+  repo_full_name              = local.github_full_name
   principal_id                = azuread_service_principal.app.object_id
   application_id              = azuread_application.app.id
   arm_subscription_id         = var.arm_subscription_id
@@ -378,6 +291,5 @@ module "web" {
   cosmos_account_id           = var.cosmos_account_id
   cosmos_account_name         = var.cosmos_account_name
   cosmos_resource_group_name  = var.cosmos_resource_group_name
-  google_client_id            = var.google_client_id
   extra_graph_app_role_values = var.extra_graph_app_role_values
 }
