@@ -143,7 +143,7 @@ locals {
     "romaine-life/logship"                        = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-windows"] }
     "romaine-life/macrocraft"                     = { topics = ["ci-docs", "game", "godot", "rts"] }
     "romaine-life/magnet-open"                    = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
-    "ordos/menu-save"                             = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-windows", "release-module"] }
+    "ordos/menu-save"                             = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/merge-queue"                    = { topics = ["ci-cluster-service", "ci-go", "cluster-image", "go-cargo", "go-race"] }
     "romaine-life/mgba"                           = { topics = ["app", "ci-release", "version-from-manifest"] }
     "romaine-life/my-homepage"                    = { topics = ["ci-cluster-service", "ci-tofu", "ci-web-app", "fzt-downstream", "web-image"] }
