@@ -189,12 +189,12 @@ locals {
     "ordos/strip-protocol"                        = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-windows"] }
     "ordos/strip-store"                           = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-windows"] }
     "ordos/tcell-types"                           = { topics = ["ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"] }
-    "ordos/term-share"                            = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-windows", "release-module"] }
+    "ordos/term-share"                            = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "ordos/termconsole"                           = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/terminal-share"                 = { topics = ["ci-cluster-service", "ci-go", "ci-tofu", "ci-web-app", "web-image"] }
     "romaine-life/terraform-provider-forgejo"     = { topics = ["ci-go", "ci-release", "release-go", "release-tofu-provider", "service-forgejo"] }
     "romaine-life/terraform-provider-openproject" = { topics = ["ci-go", "ci-release", "release-go", "release-tofu-provider"] }
-    "ordos/preview"                               = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-windows", "release-module"] }
+    "ordos/preview"                               = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "ordos/strip"                                 = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-windows", "release-module"] }
     "ordos/replicant"                             = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-windows", "release-module"] }
     "ordos/transcript"                            = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-linux", "library", "release-module", "rust-test-linux", "rust-test-windows"] }
