@@ -23,10 +23,17 @@ locals {
     "tank-operator",
   ])
 
+  # An app whose repository moved out of romaine-life: its jobs' OIDC subject names the new
+  # owner (auth and ambience moved into ordos, ORD-23, ORD-35), and its variables are read there.
+  forgejo_app_owners = {
+    ambience = "ordos"
+    auth     = "ordos"
+  }
+
   # Reference the existing registrations, rather than provisioning new apps or
   # service principals. These are the same apps exported as ARM_CLIENT_ID.
   forgejo_ci_applications = merge(
-    { for name in local.forgejo_ci_apps : "romaine-life/${name}" => module.app_org[name].application_id },
+    { for name in local.forgejo_ci_apps : "${lookup(local.forgejo_app_owners, name, "romaine-life")}/${name}" => module.app_org[name].application_id },
     {
       "romaine-life/infra-bootstrap" = data.azuread_application.infra_ci.id
       "romaine-life/landing-page"    = data.azuread_application.main.id

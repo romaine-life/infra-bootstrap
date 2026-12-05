@@ -45,7 +45,7 @@ locals {
 
 data "forgejo_repository" "app" {
   for_each = local.forgejo_variable_apps
-  owner    = "romaine-life"
+  owner    = lookup(local.forgejo_app_owners, each.key, "romaine-life")
   name     = each.key
 }
 
