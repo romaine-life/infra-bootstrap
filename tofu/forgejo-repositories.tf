@@ -203,7 +203,7 @@ locals {
     "ordos/uniseg"                                = { topics = ["ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"] }
     "ordos/where-nelson"                          = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"] }
     "ordos/window-shot"                           = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-windows", "release-module"] }
-    "ordos/work-item-management"                  = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-windows", "release-module"] }
+    "ordos/work-item-management"                  = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "ordos/worktree"                              = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"] }
   }
 
