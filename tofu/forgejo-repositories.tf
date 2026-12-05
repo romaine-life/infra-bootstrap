@@ -162,7 +162,7 @@ locals {
     "romaine-life/pokemon-generator"              = { topics = ["ci-cluster-service", "ci-go", "ci-web-app", "web-image"] }
     "romaine-life/pokosmari"                      = { topics = ["ci-cluster-service", "ci-go", "ci-web-app", "web-image"] }
     "romaine-life/power-lines-gba"                = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-gba"] }
-    "ordos/pr"                                    = { topics = ["ci-go", "ci-release", "go-test-windows", "library", "release-module"] }
+    "ordos/pr"                                    = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/preview"                        = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"], archived = true }
     "ordos/prompt-links"                          = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"] }
     "ordos/pull-request"                          = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-windows", "release-module"] }
