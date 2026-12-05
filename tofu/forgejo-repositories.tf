@@ -165,7 +165,7 @@ locals {
     "ordos/pr"                                    = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/preview"                        = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"], archived = true }
     "ordos/prompt-links"                          = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"] }
-    "ordos/pull-request"                          = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-windows", "release-module"] }
+    "ordos/pull-request"                          = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "ordos/recorder"                              = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-windows", "release-module"] }
     "ordos/repo-read"                             = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-windows", "release-module"] }
     "ordos/router"                                = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-windows", "release-module"] }
