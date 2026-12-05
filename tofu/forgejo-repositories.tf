@@ -94,7 +94,7 @@ locals {
     "ordos/buildinfo"                             = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/chess-tactics"                  = { topics = ["chess", "ci-cluster-service", "ci-tofu", "ci-web-app", "game", "roguelike", "service-postgres", "web-history", "web-image"] }
     "romaine-life/chrome-tab"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
-    "ordos/claude-pane"                           = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-windows", "release-module"] }
+    "ordos/claude-pane"                           = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/claude-transcripts"             = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "ordos/claudeplugin"                          = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-linux", "rust-test-windows"] }
     "ordos/cluster"                               = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-linux", "library", "release-module", "rust-test-linux", "rust-test-windows"] }
