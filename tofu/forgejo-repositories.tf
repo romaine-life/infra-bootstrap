@@ -129,7 +129,7 @@ locals {
     "ordos/guitar-tabs"                           = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-linux", "go-test-windows", "release-module"] }
     "ordos/gvoice-tui"                            = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-windows", "release-module"] }
     "romaine-life/home-sync"                      = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
-    "ordos/homesvc"                               = { topics = ["anvil-sets", "ci-go", "ci-release", "go-race", "go-test-linux", "go-test-windows", "release-module"] }
+    "ordos/homesvc"                               = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/ics-to-gcal"                    = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/infra-bootstrap"                = { topics = ["ci-tofu"] }
     "romaine-life/inventory"                      = { topics = ["app", "ci-cluster-service", "ci-release", "ci-rust", "cluster-image", "release-rust", "rust-build-windows-amd64", "rust-test-linux", "rust-test-windows"] }
