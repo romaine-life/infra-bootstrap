@@ -24,11 +24,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.bumped["romaine-life/attend"]
-  to   = forgejo_branch_protection.bumped["ordos/attend"]
-}
-
-moved {
   from = forgejo_collaborator.bump_pusher["romaine-life/attend"]
   to   = forgejo_collaborator.bump_pusher["ordos/attend"]
 }
@@ -46,11 +41,6 @@ moved {
 moved {
   from = forgejo_repository_archive.listed["romaine-life/claudeplugin"]
   to   = forgejo_repository_archive.listed["ordos/claudeplugin"]
-}
-
-moved {
-  from = forgejo_branch_protection.bumped["romaine-life/claudeplugin"]
-  to   = forgejo_branch_protection.bumped["ordos/claudeplugin"]
 }
 
 moved {
@@ -79,11 +69,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.bumped["romaine-life/gojson"]
-  to   = forgejo_branch_protection.bumped["ordos/gojson"]
-}
-
-moved {
   from = forgejo_collaborator.bump_pusher["romaine-life/gojson"]
   to   = forgejo_collaborator.bump_pusher["ordos/gojson"]
 }
@@ -109,11 +94,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.bumped["romaine-life/gostrings"]
-  to   = forgejo_branch_protection.bumped["ordos/gostrings"]
-}
-
-moved {
   from = forgejo_collaborator.bump_pusher["romaine-life/gostrings"]
   to   = forgejo_collaborator.bump_pusher["ordos/gostrings"]
 }
@@ -131,11 +111,6 @@ moved {
 moved {
   from = forgejo_repository_archive.listed["romaine-life/one-copy"]
   to   = forgejo_repository_archive.listed["ordos/one-copy"]
-}
-
-moved {
-  from = forgejo_branch_protection.bumped["romaine-life/one-copy"]
-  to   = forgejo_branch_protection.bumped["ordos/one-copy"]
 }
 
 moved {
@@ -161,11 +136,6 @@ moved {
 moved {
   from = forgejo_branch_protection.listed["romaine-life/tcell-types"]
   to   = forgejo_branch_protection.listed["ordos/tcell-types"]
-}
-
-moved {
-  from = forgejo_branch_protection.bumped["romaine-life/tcell-types"]
-  to   = forgejo_branch_protection.bumped["ordos/tcell-types"]
 }
 
 moved {
@@ -219,11 +189,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.bumped["romaine-life/uniseg"]
-  to   = forgejo_branch_protection.bumped["ordos/uniseg"]
-}
-
-moved {
   from = forgejo_collaborator.bump_pusher["romaine-life/uniseg"]
   to   = forgejo_collaborator.bump_pusher["ordos/uniseg"]
 }
@@ -241,11 +206,6 @@ moved {
 moved {
   from = forgejo_repository_archive.listed["romaine-life/composer"]
   to   = forgejo_repository_archive.listed["ordos/composer"]
-}
-
-moved {
-  from = forgejo_branch_protection.bumped["romaine-life/composer"]
-  to   = forgejo_branch_protection.bumped["ordos/composer"]
 }
 
 moved {
@@ -274,11 +234,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.bumped["romaine-life/gopath"]
-  to   = forgejo_branch_protection.bumped["ordos/gopath"]
-}
-
-moved {
   from = forgejo_collaborator.bump_pusher["romaine-life/gopath"]
   to   = forgejo_collaborator.bump_pusher["ordos/gopath"]
 }
@@ -301,11 +256,6 @@ moved {
 moved {
   from = forgejo_branch_protection.listed["romaine-life/gotime"]
   to   = forgejo_branch_protection.listed["ordos/gotime"]
-}
-
-moved {
-  from = forgejo_branch_protection.bumped["romaine-life/gotime"]
-  to   = forgejo_branch_protection.bumped["ordos/gotime"]
 }
 
 moved {
@@ -376,11 +326,6 @@ moved {
 moved {
   from = forgejo_repository_archive.listed["romaine-life/transcript"]
   to   = forgejo_repository_archive.listed["ordos/transcript"]
-}
-
-moved {
-  from = forgejo_branch_protection.bumped["romaine-life/transcript"]
-  to   = forgejo_branch_protection.bumped["ordos/transcript"]
 }
 
 moved {
@@ -459,11 +404,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.bumped["romaine-life/cluster"]
-  to   = forgejo_branch_protection.bumped["ordos/cluster"]
-}
-
-moved {
   from = forgejo_collaborator.bump_pusher["romaine-life/cluster"]
   to   = forgejo_collaborator.bump_pusher["ordos/cluster"]
 }
@@ -484,11 +424,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.bumped["romaine-life/forgejo-api"]
-  to   = forgejo_branch_protection.bumped["ordos/forgejo-api"]
-}
-
-moved {
   from = forgejo_collaborator.bump_pusher["romaine-life/forgejo-api"]
   to   = forgejo_collaborator.bump_pusher["ordos/forgejo-api"]
 }
@@ -506,11 +441,6 @@ moved {
 moved {
   from = forgejo_repository_archive.listed["romaine-life/fzt"]
   to   = forgejo_repository_archive.listed["ordos/fzt"]
-}
-
-moved {
-  from = forgejo_branch_protection.bumped["romaine-life/fzt"]
-  to   = forgejo_branch_protection.bumped["ordos/fzt"]
 }
 
 moved {
@@ -539,11 +469,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.bumped["romaine-life/goflag"]
-  to   = forgejo_branch_protection.bumped["ordos/goflag"]
-}
-
-moved {
   from = forgejo_collaborator.bump_pusher["romaine-life/goflag"]
   to   = forgejo_collaborator.bump_pusher["ordos/goflag"]
 }
@@ -569,11 +494,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.bumped["romaine-life/goos"]
-  to   = forgejo_branch_protection.bumped["ordos/goos"]
-}
-
-moved {
   from = forgejo_collaborator.bump_pusher["romaine-life/goos"]
   to   = forgejo_collaborator.bump_pusher["ordos/goos"]
 }
@@ -591,11 +511,6 @@ moved {
 moved {
   from = forgejo_repository_archive.listed["romaine-life/routerfw"]
   to   = forgejo_repository_archive.listed["ordos/routerfw"]
-}
-
-moved {
-  from = forgejo_branch_protection.bumped["romaine-life/routerfw"]
-  to   = forgejo_branch_protection.bumped["ordos/routerfw"]
 }
 
 moved {
@@ -719,11 +634,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.bumped["romaine-life/fzt-frontend"]
-  to   = forgejo_branch_protection.bumped["ordos/fzt-frontend"]
-}
-
-moved {
   from = forgejo_collaborator.bump_pusher["romaine-life/fzt-frontend"]
   to   = forgejo_collaborator.bump_pusher["ordos/fzt-frontend"]
 }
@@ -746,11 +656,6 @@ moved {
 moved {
   from = forgejo_branch_protection.listed["nelsong6/music-core"]
   to   = forgejo_branch_protection.listed["ordos/music-core"]
-}
-
-moved {
-  from = forgejo_branch_protection.bumped["nelsong6/music-core"]
-  to   = forgejo_branch_protection.bumped["ordos/music-core"]
 }
 
 moved {
@@ -796,11 +701,6 @@ moved {
 moved {
   from = forgejo_repository_archive.listed["romaine-life/strip-protocol"]
   to   = forgejo_repository_archive.listed["ordos/strip-protocol"]
-}
-
-moved {
-  from = forgejo_branch_protection.bumped["romaine-life/strip-protocol"]
-  to   = forgejo_branch_protection.bumped["ordos/strip-protocol"]
 }
 
 moved {
@@ -874,11 +774,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.bumped["romaine-life/spawn"]
-  to   = forgejo_branch_protection.bumped["ordos/spawn"]
-}
-
-moved {
   from = forgejo_collaborator.bump_pusher["romaine-life/spawn"]
   to   = forgejo_collaborator.bump_pusher["ordos/spawn"]
 }
@@ -899,11 +794,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.bumped["romaine-life/strip-store"]
-  to   = forgejo_branch_protection.bumped["ordos/strip-store"]
-}
-
-moved {
   from = forgejo_collaborator.bump_pusher["romaine-life/strip-store"]
   to   = forgejo_collaborator.bump_pusher["ordos/strip-store"]
 }
@@ -921,11 +811,6 @@ moved {
 moved {
   from = forgejo_repository_archive.listed["romaine-life/pr"]
   to   = forgejo_repository_archive.listed["ordos/pr"]
-}
-
-moved {
-  from = forgejo_branch_protection.bumped["romaine-life/pr"]
-  to   = forgejo_branch_protection.bumped["ordos/pr"]
 }
 
 moved {
@@ -1309,11 +1194,6 @@ moved {
 moved {
   from = forgejo_branch_protection.listed["romaine-life/at-protocol"]
   to   = forgejo_branch_protection.bumped["romaine-life/at-protocol"]
-}
-
-moved {
-  from = forgejo_branch_protection.bumped["romaine-life/at-protocol"]
-  to   = forgejo_branch_protection.bumped["ordos/language"]
 }
 
 moved {
