@@ -33,7 +33,7 @@ locals {
     "ordos/roles"                                 = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ordos/requests"                              = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ordos/move"                                  = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
-    "ordos/shell"                                 = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows", "test-tool-bash", "test-tool-hexdump", "version-from-manifest"] }
+    "ordos/shell"                                 = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows", "test-tool-bash", "test-tool-hexdump", "version-from-manifest"], world = true }
     "ordos/starship"                              = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows", "version-from-manifest"], world = true }
     "ordos/zoxide"                                = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows", "version-from-manifest"], world = true }
     "ordos/atuin"                                 = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows", "version-from-manifest"], world = true }
