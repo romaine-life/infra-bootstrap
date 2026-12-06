@@ -128,7 +128,7 @@ locals {
     "ordos/gotime"                                = { topics = ["ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"] }
     "ordos/guitar-tabs"                           = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "ordos/gvoice-tui"                            = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
-    "romaine-life/home-sync"                      = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
+    "romaine-life/home-sync"                      = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "ordos/homesvc"                               = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/ics-to-gcal"                    = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/infra-bootstrap"                = { topics = ["ci-tofu"] }
@@ -745,11 +745,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/home-sync"]
-  to   = forgejo_branch_protection.bumped["romaine-life/home-sync"]
-}
-
-moved {
   from = forgejo_branch_protection.listed["romaine-life/homesvc"]
   to   = forgejo_branch_protection.bumped["romaine-life/homesvc"]
 }
@@ -979,6 +974,11 @@ moved {
 moved {
   from = forgejo_branch_protection.bumped["romaine-life/at-update"]
   to   = forgejo_branch_protection.listed["romaine-life/at-update"]
+}
+
+moved {
+  from = forgejo_branch_protection.bumped["romaine-life/home-sync"]
+  to   = forgejo_branch_protection.listed["romaine-life/home-sync"]
 }
 
 moved {
