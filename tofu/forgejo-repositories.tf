@@ -85,7 +85,7 @@ locals {
     "romaine-life/at-home-tools"                  = { topics = ["ci-docs"], archived = true }
     "ordos/language"                              = { topics = ["ci-cmake", "ci-go", "ci-release", "ci-rust", "cmake-test-linux", "cmake-test-windows", "go-test-windows", "release-module", "rust-test-windows"] }
     "ordos/window"                                = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
-    "romaine-life/at-update"                      = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
+    "romaine-life/at-update"                      = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-build-windows-amd64", "rust-test-windows"] }
     "ordos/attend"                                = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-linux", "library", "release-module", "rust-test-linux", "rust-test-windows"] }
     "ordos/auth"                                  = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "ci-tofu", "ci-web-app", "release-rust", "rust-build-windows-amd64", "rust-test-linux", "rust-test-windows", "web-image"] }
     "ordos/auth-client"                           = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-linux", "go-test-windows", "library", "release-module", "rust-test-linux", "rust-test-windows"] }
@@ -630,11 +630,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/at-update"]
-  to   = forgejo_branch_protection.bumped["romaine-life/at-update"]
-}
-
-moved {
   from = forgejo_branch_protection.listed["romaine-life/attend"]
   to   = forgejo_branch_protection.bumped["romaine-life/attend"]
 }
@@ -979,6 +974,11 @@ moved {
 moved {
   from = forgejo_branch_protection.bumped["romaine-life/chrome-tab"]
   to   = forgejo_branch_protection.listed["romaine-life/chrome-tab"]
+}
+
+moved {
+  from = forgejo_branch_protection.bumped["romaine-life/at-update"]
+  to   = forgejo_branch_protection.listed["romaine-life/at-update"]
 }
 
 moved {
