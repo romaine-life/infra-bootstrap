@@ -1333,9 +1333,12 @@ moved {
   to   = forgejo_repository_archive.listed["ordos/language"]
 }
 
+# Through bumped, as every other library's listed rule runs: ordos/language's rule moves from
+# bumped to listed itself once it leaves the Go suite (ORD-50), and a rule can be moved to
+# from one place only.
 moved {
   from = forgejo_branch_protection.listed["romaine-life/at-protocol"]
-  to   = forgejo_branch_protection.listed["ordos/language"]
+  to   = forgejo_branch_protection.bumped["romaine-life/at-protocol"]
 }
 
 moved {
