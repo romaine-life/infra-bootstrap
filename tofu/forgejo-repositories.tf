@@ -11,7 +11,9 @@
 # job needs no change here. An entry's checks are more status contexts its default branch
 # requires beside its suites': its own workflows' (pipeline-templates' "CI / ..."). A go suite
 # repository's default branch takes pushes from merge-queue alone, which writes its dependency
-# bumps there (MQ-8). An empty repository is protected once its first commit is pushed, since a
+# bumps there (MQ-8). A world repository (world = true: a world's root and every repository its
+# Cargo.lock takes crates from, merge-queue's world queue, MQ-28) is written by merge-queue alone:
+# its default branch's merges too, which its batches land. An empty repository is protected once its first commit is pushed, since a
 # protected one could never take it. archived = true archives the repository; taking it out
 # unarchives it.
 #
@@ -32,7 +34,7 @@ locals {
     "ordos/requests"                              = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "ordos/move"                                  = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "ordos/shell"                                 = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows", "test-tool-bash", "test-tool-hexdump", "version-from-manifest"] }
-    "ordos/ordos"                                 = { topics = ["app", "ci-go", "ci-release", "ci-rust", "go-test-windows", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
+    "ordos/ordos"                                 = { topics = ["anvil-cargo", "anvil-sets", "app", "ci-go", "ci-release", "ci-rust", "go-test-windows", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "nelsong6/avatar-pack"                        = { topics = ["applier-avatars.home", "ci-release", "ci-rust", "release-module"] }
     "nelsong6/avatars"                            = { topics = ["ci-cluster-service", "ci-go", "cluster-image"] }
     "nelsong6/emulation-screensaver"              = { topics = ["ci-docs"] }
@@ -77,8 +79,8 @@ locals {
     "ordos/agent-guidance"                        = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-windows", "release-module"] }
     "ordos/alertstate"                            = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-linux", "rust-test-windows"] }
     "ordos/ambience"                              = { topics = ["ci-go", "ci-tofu", "ci-web-app", "library", "web-image"] }
-    "romaine-life/anvil-proof-app"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-test-windows"] }
-    "romaine-life/anvil-proof-lib"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-module", "rust-test-windows"] }
+    "romaine-life/anvil-proof-app"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-test-windows"], world = true }
+    "romaine-life/anvil-proof-lib"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
     "romaine-life/at"                             = { topics = ["app", "ci-powershell", "ci-release", "release-powershell", "windows-powershell"] }
     "ordos/at-app"                                = { topics = ["ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"] }
     "ordos/at-claude"                             = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
@@ -267,7 +269,7 @@ locals {
   forgejo_anvil_topics = ["anvil-cargo", "anvil-sets"]
   forgejo_bumped = {
     for name, suites in local.forgejo_protected : name => suites
-    if contains(suites, "go") || length(setintersection(local.forgejo_repositories[name].topics, local.forgejo_anvil_topics)) > 0
+    if contains(suites, "go") || length(setintersection(local.forgejo_repositories[name].topics, local.forgejo_anvil_topics)) > 0 || try(local.forgejo_repositories[name].world, false)
   }
 }
 
@@ -344,7 +346,11 @@ resource "forgejo_collaborator" "bump_pusher" {
 # A go suite repository's default branch: protected as listed's are, and pushed to by
 # merge-queue alone, which writes the bumps there. Who may push is the list's here, so a push
 # setting made by hand on Forgejo is undone by the next apply; the other rules stay as each
-# repository has them.
+# repository has them. A world repository's is merged into by merge-queue alone too: a world's
+# default branch is an automation branch, written only by its queue's batches, which land each
+# pull request as their own commit and mark it merged (kb world-queue-batches-one-event, MQ-28).
+# Who may merge is the list's here as well: none named for a repository outside a world, which
+# leaves Forgejo's own rule (whoever may write).
 resource "forgejo_branch_protection" "bumped" {
   for_each                   = local.forgejo_bumped
   depends_on                 = [forgejo_collaborator.bump_pusher]
@@ -355,6 +361,9 @@ resource "forgejo_branch_protection" "bumped" {
   push_whitelist_usernames   = [local.forgejo_bump_pusher]
   push_whitelist_teams       = []
   push_whitelist_deploy_keys = false
+  enable_merge_whitelist     = try(local.forgejo_repositories[each.key].world, false)
+  merge_whitelist_usernames  = try(local.forgejo_repositories[each.key].world, false) ? [local.forgejo_bump_pusher] : []
+  merge_whitelist_teams      = []
   enable_status_check        = true
   status_check_contexts      = concat([for suite in concat(["default"], each.value) : "Suite ${suite} / * (pull_request)"], try(local.forgejo_repositories[each.key].checks, []))
 
@@ -366,9 +375,6 @@ resource "forgejo_branch_protection" "bumped" {
       dismiss_stale_approvals,
       required_approvals,
       require_signed_commits,
-      enable_merge_whitelist,
-      merge_whitelist_usernames,
-      merge_whitelist_teams,
       enable_approvals_whitelist,
       approvals_whitelist_usernames,
       approvals_whitelist_teams,
