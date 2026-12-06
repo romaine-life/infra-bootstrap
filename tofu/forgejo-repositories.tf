@@ -68,7 +68,7 @@ locals {
     "nelsong6/phone-helper"                       = { topics = ["ci-release", "release-external"] }
     "nelsong6/session-index"                      = { topics = ["ci-cluster-service", "ci-go", "cluster-image", "service-manticore"] }
     "nelsong6/sf6-nelson-lab"                     = { topics = ["ci-python"] }
-    "ordos/shows"                                 = { topics = ["app", "ci-powershell", "ci-release", "ci-rust", "library", "release-archive", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
+    "nelsong6/shows"                              = { topics = ["app", "ci-powershell", "ci-release", "ci-rust", "release-archive", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "ordos/shows-control"                         = { topics = ["ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"] }
     "nelsong6/shows-phone"                        = { topics = ["ci-release", "release-external"] }
     "ordos/shows-remote"                          = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }

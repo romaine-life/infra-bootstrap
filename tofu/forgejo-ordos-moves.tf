@@ -629,36 +629,6 @@ moved {
 }
 
 moved {
-  from = forgejo_repository_topics.listed["nelsong6/shows"]
-  to   = forgejo_repository_topics.listed["ordos/shows"]
-}
-
-moved {
-  from = forgejo_repository_manual_merge.anvil["nelsong6/shows"]
-  to   = forgejo_repository_manual_merge.anvil["ordos/shows"]
-}
-
-moved {
-  from = forgejo_repository_archive.listed["nelsong6/shows"]
-  to   = forgejo_repository_archive.listed["ordos/shows"]
-}
-
-moved {
-  from = forgejo_branch_protection.listed["nelsong6/shows"]
-  to   = forgejo_branch_protection.listed["ordos/shows"]
-}
-
-moved {
-  from = forgejo_branch_protection.bumped["nelsong6/shows"]
-  to   = forgejo_branch_protection.bumped["ordos/shows"]
-}
-
-moved {
-  from = forgejo_collaborator.bump_pusher["nelsong6/shows"]
-  to   = forgejo_collaborator.bump_pusher["ordos/shows"]
-}
-
-moved {
   from = forgejo_repository_topics.listed["romaine-life/alertstate"]
   to   = forgejo_repository_topics.listed["ordos/alertstate"]
 }
