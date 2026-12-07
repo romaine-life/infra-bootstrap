@@ -619,26 +619,6 @@ moved {
 }
 
 moved {
-  from = forgejo_repository_topics.listed["romaine-life/fzt-frontend"]
-  to   = forgejo_repository_topics.listed["ordos/fzt-frontend"]
-}
-
-moved {
-  from = forgejo_repository_manual_merge.anvil["romaine-life/fzt-frontend"]
-  to   = forgejo_repository_manual_merge.anvil["ordos/fzt-frontend"]
-}
-
-moved {
-  from = forgejo_repository_archive.listed["romaine-life/fzt-frontend"]
-  to   = forgejo_repository_archive.listed["ordos/fzt-frontend"]
-}
-
-moved {
-  from = forgejo_collaborator.bump_pusher["romaine-life/fzt-frontend"]
-  to   = forgejo_collaborator.bump_pusher["ordos/fzt-frontend"]
-}
-
-moved {
   from = forgejo_repository_topics.listed["nelsong6/music-core"]
   to   = forgejo_repository_topics.listed["ordos/music-core"]
 }
