@@ -104,7 +104,7 @@ locals {
     "ix/auth"                                     = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/auth-client"                              = { topics = ["anvil-sets", "ci-go", "ci-release", "ci-rust", "go-test-linux", "go-test-windows", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "romaine-life/auth-service"                   = { topics = ["ci-tofu", "ci-web-app", "web-image"] }
-    "romaine-life/authenticode"                   = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-windows"] }
+    "romaine-life/authenticode"                   = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-windows"] }
     "ix/browser-test"                             = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "romaine-life/browser-test-driver"            = { topics = ["ci-cluster-service", "ci-rust", "cluster-image", "rust-test-linux"] }
     "ix/buildinfo"                                = { topics = ["anvil-sets", "ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
@@ -192,7 +192,7 @@ locals {
     "romaine-life/shell-config-profile-1"         = { topics = ["ci-powershell", "windows-powershell"] }
     "romaine-life/shell-config-profile-5"         = { topics = ["ci-powershell", "windows-powershell"] }
     "romaine-life/shell-config-profile-home"      = { topics = ["ci-powershell", "windows-powershell"] }
-    "romaine-life/sign-build"                     = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
+    "romaine-life/sign-build"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "ix/site-login"                               = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
     "ix/spawn"                                    = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "romaine-life/spire-pad"                      = { topics = ["ci-docs"] }
@@ -663,9 +663,10 @@ moved {
   to   = forgejo_branch_protection.bumped["romaine-life/auth"]
 }
 
+# authenticode left the Go suite for Rust (ORD-123), so its protection moves back to listed.
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/authenticode"]
-  to   = forgejo_branch_protection.bumped["romaine-life/authenticode"]
+  from = forgejo_branch_protection.bumped["romaine-life/authenticode"]
+  to   = forgejo_branch_protection.listed["romaine-life/authenticode"]
 }
 
 moved {
@@ -887,9 +888,10 @@ moved {
   to   = forgejo_branch_protection.bumped["romaine-life/sessionnote"]
 }
 
+# sign-build left the Go suite for Rust (ORD-123), so its protection moves back to listed.
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/sign-build"]
-  to   = forgejo_branch_protection.bumped["romaine-life/sign-build"]
+  from = forgejo_branch_protection.bumped["romaine-life/sign-build"]
+  to   = forgejo_branch_protection.listed["romaine-life/sign-build"]
 }
 
 moved {
