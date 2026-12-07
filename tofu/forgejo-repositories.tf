@@ -82,7 +82,7 @@ locals {
     "ordos/shows-control"                         = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "nelsong6/shows-phone"                        = { topics = ["ci-release", "release-external"] }
     "ordos/shows-remote"                          = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
-    "ordos/spotify-player"                        = { topics = ["anvil-cargo", "anvil-sets", "ci-cluster-service", "ci-release", "ci-rust", "cluster-image", "release-module", "rust-build-linux-amd64", "rust-machete", "rust-test-windows", "rust-typos"], world = true }
+    "ordos/spotify-player"                        = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-machete", "rust-test-windows", "rust-typos"], world = true }
     "nelsong6/torrent"                            = { topics = ["ci-cluster-service", "cluster-image"] }
     "ordos/tuner"                                 = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
     "nelsong6/ux-journal"                         = { topics = ["ci-docs", "release-source"], archived = true }
