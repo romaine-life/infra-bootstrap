@@ -10,9 +10,9 @@
 # ci-<suite> topic's, as one glob per suite over its pull-request statuses, so renaming a suite's
 # job needs no change here. An entry's checks are more status contexts its default branch
 # requires beside its suites': its own workflows' (pipeline-templates' "CI / ..."). A go suite
-# repository's default branch takes pushes from merge-queue alone, which writes its dependency
+# repository's default branch takes pushes from anvil alone, which writes its dependency
 # bumps there (MQ-8). A world repository (world = true: a world's root and every repository its
-# Cargo.lock takes crates from, merge-queue's world queue, MQ-28) is written by merge-queue alone:
+# Cargo.lock takes crates from, anvil's world queue, MQ-28) is written by anvil alone:
 # its default branch's merges too, which its batches land. An empty repository is protected once its first commit is pushed, since a
 # protected one could never take it. archived = true archives the repository; taking it out
 # unarchives it.
@@ -236,8 +236,8 @@ resource "forgejo_repository_topics" "listed" {
   topics   = each.value.topics
 }
 
-# merge-queue lands a library with Cargo users, and each pull request of a set, as its own commit
-# and then marks the pull request manually-merged (ATT-55; merge-queue queue.go and sets.go),
+# anvil lands a library with Cargo users, and each pull request of a set, as its own commit
+# and then marks the pull request manually-merged (ATT-55; anvil queue.go and sets.go),
 # which Forgejo refuses unless the repository allows it. A new repository doesn't: every
 # repository carrying an anvil topic does, and one that loses its last anvil topic refuses it
 # again. Forgejo never returns the setting, so a change made by hand on its settings page isn't
@@ -265,14 +265,14 @@ locals {
     if length(suites) > 0 && !data.forgejo_repository.listed[name].empty
   }
 
-  # merge-queue writes each user's go.mod and go.sum bump straight onto its default branch once
+  # anvil writes each user's go.mod and go.sum bump straight onto its default branch once
   # a library it tested them with lands (MQ-8, RLMQ-6), so a go suite repository's branch takes
-  # pushes from merge-queue's Forgejo user alone (forgejo_branch_protection.bumped). So does a
+  # pushes from anvil's Forgejo user alone (forgejo_branch_protection.bumped). So does a
   # repository whose crates or pull requests anvil reads (the topics in forgejo_anvil_topics,
-  # ATT-55): merge-queue pushes its Cargo bumps (a tag edit and cargo update -p) and its own
+  # ATT-55): anvil pushes its Cargo bumps (a tag edit and cargo update -p) and its own
   # landing commit for a library with Cargo users or a set, which a Rust-only repository runs no
   # go suite to be given. A repository without them is bumped exactly as before.
-  forgejo_bump_pusher  = "merge-queue"
+  forgejo_bump_pusher  = "anvil"
   forgejo_anvil_topics = ["anvil-cargo", "anvil-sets"]
   forgejo_bumped = {
     for name, suites in local.forgejo_protected : name => suites
@@ -320,9 +320,9 @@ resource "forgejo_branch_protection" "listed" {
   }
 }
 
-# merge-queue's write access to each go suite repository. Forgejo keeps in a push whitelist only a
+# anvil's write access to each go suite repository. Forgejo keeps in a push whitelist only a
 # user with access to the repository of their own (a site administrator's isn't), and drops any
-# other without a word, so bumped's whitelist names merge-queue only once it is a collaborator: the
+# other without a word, so bumped's whitelist names anvil only once it is a collaborator: the
 # first apply of bumped without it failed on every rule ("push_whitelist_usernames ... does not
 # correlate", MQ-8).
 resource "forgejo_collaborator" "bump_pusher" {
@@ -337,7 +337,7 @@ resource "forgejo_collaborator" "bump_pusher" {
   # A repository that leaves the go suite loses its grant while its rule moves to listed and is
   # updated. The rule's state still names bumped's dependency on the grant, and OpenTofu runs a
   # dependent's update after its dependency's destroy unless the dependency is
-  # create_before_destroy. Destroyed first, the grant takes merge-queue off the whitelist Forgejo
+  # create_before_destroy. Destroyed first, the grant takes anvil off the whitelist Forgejo
   # returns, and the update, which still sends it (listed ignores the whitelist), fails as an
   # inconsistent result: all six rules in infra-bootstrap pull request 63's apply (ATT-52, IB-5).
   # create_before_destroy turns that edge round, so the rule is updated before its grant goes:
@@ -351,9 +351,9 @@ resource "forgejo_collaborator" "bump_pusher" {
 }
 
 # A go suite repository's default branch: protected as listed's are, and pushed to by
-# merge-queue alone, which writes the bumps there. Who may push is the list's here, so a push
+# anvil alone, which writes the bumps there. Who may push is the list's here, so a push
 # setting made by hand on Forgejo is undone by the next apply; the other rules stay as each
-# repository has them. A world repository's is merged into by merge-queue alone too: a world's
+# repository has them. A world repository's is merged into by anvil alone too: a world's
 # default branch is an automation branch, written only by its queue's batches, which land each
 # pull request as their own commit and mark it merged (kb world-queue-batches-one-event, MQ-28).
 # Who may merge is the list's here as well: none named for a repository outside a world, which
@@ -606,7 +606,7 @@ import {
   id = "romaine-life/pipeline-templates"
 }
 
-# The go suite repositories' rules, listed's until merge-queue was let push to them (MQ-8).
+# The go suite repositories' rules, listed's until anvil was let push to them (MQ-8).
 moved {
   from = forgejo_branch_protection.listed["nelsong6/avatars"]
   to   = forgejo_branch_protection.bumped["nelsong6/avatars"]
@@ -965,7 +965,7 @@ moved {
 # The rules of repositories that left the go suite for the rust one (ATT-52), bumped's again
 # listed's. Each is moved back rather than its block above deleted: without a move, the apply
 # would delete the bumped rule while the adopted repositories' import took the same rule into
-# listed. merge-queue's grant on each goes with it, after the rule's update (bump_pusher's
+# listed. anvil's grant on each goes with it, after the rule's update (bump_pusher's
 # create_before_destroy). The apply that moved the first six destroyed their grants first, before
 # that was in place, and failed each update as an inconsistent result although Forgejo took the
 # new checks; listed ignores the whitelist, so the next apply read it as Forgejo had it and settled.

@@ -2,7 +2,7 @@
 # docs/org/plan.md on branch ord-23-org-plan, made by its scripts/infra_moves.py from
 # moves.tsv): the pieces of ordos, the libraries ordos uses, and nelsong6/at-tmux becoming
 # ordos/sessions, six renamed on the way. A transfer keeps the repository's ID, so the
-# protection and merge-queue's push right, keyed by it, are the same objects under the new key.
+# protection and anvil's push right, keyed by it, are the same objects under the new key.
 # The topics, manual merge and archive resources name the repository by owner and name, and the
 # provider plans their move as an update when the old address leads to the new one (the
 # transfer's redirect), so nothing is undone at the old address. A block whose old instance
