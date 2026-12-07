@@ -46,7 +46,7 @@ locals {
     "ix/bat"                                      = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows", "version-from-manifest"], world = true }
     "ix/ix"                                       = { topics = ["anvil-cargo", "anvil-sets", "app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"], world = true }
     "nelsong6/avatar-pack"                        = { topics = ["applier-avatars.home", "ci-release", "ci-rust", "release-module"] }
-    "nelsong6/avatars"                            = { topics = ["ci-cluster-service", "ci-go", "cluster-image"] }
+    "nelsong6/avatars"                            = { topics = ["ci-cluster-service", "ci-rust", "cluster-image", "rust-test-linux"] }
     "nelsong6/emulation-screensaver"              = { topics = ["ci-docs"] }
     "ix/fisch"                                    = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
     "nelsong6/forgejo"                            = { topics = ["ci-cluster-service", "cluster-image", "version-from-manifest"] }
@@ -618,9 +618,10 @@ import {
 }
 
 # The go suite repositories' rules, listed's until merge-queue was let push to them (MQ-8).
+# avatars left the Go suite for Rust (AVATARS-8), so its protection moves back to listed.
 moved {
-  from = forgejo_branch_protection.listed["nelsong6/avatars"]
-  to   = forgejo_branch_protection.bumped["nelsong6/avatars"]
+  from = forgejo_branch_protection.bumped["nelsong6/avatars"]
+  to   = forgejo_branch_protection.listed["nelsong6/avatars"]
 }
 
 moved {
