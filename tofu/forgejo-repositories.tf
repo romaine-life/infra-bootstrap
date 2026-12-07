@@ -56,7 +56,7 @@ locals {
     "nelsong6/gluetun-source"                     = { topics = [] }
     "nelsong6/hardware"                           = { topics = ["ci-docs"] }
     "nelsong6/home-cluster"                       = { topics = ["ci-cluster-service", "ci-powershell"] }
-    "nelsong6/home-hub"                           = { topics = ["ci-cluster-service", "ci-go", "cluster-image"] }
+    "nelsong6/home-hub"                           = { topics = ["ci-cluster-service", "ci-rust", "cluster-image", "rust-test-linux"] }
     "nelsong6/jellyfin"                           = { topics = ["ci-cluster-service", "nas"] }
     "nelsong6/journal-biking"                     = { topics = ["ci-docs"], archived = true }
     "nelsong6/journal-career"                     = { topics = ["ci-docs", "release-source"], archived = true }
@@ -624,9 +624,10 @@ moved {
   to   = forgejo_branch_protection.listed["nelsong6/avatars"]
 }
 
+# home-hub left the Go suite for Rust (HUB-6), so its protection moves back to listed.
 moved {
-  from = forgejo_branch_protection.listed["nelsong6/home-hub"]
-  to   = forgejo_branch_protection.bumped["nelsong6/home-hub"]
+  from = forgejo_branch_protection.bumped["nelsong6/home-hub"]
+  to   = forgejo_branch_protection.listed["nelsong6/home-hub"]
 }
 
 # session-index left the Go suite for Rust (SESSIDX-8), so its protection moves back to listed.
