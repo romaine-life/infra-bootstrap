@@ -11,8 +11,8 @@
 # without the team.
 
 locals {
-  forgejo_landers_orgs    = toset(["ix", "ordos", "romaine-life", "nelsong6"])
-  forgejo_landers_team    = "landers"
+  forgejo_landers_orgs = toset(["ix", "ordos", "romaine-life", "nelsong6"])
+  forgejo_landers_team = "landers"
   forgejo_landers_rules = toset([
     for name, suites in local.forgejo_bumped : name
     if contains(local.forgejo_landers_orgs, split("/", name)[0]) && !try(local.forgejo_repositories[name].archived, false)
