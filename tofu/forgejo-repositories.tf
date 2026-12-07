@@ -208,7 +208,7 @@ locals {
     "ix/tcell-types"                              = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/term-share"                               = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/termconsole"                              = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
-    "romaine-life/terminal-share"                 = { topics = ["ci-cluster-service", "ci-go", "ci-tofu", "ci-web-app", "web-image"] }
+    "romaine-life/terminal-share"                 = { topics = ["ci-cluster-service", "ci-rust", "ci-tofu", "ci-web-app", "rust-test-linux", "web-image"] }
     "romaine-life/terraform-provider-forgejo"     = { topics = ["ci-go", "ci-release", "release-go", "release-tofu-provider", "service-forgejo"] }
     "romaine-life/terraform-provider-openproject" = { topics = ["ci-go", "ci-release", "release-go", "release-tofu-provider"] }
     "ix/preview"                                  = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
@@ -936,9 +936,10 @@ moved {
   to   = forgejo_branch_protection.bumped["romaine-life/termconsole"]
 }
 
+# terminal-share left the Go suite for Rust (TSH-2), so its protection moves back to listed.
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/terminal-share"]
-  to   = forgejo_branch_protection.bumped["romaine-life/terminal-share"]
+  from = forgejo_branch_protection.bumped["romaine-life/terminal-share"]
+  to   = forgejo_branch_protection.listed["romaine-life/terminal-share"]
 }
 
 moved {
