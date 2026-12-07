@@ -133,7 +133,7 @@ locals {
     "romaine-life/fzt-browser"                    = { topics = ["ci-release", "ci-rust", "release-rust", "rust-build-wasm"] }
     "romaine-life/fzt-desktop"                    = { topics = ["ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/fzt-emoji"                      = { topics = ["ci-rust", "rust-test-windows"] }
-    "ordos/fzt-frontend"                          = { topics = ["anvil-sets", "ci-cluster-service", "ci-release", "ci-rust", "ci-web-app", "cluster-image", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
+    "romaine-life/fzt-frontend"                   = { topics = ["ci-cluster-service", "ci-release", "ci-web-app", "cluster-image"] }
     "romaine-life/fzt-picker"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "ix/fzt-terminal"                             = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
     "ix/goflag"                                   = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
@@ -748,11 +748,6 @@ moved {
 }
 
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/fzt-frontend"]
-  to   = forgejo_branch_protection.bumped["romaine-life/fzt-frontend"]
-}
-
-moved {
   from = forgejo_branch_protection.listed["romaine-life/fzt-terminal"]
   to   = forgejo_branch_protection.bumped["romaine-life/fzt-terminal"]
 }
@@ -1124,11 +1119,6 @@ moved {
 moved {
   from = forgejo_branch_protection.listed["ordos/fzt"]
   to   = forgejo_branch_protection.bumped["ordos/fzt"]
-}
-
-moved {
-  from = forgejo_branch_protection.listed["ordos/fzt-frontend"]
-  to   = forgejo_branch_protection.bumped["ordos/fzt-frontend"]
 }
 
 moved {
