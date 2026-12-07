@@ -147,7 +147,8 @@ locals {
     "romaine-life/ics-to-gcal"                    = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/infra-bootstrap"                = { topics = ["ci-tofu"] }
     "romaine-life/inventory"                      = { topics = ["app", "ci-cluster-service", "ci-release", "ci-rust", "cluster-image", "release-rust", "rust-build-windows-amd64", "rust-test-linux", "rust-test-windows"] }
-    "ordos/kb"                                    = { topics = ["anvil-cargo", "anvil-sets", "ci-cluster-service", "ci-release", "ci-rust", "cluster-image", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
+    "romaine-life/kb-service"                     = { topics = ["ci-cluster-service", "ci-rust", "cluster-image", "rust-test-linux"] }
+    "ordos/kb"                                    = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "romaine-life/kill-me"                        = { topics = ["ci-cluster-service", "ci-tofu", "ci-web-app", "web-image"] }
     "romaine-life/landing-page"                   = { topics = ["ci-cluster-service", "ci-web-app", "web-image"] }
     "romaine-life/lights"                         = { topics = ["ci-tofu", "ci-web-app", "web-static"] }
