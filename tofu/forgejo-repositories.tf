@@ -87,9 +87,9 @@ locals {
     "ordos/tuner"                                 = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
     "nelsong6/ux-journal"                         = { topics = ["ci-docs", "release-source"], archived = true }
     "romaine-life/agalmata"                       = { topics = ["ci-docs"] }
-    "ordos/agent-guidance"                        = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-windows", "release-module"] }
+    "ix/agent-guidance"                           = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-windows", "release-module"] }
     "ordos/alertstate"                            = { topics = ["anvil-sets", "ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
-    "ordos/ambience"                              = { topics = ["ci-go", "ci-tofu", "ci-web-app", "library", "web-image"] }
+    "ix/ambience"                                 = { topics = ["ci-go", "ci-tofu", "ci-web-app", "library", "web-image"] }
     "romaine-life/anvil"                          = { topics = ["ci-cluster-service", "ci-go", "cluster-image", "go-cargo", "go-race"] }
     "romaine-life/anvil-proof-app"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-test-windows"], world = true }
     "romaine-life/anvil-proof-lib"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
@@ -113,7 +113,7 @@ locals {
     "ordos/claudeplugin"                          = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ordos/cluster"                               = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "romaine-life/cluster-read"                   = { topics = ["ci-go", "ci-release", "go-test-windows", "release-go"] }
-    "ordos/codexguidance"                         = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-windows"] }
+    "ix/codexguidance"                            = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-windows"] }
     "ordos/composer"                              = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "romaine-life/crenellation"                   = { topics = ["arcade", "game", "rampart"], archived = true }
     "romaine-life/cursor-record"                  = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
@@ -166,7 +166,7 @@ locals {
     "ordos/netclient"                             = { topics = ["anvil-sets", "ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ordos/netfs"                                 = { topics = ["anvil-sets", "ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-windows"], world = true }
     "ordos/one-copy"                              = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
-    "ordos/owner-guard"                           = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"] }
+    "ix/owner-guard"                              = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"] }
     "romaine-life/ownsettings"                    = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
     "ordos/ozzy-mari-extravaganza"                = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
     "romaine-life/pcloud-backup"                  = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
@@ -177,7 +177,7 @@ locals {
     "romaine-life/power-lines-gba"                = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-gba"] }
     "ordos/pr"                                    = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "romaine-life/preview"                        = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"], archived = true }
-    "ordos/prompt-links"                          = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"] }
+    "ix/prompt-links"                             = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"] }
     "ordos/pull-request"                          = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ordos/recorder"                              = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ordos/repo-read"                             = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }

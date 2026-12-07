@@ -24,9 +24,10 @@ locals {
   ])
 
   # An app whose repository moved out of romaine-life: its jobs' OIDC subject names the new
-  # owner (auth and ambience moved into ordos, ORD-23, ORD-35), and its variables are read there.
+  # owner (auth moved into ordos, ORD-23, ORD-35; ambience on into ix, ORD-78), and its variables
+  # are read there.
   forgejo_app_owners = {
-    ambience = "ordos"
+    ambience = "ix"
     auth     = "ordos"
   }
 
