@@ -214,7 +214,8 @@ locals {
     "ordos/replicant"                             = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ordos/transcript"                            = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "romaine-life/travel"                         = { topics = ["ci-cluster-service", "ci-docs", "ci-web-app", "web-image"] }
-    "ordos/tuimail"                               = { topics = ["anvil-cargo", "anvil-sets", "ci-cluster-service", "ci-release", "ci-rust", "cluster-image", "release-module", "rust-audit", "rust-test-linux", "rust-test-windows", "service-greenmail"], world = true }
+    "ordos/tuimail"                               = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-audit", "rust-test-linux", "rust-test-windows", "service-greenmail"], world = true }
+    "romaine-life/tuimail-session"                = { topics = ["ci-cluster-service", "ci-rust", "cluster-image", "rust-audit", "rust-test-linux", "service-greenmail"] }
     "ordos/uniseg"                                = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ordos/where-nelson"                          = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
     "ordos/window-shot"                           = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
