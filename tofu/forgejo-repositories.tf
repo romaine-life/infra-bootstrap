@@ -69,7 +69,7 @@ locals {
     "nelsong6/journals"                           = { topics = ["ci-docs"] }
     "nelsong6/lights-phone"                       = { topics = ["ci-release", "release-external"] }
     "ix/looper"                                   = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
-    "ix/music-core"                               = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-external", "rust-test-windows"], world = true }
+    "ix/music-core"                               = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-windows"], world = true }
     "nelsong6/nas-backup"                         = { topics = ["ci-python", "nas"] }
     "nelsong6/ntfy"                               = { topics = ["ci-cluster-service", "ci-powershell"] }
     "nelsong6/openbao"                            = { topics = ["ci-cluster-service", "ci-tofu"] }
