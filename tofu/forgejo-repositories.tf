@@ -111,7 +111,7 @@ locals {
     "romaine-life/chess-tactics"                  = { topics = ["chess", "ci-cluster-service", "ci-tofu", "ci-web-app", "game", "roguelike", "service-postgres", "web-history", "web-image"] }
     "romaine-life/chrome-tab"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "ix/claude-pane"                              = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
-    "romaine-life/claude-transcripts"             = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
+    "romaine-life/claude-transcripts"             = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "ix/claudeplugin"                             = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/cluster"                                  = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "romaine-life/cluster-read"                   = { topics = ["ci-go", "ci-release", "go-test-windows", "release-go"] }
@@ -154,10 +154,10 @@ locals {
     "romaine-life/kill-me"                        = { topics = ["ci-cluster-service", "ci-tofu", "ci-web-app", "web-image"] }
     "romaine-life/landing-page"                   = { topics = ["ci-cluster-service", "ci-web-app", "web-image"] }
     "romaine-life/lights"                         = { topics = ["ci-tofu", "ci-web-app", "web-static"] }
-    "romaine-life/log-ship"                       = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
+    "romaine-life/log-ship"                       = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "ix/logline"                                  = { topics = ["anvil-sets", "ci-cmake", "ci-dotnet", "ci-go", "ci-release", "ci-rust", "ci-web-app", "cmake-test-linux", "cmake-test-windows", "dotnet-test-windows", "go-test-windows", "library", "release-module", "rust-test-windows"], world = true }
     "romaine-life/logline-cli"                    = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-build-windows-amd64", "rust-test-linux", "rust-test-windows"] }
-    "romaine-life/logship"                        = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-windows"] }
+    "romaine-life/logship"                        = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-windows"] }
     "romaine-life/macrocraft"                     = { topics = ["ci-docs", "game", "godot", "rts"] }
     "romaine-life/magnet-open"                    = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "ix/menu-save"                                = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
@@ -165,12 +165,12 @@ locals {
     "romaine-life/my-homepage"                    = { topics = ["ci-cluster-service", "ci-tofu", "ci-web-app", "fzt-downstream", "web-image"] }
     "ix/nas"                                      = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
     "ix/nas-admin"                                = { topics = ["anvil-sets", "ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
-    "romaine-life/nascred"                        = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-windows"] }
+    "romaine-life/nascred"                        = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-windows"] }
     "ix/netclient"                                = { topics = ["anvil-sets", "ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/netfs"                                    = { topics = ["anvil-sets", "ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-windows"], world = true }
     "ix/one-copy"                                 = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/owner-guard"                              = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"] }
-    "romaine-life/ownsettings"                    = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-linux", "rust-test-windows"] }
+    "romaine-life/ownsettings"                    = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "ix/ozzy-mari-extravaganza"                   = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
     "romaine-life/pcloud-backup"                  = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "ix/phone"                                    = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
@@ -679,9 +679,10 @@ moved {
   to   = forgejo_branch_protection.bumped["romaine-life/claude-pane"]
 }
 
+# claude-transcripts left the Go suite for Rust (ORD-116 wave 2), so its protection moves back to listed.
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/claude-transcripts"]
-  to   = forgejo_branch_protection.bumped["romaine-life/claude-transcripts"]
+  from = forgejo_branch_protection.bumped["romaine-life/claude-transcripts"]
+  to   = forgejo_branch_protection.listed["romaine-life/claude-transcripts"]
 }
 
 moved {
@@ -773,9 +774,10 @@ moved {
   to   = forgejo_branch_protection.bumped["romaine-life/homesvc"]
 }
 
+# log-ship left the Go suite for Rust (ORD-116 wave 2), so its protection moves back to listed.
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/log-ship"]
-  to   = forgejo_branch_protection.bumped["romaine-life/log-ship"]
+  from = forgejo_branch_protection.bumped["romaine-life/log-ship"]
+  to   = forgejo_branch_protection.listed["romaine-life/log-ship"]
 }
 
 moved {
@@ -783,9 +785,10 @@ moved {
   to   = forgejo_branch_protection.bumped["romaine-life/logline"]
 }
 
+# logship left the Go suite for Rust (ORD-116 wave 2), so its protection moves back to listed.
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/logship"]
-  to   = forgejo_branch_protection.bumped["romaine-life/logship"]
+  from = forgejo_branch_protection.bumped["romaine-life/logship"]
+  to   = forgejo_branch_protection.listed["romaine-life/logship"]
 }
 
 moved {
@@ -808,9 +811,10 @@ moved {
   to   = forgejo_branch_protection.bumped["romaine-life/nas-admin"]
 }
 
+# nascred left the Go suite for Rust (ORD-116 wave 2), so its protection moves back to listed.
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/nascred"]
-  to   = forgejo_branch_protection.bumped["romaine-life/nascred"]
+  from = forgejo_branch_protection.bumped["romaine-life/nascred"]
+  to   = forgejo_branch_protection.listed["romaine-life/nascred"]
 }
 
 moved {
@@ -828,9 +832,10 @@ moved {
   to   = forgejo_branch_protection.bumped["romaine-life/one-copy"]
 }
 
+# ownsettings left the Go suite for Rust (ORD-116 wave 2), so its protection moves back to listed.
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/ownsettings"]
-  to   = forgejo_branch_protection.bumped["romaine-life/ownsettings"]
+  from = forgejo_branch_protection.bumped["romaine-life/ownsettings"]
+  to   = forgejo_branch_protection.listed["romaine-life/ownsettings"]
 }
 
 moved {
