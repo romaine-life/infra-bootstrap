@@ -86,6 +86,7 @@ locals {
     "ordos/agent-guidance"                        = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-windows", "release-module"] }
     "ordos/alertstate"                            = { topics = ["anvil-sets", "ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ordos/ambience"                              = { topics = ["ci-go", "ci-tofu", "ci-web-app", "library", "web-image"] }
+    "romaine-life/anvil"                          = { topics = ["ci-cluster-service", "ci-go", "cluster-image", "go-cargo", "go-race"] }
     "romaine-life/anvil-proof-app"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-test-windows"], world = true }
     "romaine-life/anvil-proof-lib"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
     "romaine-life/at"                             = { topics = ["app", "ci-powershell", "ci-release", "release-powershell", "windows-powershell"] }
@@ -153,7 +154,6 @@ locals {
     "romaine-life/macrocraft"                     = { topics = ["ci-docs", "game", "godot", "rts"] }
     "romaine-life/magnet-open"                    = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "ordos/menu-save"                             = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
-    "romaine-life/merge-queue"                    = { topics = ["ci-cluster-service", "ci-go", "cluster-image", "go-cargo", "go-race"] }
     "romaine-life/mgba"                           = { topics = ["app", "ci-release", "version-from-manifest"] }
     "romaine-life/my-homepage"                    = { topics = ["ci-cluster-service", "ci-tofu", "ci-web-app", "fzt-downstream", "web-image"] }
     "ordos/nas"                                   = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
