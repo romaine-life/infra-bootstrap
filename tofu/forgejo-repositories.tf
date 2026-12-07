@@ -119,7 +119,7 @@ locals {
     "ix/composer"                                 = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "romaine-life/crenellation"                   = { topics = ["arcade", "game", "rampart"], archived = true }
     "romaine-life/cursor-record"                  = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
-    "romaine-life/dungeon-crawler"                = { topics = ["ci-cluster-service", "ci-go", "ci-web-app", "web-image"] }
+    "romaine-life/dungeon-crawler"                = { topics = ["ci-cluster-service", "ci-rust", "ci-web-app", "rust-test-linux", "web-image"] }
     "romaine-life/eight-queens"                   = { topics = ["ci-tofu", "ci-web-app", "web-static"] }
     "romaine-life/event-logs"                     = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
     "romaine-life/eventlogs"                      = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-windows"] }
@@ -703,9 +703,10 @@ moved {
   to   = forgejo_branch_protection.bumped["romaine-life/composer"]
 }
 
+# dungeon-crawler left the Go suite for Rust (ORD-119), so its protection moves back to listed.
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/dungeon-crawler"]
-  to   = forgejo_branch_protection.bumped["romaine-life/dungeon-crawler"]
+  from = forgejo_branch_protection.bumped["romaine-life/dungeon-crawler"]
+  to   = forgejo_branch_protection.listed["romaine-life/dungeon-crawler"]
 }
 
 moved {
