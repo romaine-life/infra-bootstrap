@@ -127,7 +127,7 @@ locals {
     "ix/feed-client"                              = { topics = ["anvil-sets", "ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/forgejo-api"                              = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/forgejo-management"                       = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
-    "romaine-life/forgejo-sync"                   = { topics = ["ci-cluster-service", "ci-go", "cluster-image"] }
+    "romaine-life/forgejo-sync"                   = { topics = ["ci-cluster-service", "ci-rust", "cluster-image", "rust-test-linux"] }
     "ix/fzt"                                      = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-windows"], world = true }
     "ix/fzt-automate"                             = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "romaine-life/fzt-browser"                    = { topics = ["ci-release", "ci-rust", "release-rust", "rust-build-wasm"] }
@@ -733,9 +733,10 @@ moved {
   to   = forgejo_branch_protection.bumped["romaine-life/forgejo-api"]
 }
 
+# forgejo-sync left the Go suite for Rust (ORD-121), so its protection moves back to listed.
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/forgejo-sync"]
-  to   = forgejo_branch_protection.bumped["romaine-life/forgejo-sync"]
+  from = forgejo_branch_protection.bumped["romaine-life/forgejo-sync"]
+  to   = forgejo_branch_protection.listed["romaine-life/forgejo-sync"]
 }
 
 moved {
