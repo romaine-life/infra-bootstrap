@@ -76,7 +76,7 @@ locals {
     "nelsong6/openproject"                        = { topics = ["ci-cluster-service", "ci-tofu", "cluster-image", "service-postgres"] }
     "nelsong6/pcloud-sync"                        = { topics = ["ci-python", "nas"] }
     "nelsong6/phone-helper"                       = { topics = ["ci-release", "release-external"] }
-    "nelsong6/session-index"                      = { topics = ["ci-cluster-service", "ci-go", "cluster-image", "service-manticore"] }
+    "nelsong6/session-index"                      = { topics = ["ci-cluster-service", "ci-rust", "cluster-image", "rust-test-linux", "service-manticore"] }
     "nelsong6/sf6-nelson-lab"                     = { topics = ["ci-python"] }
     "nelsong6/shows"                              = { topics = ["app", "ci-powershell", "ci-release", "ci-rust", "release-archive", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "ix/shows-control"                            = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
@@ -628,9 +628,10 @@ moved {
   to   = forgejo_branch_protection.bumped["nelsong6/home-hub"]
 }
 
+# session-index left the Go suite for Rust (SESSIDX-8), so its protection moves back to listed.
 moved {
-  from = forgejo_branch_protection.listed["nelsong6/session-index"]
-  to   = forgejo_branch_protection.bumped["nelsong6/session-index"]
+  from = forgejo_branch_protection.bumped["nelsong6/session-index"]
+  to   = forgejo_branch_protection.listed["nelsong6/session-index"]
 }
 
 moved {
