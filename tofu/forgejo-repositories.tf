@@ -97,7 +97,7 @@ locals {
     "ordos/at-app"                                = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ordos/at-claude"                             = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "romaine-life/at-home-tools"                  = { topics = ["ci-docs"], archived = true }
-    "ordos/language"                              = { topics = ["anvil-sets", "ci-cmake", "ci-release", "ci-rust", "cmake-test-linux", "cmake-test-windows", "release-module", "rust-test-windows"], world = true }
+    "ordos/language"                              = { topics = ["anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
     "ordos/window"                                = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "romaine-life/at-update"                      = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-build-windows-amd64", "rust-test-windows"] }
     "ordos/attend"                                = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
