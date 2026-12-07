@@ -121,8 +121,8 @@ locals {
     "romaine-life/cursor-record"                  = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/dungeon-crawler"                = { topics = ["ci-cluster-service", "ci-rust", "ci-web-app", "rust-test-linux", "web-image"] }
     "romaine-life/eight-queens"                   = { topics = ["ci-tofu", "ci-web-app", "web-static"] }
-    "romaine-life/event-logs"                     = { topics = ["app", "ci-go", "ci-release", "go-test-windows", "release-go"] }
-    "romaine-life/eventlogs"                      = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-windows"] }
+    "romaine-life/event-logs"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
+    "romaine-life/eventlogs"                      = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-windows"] }
     "ix/feed"                                     = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/feed-client"                              = { topics = ["anvil-sets", "ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/forgejo-api"                              = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
@@ -710,14 +710,16 @@ moved {
   to   = forgejo_branch_protection.listed["romaine-life/dungeon-crawler"]
 }
 
+# event-logs left the Go suite for Rust (ORD-120), so its protection moves back to listed.
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/event-logs"]
-  to   = forgejo_branch_protection.bumped["romaine-life/event-logs"]
+  from = forgejo_branch_protection.bumped["romaine-life/event-logs"]
+  to   = forgejo_branch_protection.listed["romaine-life/event-logs"]
 }
 
+# eventlogs left the Go suite for Rust (ORD-120), so its protection moves back to listed.
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/eventlogs"]
-  to   = forgejo_branch_protection.bumped["romaine-life/eventlogs"]
+  from = forgejo_branch_protection.bumped["romaine-life/eventlogs"]
+  to   = forgejo_branch_protection.listed["romaine-life/eventlogs"]
 }
 
 moved {
