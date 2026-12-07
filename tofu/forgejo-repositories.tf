@@ -176,7 +176,7 @@ locals {
     "ix/phone"                                    = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
     "romaine-life/pipeline-templates"             = { topics = ["ci-release", "release-module"], checks = ["CI / * (pull_request)"] }
     "romaine-life/pokemon-generator"              = { topics = ["ci-cluster-service", "ci-rust", "ci-web-app", "rust-test-linux", "web-image"] }
-    "romaine-life/pokosmari"                      = { topics = ["ci-cluster-service", "ci-go", "ci-web-app", "web-image"] }
+    "romaine-life/pokosmari"                      = { topics = ["ci-cluster-service", "ci-rust", "ci-web-app", "rust-test-linux", "web-image"] }
     "romaine-life/power-lines-gba"                = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-gba"] }
     "ix/pr"                                       = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "romaine-life/preview"                        = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"], archived = true }
@@ -840,9 +840,10 @@ moved {
   to   = forgejo_branch_protection.listed["romaine-life/pokemon-generator"]
 }
 
+# pokosmari left the Go suite for Rust (POK-4), so its protection moves back to listed.
 moved {
-  from = forgejo_branch_protection.listed["romaine-life/pokosmari"]
-  to   = forgejo_branch_protection.bumped["romaine-life/pokosmari"]
+  from = forgejo_branch_protection.bumped["romaine-life/pokosmari"]
+  to   = forgejo_branch_protection.listed["romaine-life/pokosmari"]
 }
 
 moved {
