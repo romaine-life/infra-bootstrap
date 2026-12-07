@@ -12,22 +12,9 @@ moved {
   to   = forgejo_repository_topics.listed["romaine-life/fzt-frontend"]
 }
 
-# anvil's manual-merge setting leaves state without a write: deleting it names the repository by
-# the address in state (ordos/fzt-frontend), and Forgejo answers a write to a moved repository with
-# 301, so every apply failed (run 1268). fzt-frontend isn't anvil's any more; the setting can stay
-# on the repository. Either key may be the one in state, so both are released.
-removed {
+moved {
   from = forgejo_repository_manual_merge.anvil["ordos/fzt-frontend"]
-  lifecycle {
-    destroy = false
-  }
-}
-
-removed {
-  from = forgejo_repository_manual_merge.anvil["romaine-life/fzt-frontend"]
-  lifecycle {
-    destroy = false
-  }
+  to   = forgejo_repository_manual_merge.anvil["romaine-life/fzt-frontend"]
 }
 
 moved {
