@@ -26,11 +26,11 @@ provider "forgejo" {
 
 locals {
   # Every app module repository whose CI runs on Forgejo (forgejo-ci.tf).
-  forgejo_variable_apps = setunion(local.forgejo_ci_apps, ["terminal-share", "pokemon-generator", "pokosmari", "dungeon-crawler", "travel"])
+  forgejo_variable_apps = setunion(local.forgejo_ci_apps, ["terminal-share", "pokemon-generator", "pokosmari", "dungeon-crawler", "travel", "auth"])
 
   # The repositories whose variables were set by hand before tofu wrote them (IB-3). tank-operator
-  # had none on Forgejo, so tofu creates its.
-  forgejo_variable_imports = setsubtract(local.forgejo_variable_apps, ["pokosmari", "dungeon-crawler", "tank-operator", "travel"])
+  # had none on Forgejo, so tofu creates its, as it does romaine-life/auth-service's (AUT-19).
+  forgejo_variable_imports = setsubtract(local.forgejo_variable_apps, ["pokosmari", "dungeon-crawler", "tank-operator", "travel", "auth"])
 
   forgejo_variables = merge([
     for app in local.forgejo_variable_apps : {
@@ -46,7 +46,7 @@ locals {
 data "forgejo_repository" "app" {
   for_each = local.forgejo_variable_apps
   owner    = lookup(local.forgejo_app_owners, each.key, "romaine-life")
-  name     = each.key
+  name     = lookup(local.forgejo_app_repos, each.key, each.key)
 }
 
 resource "forgejo_repository_action_variable" "app" {

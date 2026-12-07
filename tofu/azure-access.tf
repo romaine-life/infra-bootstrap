@@ -88,7 +88,7 @@ resource "azurerm_cosmosdb_sql_role_assignment" "azure_access" {
 }
 
 output "azure_access_client_id" {
-  description = "Client id of the azure-access identity: auth's azureAccess.clientId (romaine-life/auth k8s/values.yaml)."
+  description = "Client id of the azure-access identity: auth's azureAccess.clientId (romaine-life/auth-service k8s/values.yaml)."
   value       = azurerm_user_assigned_identity.azure_access.client_id
 }
 

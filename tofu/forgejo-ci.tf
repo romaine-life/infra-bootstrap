@@ -12,7 +12,6 @@
 locals {
   forgejo_ci_apps = toset([
     "ambience",
-    "auth",
     "chess-tactics",
     "eight-queens",
     "fzt-browser",
@@ -24,11 +23,16 @@ locals {
   ])
 
   # An app whose repository moved out of romaine-life: its jobs' OIDC subject names the new
-  # owner (auth moved into ordos, ORD-23, ORD-35; ambience on into ix, ORD-78), and its variables
-  # are read there.
+  # owner (ambience into ix, ORD-78), and its variables are read there.
   forgejo_app_owners = {
     ambience = "ix"
-    auth     = "ordos"
+  }
+
+  # An app whose Forgejo repository isn't named for it: auth's service is
+  # romaine-life/auth-service, outside ordos's world, since ordos/auth (the world's
+  # romaine-auth crate) may build no deployed image (AUT-19, ORD-72).
+  forgejo_app_repos = {
+    auth = "auth-service"
   }
 
   # Reference the existing registrations, rather than provisioning new apps or
@@ -48,6 +52,7 @@ locals {
       "romaine-life-2/pokosmari-180"         = module.app_org["pokosmari"].application_id
       "romaine-life-2/dungeon-crawler-182"   = module.app_org["dungeon-crawler"].application_id
       "romaine-life-2/travel-190"            = module.app_org["travel"].application_id
+      "romaine-life-2/auth-service-299"      = module.app_org["auth"].application_id
     },
     # nelsong6/openbao and nelsong6/openproject had Actions before that upgrade: their
     # Actions units' config in Forgejo's database reads

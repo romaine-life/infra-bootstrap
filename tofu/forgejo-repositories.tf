@@ -101,8 +101,9 @@ locals {
     "ordos/window"                                = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "romaine-life/at-update"                      = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-build-windows-amd64", "rust-test-windows"] }
     "ordos/attend"                                = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
-    "ordos/auth"                                  = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "ci-tofu", "ci-web-app", "release-rust", "rust-build-windows-amd64", "rust-test-linux", "rust-test-windows", "web-image"], world = true }
+    "ordos/auth"                                  = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-linux", "rust-test-windows"], world = true }
     "ordos/auth-client"                           = { topics = ["anvil-sets", "ci-go", "ci-release", "ci-rust", "go-test-linux", "go-test-windows", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
+    "romaine-life/auth-service"                   = { topics = ["ci-release", "ci-tofu", "ci-web-app", "web-image"] }
     "romaine-life/authenticode"                   = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-windows"] }
     "ordos/browser-test"                          = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ordos/buildinfo"                             = { topics = ["anvil-sets", "ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
