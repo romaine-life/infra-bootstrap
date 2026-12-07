@@ -369,7 +369,7 @@ resource "forgejo_collaborator" "bump_pusher" {
 # The team landers may push and merge beside merge-queue (forgejo-landers.tf).
 resource "forgejo_branch_protection" "bumped" {
   for_each                   = local.forgejo_bumped
-  depends_on                 = [forgejo_collaborator.bump_pusher, forgejo_team.landers]
+  depends_on                 = [forgejo_collaborator.bump_pusher]
   repository_id              = data.forgejo_repository.listed[each.key].id
   branch_name                = data.forgejo_repository.listed[each.key].default_branch
   enable_push                = true
