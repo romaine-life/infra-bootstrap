@@ -1,14 +1,21 @@
-# The team landers in the Forgejo organizations ix and ordos: who may push to and merge into
-# their protected default branches beside merge-queue. Made by hand on 2026-12-06 and adopted
-# here, so the next apply keeps it: write on every repository, code and pull requests only,
-# with nelson and merge-queue as members. Its place in each rule's whitelists is
-# forgejo_branch_protection.bumped's (forgejo-repositories.tf); a listed rule's whitelists are
-# left as each repository has them, so the hand-made entry there stays.
+# The team landers in each Forgejo organization the repository list covers (ix, ordos,
+# romaine-life, nelsong6): who may push to and merge into their protected default branches
+# beside merge-queue. Made by hand on 2026-12-06 and adopted here, so the next apply keeps it:
+# write on every repository, code and pull requests only, with nelson and merge-queue as
+# members. Its place in each rule's whitelists is forgejo_branch_protection.bumped's
+# (forgejo-repositories.tf); a listed rule's whitelists are left as each repository has them,
+# so the hand-made entry there stays. An archived repository's rule is frozen (Forgejo refuses
+# a change with 423; romaine-life/preview and strip refused landers by hand), so it is left
+# without the team.
 
 locals {
-  forgejo_landers_orgs    = toset(["ix", "ordos"])
+  forgejo_landers_orgs    = toset(["ix", "ordos", "romaine-life", "nelsong6"])
   forgejo_landers_members = toset(["nelson", "merge-queue"])
   forgejo_landers_team    = "landers"
+  forgejo_landers_rules = toset([
+    for name, suites in local.forgejo_bumped : name
+    if contains(local.forgejo_landers_orgs, split("/", name)[0]) && !try(local.forgejo_repositories[name].archived, false)
+  ])
 }
 
 resource "forgejo_team" "landers" {
@@ -23,7 +30,8 @@ resource "forgejo_team" "landers" {
   }
 }
 
-# ix's team is 16 and ordos's 15; the provider imports a team by <org>/<team>.
+# ix's team is 16, ordos's 15, romaine-life's 17 and nelsong6's 18; the provider imports a
+# team by <org>/<team>.
 import {
   for_each = local.forgejo_landers_orgs
   to       = forgejo_team.landers[each.key]

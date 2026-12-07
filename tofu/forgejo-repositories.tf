@@ -366,7 +366,7 @@ resource "forgejo_collaborator" "bump_pusher" {
 # pull request as their own commit and mark it merged (kb world-queue-batches-one-event, MQ-28).
 # Who may merge is the list's here as well: none named for a repository outside a world, which
 # leaves Forgejo's own rule (whoever may write).
-# In ix and ordos the team landers may push and merge beside merge-queue (forgejo-landers.tf).
+# The team landers may push and merge beside merge-queue (forgejo-landers.tf).
 resource "forgejo_branch_protection" "bumped" {
   for_each                   = local.forgejo_bumped
   depends_on                 = [forgejo_collaborator.bump_pusher, forgejo_team.landers]
@@ -375,11 +375,11 @@ resource "forgejo_branch_protection" "bumped" {
   enable_push                = true
   enable_push_whitelist      = true
   push_whitelist_usernames   = [local.forgejo_bump_pusher]
-  push_whitelist_teams       = contains(local.forgejo_landers_orgs, split("/", each.key)[0]) ? [local.forgejo_landers_team] : []
+  push_whitelist_teams       = contains(local.forgejo_landers_rules, each.key) ? [local.forgejo_landers_team] : []
   push_whitelist_deploy_keys = false
   enable_merge_whitelist     = try(local.forgejo_repositories[each.key].world, false)
   merge_whitelist_usernames  = try(local.forgejo_repositories[each.key].world, false) ? [local.forgejo_bump_pusher] : []
-  merge_whitelist_teams      = contains(local.forgejo_landers_orgs, split("/", each.key)[0]) ? [local.forgejo_landers_team] : []
+  merge_whitelist_teams      = contains(local.forgejo_landers_rules, each.key) ? [local.forgejo_landers_team] : []
   enable_status_check        = true
   status_check_contexts      = concat([for suite in concat(["default"], each.value) : "Suite ${suite} / * (pull_request)"], try(local.forgejo_repositories[each.key].checks, []))
 
