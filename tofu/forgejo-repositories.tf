@@ -48,7 +48,7 @@ locals {
     "nelsong6/avatar-pack"                        = { topics = ["applier-avatars.home", "ci-release", "ci-rust", "release-module"] }
     "nelsong6/avatars"                            = { topics = ["ci-cluster-service", "ci-rust", "cluster-image", "rust-test-linux"] }
     "nelsong6/emulation-screensaver"              = { topics = ["ci-docs"] }
-    "ix/fisch"                                    = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
+    "ix/fisch"                                    = { topics = ["ci-c"], world = true }
     "nelsong6/forgejo"                            = { topics = ["ci-cluster-service", "cluster-image", "version-from-manifest"] }
     "nelsong6/forgejo-runner"                     = { topics = ["app", "ci-cluster-service", "ci-release", "cluster-image", "release-external", "version-from-manifest"] }
     "nelsong6/forgejo-runner-source"              = { topics = [] }
@@ -81,7 +81,7 @@ locals {
     "nelsong6/shows"                              = { topics = ["app", "ci-powershell", "ci-release", "ci-rust", "release-archive", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "ix/shows-control"                            = { topics = ["ci-c"], world = true }
     "nelsong6/shows-phone"                        = { topics = ["ci-release", "release-external"] }
-    "ix/shows-remote"                             = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
+    "ix/shows-remote"                             = { topics = ["ci-c"], world = true }
     "ix/spotify-player"                           = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-machete", "rust-test-windows", "rust-typos"], world = true }
     "nelsong6/torrent"                            = { topics = ["ci-cluster-service", "cluster-image"] }
     "ix/tuner"                                    = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
@@ -142,7 +142,7 @@ locals {
     "romaine-life/fzt-emoji"                      = { topics = ["ci-rust", "rust-test-windows"] }
     "romaine-life/fzt-frontend"                   = { topics = ["ci-cluster-service", "ci-release", "ci-web-app", "cluster-image"] }
     "romaine-life/fzt-picker"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
-    "ix/fzt-terminal"                             = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
+    "ix/fzt-terminal"                             = { topics = ["ci-c"], world = true }
     "ix/goflag"                                   = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/gojson"                                   = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/goos"                                     = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
@@ -150,7 +150,7 @@ locals {
     "ix/gostrings"                                = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/gotime"                                   = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/guitar-tabs"                              = { topics = ["ci-c"], world = true }
-    "ix/gvoice-tui"                               = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
+    "ix/gvoice-tui"                               = { topics = ["ci-c"], world = true }
     "romaine-life/home-sync"                      = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "ix/homesvc"                                  = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "romaine-life/ics-to-gcal"                    = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
@@ -178,7 +178,7 @@ locals {
     "ix/one-copy"                                 = { topics = ["ci-c"], world = true }
     "ix/owner-guard"                              = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"] }
     "romaine-life/ownsettings"                    = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
-    "ix/ozzy-mari-extravaganza"                   = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
+    "ix/ozzy-mari-extravaganza"                   = { topics = ["ci-c"], world = true }
     "romaine-life/pcloud-backup"                  = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "ix/phone"                                    = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
     "romaine-life/pipeline-templates"             = { topics = ["ci-release", "release-module"], checks = ["CI / * (pull_request)"] }
@@ -189,7 +189,7 @@ locals {
     "romaine-life/preview"                        = { topics = ["ci-go", "ci-release", "go-test-windows", "release-module"], archived = true }
     "ix/prompt-links"                             = { topics = ["ci-c"], world = true }
     "ix/pull-request"                             = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
-    "ix/recorder"                                 = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
+    "ix/recorder"                                 = { topics = ["ci-c"], world = true }
     "ix/repo-read"                                = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/router"                                   = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
     "ix/routerfw"                                 = { topics = ["ci-c"], world = true }
