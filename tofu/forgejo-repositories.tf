@@ -90,7 +90,7 @@ locals {
     "ix/agent-guidance"                           = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-windows", "release-module"], archived = true }
     "ix/alertstate"                               = { topics = ["anvil-sets", "ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/ambience"                                 = { topics = ["ci-go", "ci-tofu", "ci-web-app", "library", "web-image"] }
-    "romaine-life/anvil"                          = { topics = ["ci-cluster-service", "ci-go", "cluster-image", "go-cargo", "go-race"] }
+    "romaine-life/anvil"                          = { topics = ["ci-c", "ci-cluster-service", "cluster-image"] }
     "romaine-life/anvil-proof-app"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-test-windows"], world = true }
     "romaine-life/ammon"                          = { topics = ["ci-c"] }
     "romaine-life/anvil-proof-lib"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
@@ -1265,3 +1265,8 @@ moved {
   to   = forgejo_repository_archive.listed["ix/base"]
 }
 
+# anvil left the Go suite for C (ORD-135), so its protection moves from bumped back to listed.
+moved {
+  from = forgejo_branch_protection.bumped["romaine-life/anvil"]
+  to   = forgejo_branch_protection.listed["romaine-life/anvil"]
+}
