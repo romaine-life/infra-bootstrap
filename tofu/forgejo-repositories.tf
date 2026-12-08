@@ -95,7 +95,7 @@ locals {
     "romaine-life/ammon"                          = { topics = ["ci-c"] }
     "romaine-life/anvil-proof-lib"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
     "romaine-life/at"                             = { topics = ["app", "ci-powershell", "ci-release", "release-powershell", "windows-powershell"] }
-    "ix/alloc"                                    = { topics = ["ci-c"], world = true }
+    "ix/base"                                     = { topics = ["ci-c"], world = true }
     "ix/at-app"                                   = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/at-claude"                                = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "romaine-life/at-home-tools"                  = { topics = ["ci-docs"], archived = true }
@@ -1231,3 +1231,36 @@ moved {
   from = forgejo_branch_protection.listed["ordos/uniseg"]
   to   = forgejo_branch_protection.bumped["ordos/uniseg"]
 }
+
+# ix/alloc was renamed ix/base (Nelson, 2026-12-08, kb c-world-base-library): its entries follow it, so no write goes
+# to the old address (Forgejo refuses writes through a redirect).
+moved {
+  from = forgejo_repository_topics.listed["ix/alloc"]
+  to   = forgejo_repository_topics.listed["ix/base"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["ix/alloc"]
+  to   = forgejo_branch_protection.listed["ix/base"]
+}
+
+moved {
+  from = forgejo_branch_protection.bumped["ix/alloc"]
+  to   = forgejo_branch_protection.bumped["ix/base"]
+}
+
+moved {
+  from = forgejo_collaborator.bump_pusher["ix/alloc"]
+  to   = forgejo_collaborator.bump_pusher["ix/base"]
+}
+
+moved {
+  from = forgejo_repository_manual_merge.anvil["ix/alloc"]
+  to   = forgejo_repository_manual_merge.anvil["ix/base"]
+}
+
+moved {
+  from = forgejo_repository_archive.listed["ix/alloc"]
+  to   = forgejo_repository_archive.listed["ix/base"]
+}
+
