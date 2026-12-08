@@ -173,7 +173,7 @@ locals {
     "ix/nas"                                      = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
     "ix/nas-admin"                                = { topics = ["anvil-sets", "ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "romaine-life/nascred"                        = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-windows"] }
-    "ix/netclient"                                = { topics = ["anvil-sets", "ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
+    "ix/netclient"                                = { topics = ["anvil-sets", "ci-c", "ci-go", "ci-release", "go-test-windows", "library", "release-module"], world = true }
     "ix/netfs"                                    = { topics = ["anvil-sets", "ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-windows"], world = true }
     "ix/one-copy"                                 = { topics = ["ci-c"], world = true }
     "ix/owner-guard"                              = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"] }
