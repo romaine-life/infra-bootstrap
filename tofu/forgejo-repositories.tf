@@ -94,7 +94,7 @@ locals {
     "romaine-life/anvil-proof-app"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-test-windows"], world = true }
     "romaine-life/ammon"                          = { topics = ["ci-c"] }
     "romaine-life/anvil-proof-lib"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
-    "anvil-proof/ix"                              = { topics = ["ci-release", "release-c"], world = true }
+    "anvil-proof/ix"                              = { topics = ["ci-c", "ci-release", "release-c"], world = true }
     "anvil-proof/one"                             = { topics = ["ci-c"], world = true }
     "anvil-proof/two"                             = { topics = ["ci-c"], world = true }
     "romaine-life/at"                             = { topics = ["app", "ci-powershell", "ci-release", "release-powershell", "windows-powershell"] }
