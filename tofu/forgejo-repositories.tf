@@ -123,7 +123,7 @@ locals {
     "ix/cluster"                                  = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "romaine-life/cluster-read"                   = { topics = ["ci-go", "ci-release", "go-test-windows", "release-go"] }
     "ix/codexguidance"                            = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-windows"], archived = true }
-    "ix/composer"                                 = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
+    "ix/composer"                                 = { topics = ["ci-c"], world = true }
     "romaine-life/crenellation"                   = { topics = ["arcade", "game", "rampart"], archived = true }
     "romaine-life/cursor-record"                  = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/dungeon-crawler"                = { topics = ["ci-cluster-service", "ci-rust", "ci-web-app", "rust-test-linux", "web-image"] }
