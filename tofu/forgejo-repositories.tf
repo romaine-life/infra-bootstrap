@@ -94,6 +94,9 @@ locals {
     "romaine-life/anvil-proof-app"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-test-windows"], world = true }
     "romaine-life/ammon"                          = { topics = ["ci-c"] }
     "romaine-life/anvil-proof-lib"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
+    "anvil-proof/ix"                              = { topics = ["ci-release", "release-c"], world = true }
+    "anvil-proof/one"                             = { topics = ["ci-c"], world = true }
+    "anvil-proof/two"                             = { topics = ["ci-c"], world = true }
     "romaine-life/at"                             = { topics = ["app", "ci-powershell", "ci-release", "release-powershell", "windows-powershell"] }
     "ix/base"                                     = { topics = ["ci-c"], world = true }
     "ix/decl"                                     = { topics = ["ci-c"], world = true }
@@ -256,7 +259,7 @@ resource "forgejo_repository_topics" "listed" {
 # again. Forgejo never returns the setting, so a change made by hand on its settings page isn't
 # seen (romaine-life/terraform-provider-forgejo forgejo_repository_manual_merge).
 resource "forgejo_repository_manual_merge" "anvil" {
-  for_each = { for name, repo in local.forgejo_repositories : name => repo if length(setintersection(repo.topics, local.forgejo_anvil_topics)) > 0 }
+  for_each = { for name, repo in local.forgejo_repositories : name => repo if length(setintersection(repo.topics, local.forgejo_anvil_topics)) > 0 || try(repo.world, false) }
   owner    = split("/", each.key)[0]
   name     = split("/", each.key)[1]
 }
