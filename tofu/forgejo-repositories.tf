@@ -27,7 +27,7 @@
 locals {
   forgejo_repositories = {
     "nelsong6/artifact-keeper"                    = { topics = ["ci-cluster-service"] }
-    "ix/sessions"                                 = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
+    "ix/sessions"                                 = { topics = ["ci-c"], world = true }
     "ix/platform"                                 = { topics = ["ci-c"], world = true }
     "ix/flight"                                   = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/roles"                                    = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
