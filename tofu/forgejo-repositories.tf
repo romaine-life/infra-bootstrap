@@ -110,7 +110,7 @@ locals {
     "ix/window"                                   = { topics = ["ci-c"], world = true }
     "romaine-life/at-update"                      = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-build-windows-amd64", "rust-test-windows"] }
     "ix/attend"                                   = { topics = ["ci-c"], world = true }
-    "ix/auth"                                     = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-linux", "rust-test-windows"], world = true }
+    "ix/auth"                                     = { topics = ["ci-c"], world = true }
     "ix/auth-client"                              = { topics = ["ci-c"], world = true }
     "romaine-life/auth-service"                   = { topics = ["ci-tofu", "ci-web-app", "web-image"] }
     "romaine-life/authenticode"                   = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-windows"] }
@@ -133,7 +133,7 @@ locals {
     "romaine-life/eight-queens"                   = { topics = ["ci-tofu", "ci-web-app", "web-static"] }
     "romaine-life/event-logs"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/eventlogs"                      = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-windows"] }
-    "ix/feed"                                     = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
+    "ix/feed"                                     = { topics = ["ci-c"], world = true }
     "ix/feed-client"                              = { topics = ["ci-c"], world = true }
     "ix/forgejo-api"                              = { topics = ["ci-c"], world = true }
     "ix/forgejo-management"                       = { topics = ["ci-c"], world = true }
