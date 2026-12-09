@@ -157,7 +157,7 @@ locals {
     "romaine-life/infra-bootstrap"                = { topics = ["ci-tofu"] }
     "romaine-life/inventory"                      = { topics = ["app", "ci-cluster-service", "ci-release", "ci-rust", "cluster-image", "release-rust", "rust-build-windows-amd64", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/kb-service"                     = { topics = ["ci-cluster-service", "ci-rust", "cluster-image", "rust-test-linux"] }
-    "ix/kb"                                       = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
+    "ix/kb"                                       = { topics = ["ci-c"], world = true }
     "romaine-life/kill-me"                        = { topics = ["ci-cluster-service", "ci-tofu", "ci-web-app", "web-image"] }
     "romaine-life/landing-page"                   = { topics = ["ci-cluster-service", "ci-web-app", "web-image"] }
     "romaine-life/lights"                         = { topics = ["ci-tofu", "ci-web-app", "web-static"] }
@@ -193,7 +193,7 @@ locals {
     "ix/repo-read"                                = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/router"                                   = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
     "ix/routerfw"                                 = { topics = ["ci-c"], world = true }
-    "ix/search"                                   = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
+    "ix/search"                                   = { topics = ["ci-c"], world = true }
     "ix/sessionnote"                              = { topics = ["ci-c"], world = true }
     "romaine-life/shell-config"                   = { topics = ["ci-powershell"] }
     "romaine-life/shell-config-profile-1"         = { topics = ["ci-powershell", "windows-powershell"] }
@@ -201,7 +201,7 @@ locals {
     "romaine-life/shell-config-profile-home"      = { topics = ["ci-powershell", "windows-powershell"] }
     "romaine-life/sign-build"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "ix/site-login"                               = { topics = ["ci-c"], world = true }
-    "ix/spawn"                                    = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
+    "ix/spawn"                                    = { topics = ["ci-c"], world = true }
     "romaine-life/spire-pad"                      = { topics = ["ci-docs"] }
     "romaine-life/spirelens"                      = { topics = ["app", "ci-dotnet", "ci-release", "ci-rust", "dotnet-test-windows", "release-dotnet", "release-rust", "rust-build-windows-amd64", "rust-test-linux", "rust-test-windows"] }
     "romaine-life/spirelens-mcp"                  = { topics = ["ci-docs", "ci-python"] }
@@ -226,10 +226,10 @@ locals {
     "ix/tuimail"                                  = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-audit", "rust-test-linux", "rust-test-windows", "service-greenmail"], world = true }
     "romaine-life/tuimail-session"                = { topics = ["ci-cluster-service", "ci-rust", "cluster-image", "rust-audit", "rust-test-linux", "service-greenmail"] }
     "ix/uniseg"                                   = { topics = ["ci-c"], world = true }
-    "ix/where-nelson"                             = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
+    "ix/where-nelson"                             = { topics = ["ci-c"], world = true }
     "ix/window-shot"                              = { topics = ["ci-c"], world = true }
     "ix/work-item-management"                     = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
-    "ix/worktree"                                 = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
+    "ix/worktree"                                 = { topics = ["ci-c"], world = true }
   }
 
   forgejo_suites = {
