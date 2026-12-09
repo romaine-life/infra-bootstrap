@@ -112,7 +112,7 @@ locals {
     "ix/auth-client"                              = { topics = ["ci-c"], world = true }
     "romaine-life/auth-service"                   = { topics = ["ci-tofu", "ci-web-app", "web-image"] }
     "romaine-life/authenticode"                   = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-windows"] }
-    "ix/browser-test"                             = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
+    "ix/browser-test"                             = { topics = ["ci-c"], world = true }
     "romaine-life/browser-test-driver"            = { topics = ["ci-cluster-service", "ci-rust", "cluster-image", "rust-test-linux"] }
     "ix/buildinfo"                                = { topics = ["ci-c"], world = true }
     "romaine-life/chess-tactics"                  = { topics = ["chess", "ci-cluster-service", "ci-tofu", "ci-web-app", "game", "roguelike", "service-postgres", "web-history", "web-image"] }
