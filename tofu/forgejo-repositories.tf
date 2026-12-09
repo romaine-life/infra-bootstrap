@@ -156,7 +156,7 @@ locals {
     "ix/guitar-tabs"                              = { topics = ["ci-c"], world = true }
     "ix/gvoice-tui"                               = { topics = ["ci-c"], world = true }
     "romaine-life/home-sync"                      = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
-    "ix/homesvc"                                  = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
+    "ix/homesvc"                                  = { topics = ["ci-c"], world = true }
     "romaine-life/ics-to-gcal"                    = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/infra-bootstrap"                = { topics = ["ci-tofu"] }
     "romaine-life/inventory"                      = { topics = ["app", "ci-cluster-service", "ci-release", "ci-rust", "cluster-image", "release-rust", "rust-build-windows-amd64", "rust-test-linux", "rust-test-windows"] }
@@ -174,7 +174,7 @@ locals {
     "ix/menu-save"                                = { topics = ["ci-c"], world = true }
     "romaine-life/mgba"                           = { topics = ["app", "ci-release", "version-from-manifest"] }
     "romaine-life/my-homepage"                    = { topics = ["ci-cluster-service", "ci-tofu", "ci-web-app", "fzt-downstream", "web-image"] }
-    "ix/nas"                                      = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
+    "ix/nas"                                      = { topics = ["ci-c"], world = true }
     "ix/nas-admin"                                = { topics = ["ci-c"], world = true }
     "romaine-life/nascred"                        = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-windows"] }
     "ix/netclient"                                = { topics = ["ci-c"], world = true }
@@ -195,7 +195,7 @@ locals {
     "ix/pull-request"                             = { topics = ["ci-c"], world = true }
     "ix/recorder"                                 = { topics = ["ci-c"], world = true }
     "ix/repo-read"                                = { topics = ["ci-c"], world = true }
-    "ix/router"                                   = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
+    "ix/router"                                   = { topics = ["ci-c"], world = true }
     "ix/routerfw"                                 = { topics = ["ci-c"], world = true }
     "ix/search"                                   = { topics = ["ci-c"], world = true }
     "ix/sessionnote"                              = { topics = ["ci-c"], world = true }
