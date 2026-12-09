@@ -98,6 +98,7 @@ locals {
     "ix/base"                                     = { topics = ["ci-c"], world = true }
     "ix/decl"                                     = { topics = ["ci-c"], world = true }
     "ix/pcre2-world"                              = { topics = ["ci-c"], world = true }
+    "ix/ssh-world"                                = { topics = ["ci-c"], world = true }
     "ix/zlib-world"                               = { topics = ["ci-c"], world = true }
     "ix/libgit2-world"                            = { topics = ["ci-c"], world = true }
     "ix/tui"                                      = { topics = ["ci-c"], world = true }
