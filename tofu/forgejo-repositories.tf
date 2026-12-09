@@ -68,8 +68,8 @@ locals {
     "nelsong6/journal-technology-philosophy"      = { topics = ["ci-docs"], archived = true }
     "nelsong6/journals"                           = { topics = ["ci-docs"] }
     "nelsong6/lights-phone"                       = { topics = ["ci-release", "release-external"] }
-    "ix/looper"                                   = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
-    "ix/music-core"                               = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-windows"], world = true }
+    "ix/looper"                                   = { topics = ["ci-c"], world = true }
+    "ix/music-core"                               = { topics = ["ci-c"], world = true }
     "nelsong6/nas-backup"                         = { topics = ["ci-python", "nas"] }
     "nelsong6/ntfy"                               = { topics = ["ci-cluster-service", "ci-powershell"] }
     "nelsong6/openbao"                            = { topics = ["ci-cluster-service", "ci-tofu"] }
@@ -84,7 +84,7 @@ locals {
     "ix/shows-remote"                             = { topics = ["ci-c"], world = true }
     "ix/spotify-player"                           = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-machete", "rust-test-windows", "rust-typos"], world = true }
     "nelsong6/torrent"                            = { topics = ["ci-cluster-service", "cluster-image"] }
-    "ix/tuner"                                    = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
+    "ix/tuner"                                    = { topics = ["ci-c"], world = true }
     "nelsong6/ux-journal"                         = { topics = ["ci-docs", "release-source"], archived = true }
     "romaine-life/agalmata"                       = { topics = ["ci-docs"] }
     "ix/agent-guidance"                           = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-windows", "release-module"], archived = true }
