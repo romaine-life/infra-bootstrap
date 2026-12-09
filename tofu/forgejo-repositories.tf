@@ -134,7 +134,7 @@ locals {
     "ix/feed"                                     = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/feed-client"                              = { topics = ["ci-c"], world = true }
     "ix/forgejo-api"                              = { topics = ["ci-c"], world = true }
-    "ix/forgejo-management"                       = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
+    "ix/forgejo-management"                       = { topics = ["ci-c"], world = true }
     "romaine-life/forgejo-sync"                   = { topics = ["ci-cluster-service", "ci-rust", "cluster-image", "rust-test-linux"] }
     "ix/fzt"                                      = { topics = ["ci-c"], world = true }
     "ix/fzt-automate"                             = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
@@ -172,7 +172,7 @@ locals {
     "romaine-life/mgba"                           = { topics = ["app", "ci-release", "version-from-manifest"] }
     "romaine-life/my-homepage"                    = { topics = ["ci-cluster-service", "ci-tofu", "ci-web-app", "fzt-downstream", "web-image"] }
     "ix/nas"                                      = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
-    "ix/nas-admin"                                = { topics = ["anvil-sets", "ci-go", "ci-release", "ci-rust", "go-test-windows", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
+    "ix/nas-admin"                                = { topics = ["ci-c"], world = true }
     "romaine-life/nascred"                        = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-windows"] }
     "ix/netclient"                                = { topics = ["ci-c"], world = true }
     "ix/netfs"                                    = { topics = ["ci-c"], world = true }
@@ -181,7 +181,7 @@ locals {
     "romaine-life/ownsettings"                    = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "ix/ozzy-mari-extravaganza"                   = { topics = ["ci-c"], world = true }
     "romaine-life/pcloud-backup"                  = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
-    "ix/phone"                                    = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
+    "ix/phone"                                    = { topics = ["ci-c"], world = true }
     "romaine-life/pipeline-templates"             = { topics = ["ci-release", "release-module"], checks = ["CI / * (pull_request)"] }
     "romaine-life/pokemon-generator"              = { topics = ["ci-cluster-service", "ci-rust", "ci-web-app", "rust-test-linux", "web-image"] }
     "romaine-life/pokosmari"                      = { topics = ["ci-cluster-service", "ci-rust", "ci-web-app", "rust-test-linux", "web-image"] }
@@ -212,16 +212,16 @@ locals {
     "romaine-life/strip"                          = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-windows"], archived = true }
     "ix/strip-owner"                              = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/strip-protocol"                           = { topics = ["ci-c"], world = true }
-    "ix/strip-store"                              = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-windows"], world = true }
+    "ix/strip-store"                              = { topics = ["ci-c"], world = true }
     "ix/tcell-types"                              = { topics = ["ci-c"], world = true }
-    "ix/term-share"                               = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
+    "ix/term-share"                               = { topics = ["ci-c"], world = true }
     "ix/termconsole"                              = { topics = ["ci-c"], world = true }
     "romaine-life/terminal-share"                 = { topics = ["ci-cluster-service", "ci-rust", "ci-tofu", "ci-web-app", "rust-test-linux", "web-image"] }
     "romaine-life/terraform-provider-forgejo"     = { topics = ["ci-go", "ci-release", "release-go", "release-tofu-provider", "service-forgejo"] }
     "romaine-life/terraform-provider-openproject" = { topics = ["ci-go", "ci-release", "release-go", "release-tofu-provider"] }
     "ix/preview"                                  = { topics = ["ci-c"], world = true }
     "ix/strip"                                    = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
-    "ix/replicant"                                = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
+    "ix/replicant"                                = { topics = ["ci-c"], world = true }
     "ix/transcript"                               = { topics = ["ci-c"], world = true }
     "romaine-life/travel"                         = { topics = ["ci-cluster-service", "ci-docs", "ci-web-app", "web-image"] }
     "ix/tuimail"                                  = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-audit", "rust-test-linux", "rust-test-windows", "service-greenmail"], world = true }
