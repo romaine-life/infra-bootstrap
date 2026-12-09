@@ -224,7 +224,7 @@ locals {
     "ix/replicant"                                = { topics = ["ci-c"], world = true }
     "ix/transcript"                               = { topics = ["ci-c"], world = true }
     "romaine-life/travel"                         = { topics = ["ci-cluster-service", "ci-docs", "ci-web-app", "web-image"] }
-    "ix/tuimail"                                  = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-audit", "rust-test-linux", "rust-test-windows", "service-greenmail"], world = true }
+    "ix/tuimail"                                  = { topics = ["ci-c"], world = true }
     "romaine-life/tuimail-session"                = { topics = ["ci-cluster-service", "ci-rust", "cluster-image", "rust-audit", "rust-test-linux", "service-greenmail"] }
     "ix/uniseg"                                   = { topics = ["ci-c"], world = true }
     "ix/where-nelson"                             = { topics = ["ci-c"], world = true }
