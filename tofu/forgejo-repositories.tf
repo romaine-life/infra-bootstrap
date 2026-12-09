@@ -117,7 +117,7 @@ locals {
     "ix/buildinfo"                                = { topics = ["ci-c"], world = true }
     "romaine-life/chess-tactics"                  = { topics = ["chess", "ci-cluster-service", "ci-tofu", "ci-web-app", "game", "roguelike", "service-postgres", "web-history", "web-image"] }
     "romaine-life/chrome-tab"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
-    "ix/claude-pane"                              = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
+    "ix/claude-pane"                              = { topics = ["ci-c"], world = true }
     "romaine-life/c-checker"                      = { topics = ["ci-c"] }
     "romaine-life/claude-transcripts"             = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "ix/claudeplugin"                             = { topics = ["ci-c"], world = true }
@@ -220,7 +220,7 @@ locals {
     "romaine-life/terraform-provider-forgejo"     = { topics = ["ci-go", "ci-release", "release-go", "release-tofu-provider", "service-forgejo"] }
     "romaine-life/terraform-provider-openproject" = { topics = ["ci-go", "ci-release", "release-go", "release-tofu-provider"] }
     "ix/preview"                                  = { topics = ["ci-c"], world = true }
-    "ix/strip"                                    = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
+    "ix/strip"                                    = { topics = ["ci-c"], world = true }
     "ix/replicant"                                = { topics = ["ci-c"], world = true }
     "ix/transcript"                               = { topics = ["ci-c"], world = true }
     "romaine-life/travel"                         = { topics = ["ci-cluster-service", "ci-docs", "ci-web-app", "web-image"] }
