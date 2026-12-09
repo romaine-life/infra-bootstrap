@@ -99,6 +99,7 @@ locals {
     "ix/decl"                                     = { topics = ["ci-c"], world = true }
     "ix/pcre2-world"                              = { topics = ["ci-c"], world = true }
     "ix/zlib-world"                               = { topics = ["ci-c"], world = true }
+    "ix/libgit2-world"                            = { topics = ["ci-c"], world = true }
     "ix/tui"                                      = { topics = ["ci-c"], world = true }
     "ix/at-app"                                   = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/at-claude"                                = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
