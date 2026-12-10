@@ -105,6 +105,7 @@ locals {
     "ix/sqlite-world"                             = { topics = ["ci-c"], world = true }
     "ix/gotext"                                   = { topics = ["ci-c"], world = true }
     "ix/stb-image-world"                          = { topics = ["ci-c"], world = true }
+    "ix/md4c"                                     = { topics = ["ci-c"], world = true }
     "ix/stb-image-write-world"                    = { topics = ["ci-c"], world = true }
     "ix/claude-call"                              = { topics = ["ci-c"], world = true }
     "ix/serve"                                    = { topics = ["ci-c"], world = true }
