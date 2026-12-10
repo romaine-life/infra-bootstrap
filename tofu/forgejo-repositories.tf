@@ -109,6 +109,7 @@ locals {
     "ix/serve"                                    = { topics = ["ci-c"], world = true }
     "ix/tui"                                      = { topics = ["ci-c"], world = true }
     "ix/vt"                                       = { topics = ["ci-c"], world = true }
+    "ix/save"                                     = { topics = ["ci-c"], world = true }
     "ix/at-app"                                   = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/at-claude"                                = { topics = ["ci-c"], world = true }
     "romaine-life/at-home-tools"                  = { topics = ["ci-docs"], archived = true }
