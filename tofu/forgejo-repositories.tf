@@ -150,7 +150,7 @@ locals {
     "romaine-life/fzt-browser"                    = { topics = ["ci-release", "ci-rust", "release-rust", "rust-build-wasm"] }
     "romaine-life/fzt-desktop"                    = { topics = ["ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/fzt-emoji"                      = { topics = ["ci-rust", "rust-test-windows"] }
-    "romaine-life/fzt-frontend"                   = { topics = ["ci-cluster-service", "ci-release", "ci-web-app", "cluster-image"] }
+    "romaine-life/fzt-frontend"                   = { topics = ["ci-cluster-service", "ci-web-app", "cluster-image"] }
     "romaine-life/fzt-picker"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "ix/fzt-terminal"                             = { topics = ["ci-c"], world = true }
     "ix/goflag"                                   = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
