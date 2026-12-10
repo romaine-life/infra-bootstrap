@@ -43,7 +43,7 @@ locals {
     "ix/atuin"                                    = { topics = ["ci-c"], world = true }
     "ix/ripgrep"                                  = { topics = ["ci-c"], world = true }
     "ix/lsd"                                      = { topics = ["ci-c"], world = true }
-    "ix/bat"                                      = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows", "version-from-manifest"], world = true }
+    "ix/bat"                                      = { topics = ["ci-c"], world = true }
     "ix/ix"                                       = { topics = ["anvil-cargo", "anvil-sets", "app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"], world = true }
     "nelsong6/avatar-pack"                        = { topics = ["applier-avatars.home", "ci-release", "ci-rust", "release-module"] }
     "nelsong6/avatars"                            = { topics = ["ci-cluster-service", "ci-rust", "cluster-image", "rust-test-linux"] }
