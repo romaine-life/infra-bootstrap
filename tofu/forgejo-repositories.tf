@@ -38,8 +38,8 @@ locals {
     "ix/assemble"                                 = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/launcher"                                 = { topics = ["anvil-cargo", "anvil-sets", "ci-rust", "rust-test-windows"], world = true }
     "ix/shell"                                    = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows", "test-tool-bash", "test-tool-hexdump", "version-from-manifest"], world = true }
-    "ix/starship"                                 = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows", "version-from-manifest"], world = true }
-    "ix/zoxide"                                   = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows", "version-from-manifest"], world = true }
+    "ix/starship"                                 = { topics = ["ci-c"], world = true }
+    "ix/zoxide"                                   = { topics = ["ci-c"], world = true }
     "ix/atuin"                                    = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows", "version-from-manifest"], world = true }
     "ix/ripgrep"                                  = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows", "version-from-manifest"], world = true }
     "ix/lsd"                                      = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows", "version-from-manifest"], world = true }
