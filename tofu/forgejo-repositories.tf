@@ -33,10 +33,10 @@ locals {
     "ix/roles"                                    = { topics = ["ci-c"], world = true }
     "ix/requests"                                 = { topics = ["ci-c"], world = true }
     "ix/move"                                     = { topics = ["ci-c"], world = true }
-    "ix/entry"                                    = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
-    "ix/install"                                  = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
+    "ix/entry"                                    = { topics = ["ci-c"], world = true }
+    "ix/install"                                  = { topics = ["ci-c"], world = true }
     "ix/assemble"                                 = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
-    "ix/launcher"                                 = { topics = ["anvil-cargo", "anvil-sets", "ci-rust", "rust-test-windows"], world = true }
+    "ix/launcher"                                 = { topics = ["ci-c"], world = true }
     "ix/shell"                                    = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows", "test-tool-bash", "test-tool-hexdump", "version-from-manifest"], world = true }
     "ix/starship"                                 = { topics = ["ci-c"], world = true }
     "ix/zoxide"                                   = { topics = ["ci-c"], world = true }
