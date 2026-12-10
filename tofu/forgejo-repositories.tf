@@ -213,7 +213,7 @@ locals {
     "romaine-life/string-box"                     = { topics = ["ci-docs", "ci-python", "release-source"] }
     "romaine-life/string-lab"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/strip"                          = { topics = ["ci-go", "ci-release", "ci-rust", "go-test-windows", "release-module", "rust-test-windows"], archived = true }
-    "ix/strip-owner"                              = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
+    "ix/strip-owner"                              = { topics = ["ci-c"], world = true }
     "ix/strip-protocol"                           = { topics = ["ci-c"], world = true }
     "ix/strip-store"                              = { topics = ["ci-c"], world = true }
     "ix/tcell-types"                              = { topics = ["ci-c"], world = true }
@@ -232,7 +232,7 @@ locals {
     "ix/uniseg"                                   = { topics = ["ci-c"], world = true }
     "ix/where-nelson"                             = { topics = ["ci-c"], world = true }
     "ix/window-shot"                              = { topics = ["ci-c"], world = true }
-    "ix/work-item-management"                     = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
+    "ix/work-item-management"                     = { topics = ["ci-c"], world = true }
     "ix/worktree"                                 = { topics = ["ci-c"], world = true }
   }
 
