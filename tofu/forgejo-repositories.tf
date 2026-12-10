@@ -32,7 +32,7 @@ locals {
     "ix/flight"                                   = { topics = ["ci-c"], world = true }
     "ix/roles"                                    = { topics = ["ci-c"], world = true }
     "ix/requests"                                 = { topics = ["ci-c"], world = true }
-    "ix/move"                                     = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
+    "ix/move"                                     = { topics = ["ci-c"], world = true }
     "ix/entry"                                    = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/install"                                  = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/assemble"                                 = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
