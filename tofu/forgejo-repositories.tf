@@ -82,7 +82,7 @@ locals {
     "ix/shows-control"                            = { topics = ["ci-c"], world = true }
     "nelsong6/shows-phone"                        = { topics = ["ci-release", "release-external"] }
     "ix/shows-remote"                             = { topics = ["ci-c"], world = true }
-    "ix/spotify-player"                           = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-machete", "rust-test-windows", "rust-typos"], world = true }
+    "ix/spotify-player"                           = { topics = ["ci-c"], world = true }
     "nelsong6/torrent"                            = { topics = ["ci-cluster-service", "cluster-image"] }
     "ix/tuner"                                    = { topics = ["ci-c"], world = true }
     "nelsong6/ux-journal"                         = { topics = ["ci-docs", "release-source"], archived = true }
