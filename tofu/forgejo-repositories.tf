@@ -630,6 +630,13 @@ import {
   id = "romaine-life/pipeline-templates"
 }
 
+# ix/stb-image-write-world (ORD-309) had its main protected on Forgejo by hand before it joined the
+# list (ORD-516), so tofu adopts that rule rather than creating a second one, which Forgejo refuses.
+import {
+  to = forgejo_branch_protection.bumped["ix/stb-image-write-world"]
+  id = "ix/stb-image-write-world/main"
+}
+
 # The go suite repositories' rules, listed's until merge-queue was let push to them (MQ-8).
 # avatars left the Go suite for Rust (AVATARS-8), so its protection moves back to listed.
 moved {
