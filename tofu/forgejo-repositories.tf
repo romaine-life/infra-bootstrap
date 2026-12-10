@@ -37,7 +37,7 @@ locals {
     "ix/install"                                  = { topics = ["ci-c"], world = true }
     "ix/assemble"                                 = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/launcher"                                 = { topics = ["ci-c"], world = true }
-    "ix/shell"                                    = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows", "test-tool-bash", "test-tool-hexdump", "version-from-manifest"], world = true }
+    "ix/shell"                                    = { topics = ["ci-c"], world = true }
     "ix/starship"                                 = { topics = ["ci-c"], world = true }
     "ix/zoxide"                                   = { topics = ["ci-c"], world = true }
     "ix/atuin"                                    = { topics = ["ci-c"], world = true }
