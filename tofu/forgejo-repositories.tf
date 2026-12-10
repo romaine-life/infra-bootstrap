@@ -226,7 +226,7 @@ locals {
     "ix/strip-store"                              = { topics = ["ci-c"], world = true }
     "ix/tcell-types"                              = { topics = ["ci-c"], world = true }
     "ix/term-share"                               = { topics = ["ci-c"], world = true }
-    "ix/termconsole"                              = { topics = ["ci-c"], world = true }
+    "ix/termconsole"                              = { topics = ["ci-c"], world = true, archived = true }
     "romaine-life/terminal-share"                 = { topics = ["ci-cluster-service", "ci-rust", "ci-tofu", "ci-web-app", "rust-test-linux", "web-image"] }
     "romaine-life/terraform-provider-forgejo"     = { topics = ["ci-go", "ci-release", "release-go", "release-tofu-provider", "service-forgejo"] }
     "romaine-life/terraform-provider-openproject" = { topics = ["ci-go", "ci-release", "release-go", "release-tofu-provider"] }
