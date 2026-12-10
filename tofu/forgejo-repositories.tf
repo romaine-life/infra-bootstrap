@@ -102,6 +102,7 @@ locals {
     "ix/zlib-world"                               = { topics = ["ci-c"], world = true }
     "ix/libgit2-world"                            = { topics = ["ci-c"], world = true }
     "ix/sqlite-world"                             = { topics = ["ci-c"], world = true }
+    "ix/gotext"                                   = { topics = ["ci-c"], world = true }
     "ix/stb-image-world"                          = { topics = ["ci-c"], world = true }
     "ix/stb-image-write-world"                    = { topics = ["ci-c"], world = true }
     "ix/claude-call"                              = { topics = ["ci-c"], world = true }
