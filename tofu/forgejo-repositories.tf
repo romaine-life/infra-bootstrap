@@ -114,7 +114,7 @@ locals {
     "ix/vt"                                       = { topics = ["ci-c"], world = true }
     "ix/save"                                     = { topics = ["ci-c"], world = true }
     "ix/house"                                    = { topics = ["ci-c"], world = true }
-    "ix/source"                                   = { topics = ["ci-c"], world = true }
+    "ix/source"                                   = { topics = ["ci-c", "test-tool-forgejo-runner"], world = true }
     "ix/work-items"                               = { topics = ["ci-c"], world = true }
     "ix/roadmap"                                  = { topics = ["ci-c"], world = true }
     "ix/at-app"                                   = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
