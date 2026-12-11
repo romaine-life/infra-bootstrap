@@ -120,7 +120,6 @@ locals {
     "romaine-life/at-home-tools"                  = { topics = ["ci-docs"], archived = true }
     "ix/language"                                 = { topics = ["ci-c"], world = true }
     "ix/window"                                   = { topics = ["ci-c"], world = true }
-    "romaine-life/at-update"                      = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-build-windows-amd64", "rust-test-windows"] }
     "ix/attend"                                   = { topics = ["ci-c"], world = true }
     "ix/auth"                                     = { topics = ["ci-c"], world = true }
     "ix/auth-client"                              = { topics = ["ci-c"], world = true }
@@ -194,6 +193,7 @@ locals {
     "ix/owner-guard"                              = { topics = ["ci-c"], world = true }
     "romaine-life/ownsettings"                    = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "ix/ozzy-mari-extravaganza"                   = { topics = ["ci-c"], world = true }
+    "romaine-life/package-tool"                   = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/pcloud-backup"                  = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "ix/phone"                                    = { topics = ["ci-c"], world = true }
     "romaine-life/pipeline-templates"             = { topics = ["ci-release", "release-module"], checks = ["CI / * (pull_request)"] }
@@ -1294,4 +1294,17 @@ moved {
 moved {
   from = forgejo_branch_protection.bumped["romaine-life/anvil"]
   to   = forgejo_branch_protection.listed["romaine-life/anvil"]
+}
+
+# at-update became package-tool (SES-633, kb no-at-brand-only-ix-and-fzt), renamed on Forgejo,
+# which redirects the old name. Its entry in forgejo_adopted keeps the name it was adopted under,
+# so the import there skips it.
+moved {
+  from = forgejo_repository_topics.listed["romaine-life/at-update"]
+  to   = forgejo_repository_topics.listed["romaine-life/package-tool"]
+}
+
+moved {
+  from = forgejo_branch_protection.listed["romaine-life/at-update"]
+  to   = forgejo_branch_protection.listed["romaine-life/package-tool"]
 }
