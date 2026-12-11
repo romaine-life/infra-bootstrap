@@ -2,9 +2,9 @@
 # pattern (infra-bootstrap#24). Source manifests now live in the ambience repo
 # under chart/ambience, keeping the app's deployable source with the app.
 #
-# Frozen at v0.1.197, ix/ambience's last Go commit: its main becomes the painter's C (a world
-# component, ORD-963), with no chart, and the site stays on this image and state until its own
-# port after birth (ORD-964, kb c-world-ambience-port).
+# The site lives in romaine-life/ambience-site (ORD-964): ix/ambience's main became the painter's C,
+# a world component with no chart (ORD-963, kb c-world-ambience-port). Its C port follows after
+# birth.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -15,8 +15,8 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/romaine-life/ambience.git
-    targetRevision: v0.1.197
+    repoURL: https://github.com/romaine-life/ambience-site.git
+    targetRevision: main
     path: chart/ambience
     helm:
       valueFiles:
