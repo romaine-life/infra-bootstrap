@@ -33,7 +33,7 @@ locals {
     "ix/roles"                                    = { topics = ["ci-c"], world = true }
     "ix/requests"                                 = { topics = ["ci-c"], world = true }
     "ix/move"                                     = { topics = ["ci-c"], world = true }
-    "ix/entry"                                    = { topics = ["ci-c"], world = true }
+    "ix/entry"                                    = { topics = ["ci-c", "test-tool-conpty"], world = true }
     "ix/install"                                  = { topics = ["ci-c"], world = true }
     "ix/assemble"                                 = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/launcher"                                 = { topics = ["ci-c"], world = true }
