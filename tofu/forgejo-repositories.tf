@@ -188,7 +188,7 @@ locals {
     "ix/netclient"                                = { topics = ["ci-c"], world = true }
     "ix/netfs"                                    = { topics = ["ci-c"], world = true }
     "ix/one-copy"                                 = { topics = ["ci-c"], world = true }
-    "ix/owner-guard"                              = { topics = ["anvil-cargo", "anvil-sets", "ci-release", "ci-rust", "release-module", "rust-test-windows"] }
+    "ix/owner-guard"                              = { topics = ["ci-c"], world = true }
     "romaine-life/ownsettings"                    = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "ix/ozzy-mari-extravaganza"                   = { topics = ["ci-c"], world = true }
     "romaine-life/pcloud-backup"                  = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
