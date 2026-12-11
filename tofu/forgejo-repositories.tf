@@ -92,7 +92,7 @@ locals {
     "ix/ambience"                                 = { topics = ["ci-go", "ci-tofu", "ci-web-app", "library", "web-image"] }
     "romaine-life/anvil"                          = { topics = ["c-test-linux", "ci-c", "ci-cluster-service", "cluster-image"] }
     "romaine-life/anvil-proof-app"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-test-windows"], world = true }
-    "romaine-life/ammon"                          = { topics = ["ci-c"] }
+    "romaine-life/ammon"                          = { topics = ["c-release-linux", "ci-c", "ci-release", "release-artifact-keeper", "release-c"] }
     "romaine-life/anvil-proof-lib"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
     "romaine-life/at"                             = { topics = ["app", "ci-powershell", "ci-release", "release-powershell", "windows-powershell"] }
     "ix/base"                                     = { topics = ["ci-c"], world = true }
