@@ -118,7 +118,6 @@ locals {
     "ix/work-items"                               = { topics = ["ci-c"], world = true }
     "ix/roadmap"                                  = { topics = ["ci-c"], world = true }
     "ix/at-app"                                   = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
-    "ix/at-claude"                                = { topics = ["ci-c"], world = true }
     "romaine-life/at-home-tools"                  = { topics = ["ci-docs"], archived = true }
     "ix/language"                                 = { topics = ["ci-c"], world = true }
     "ix/window"                                   = { topics = ["ci-c"], world = true }
@@ -132,6 +131,7 @@ locals {
     "ix/buildinfo"                                = { topics = ["ci-c"], world = true }
     "romaine-life/chess-tactics"                  = { topics = ["chess", "ci-cluster-service", "ci-tofu", "ci-web-app", "game", "roguelike", "service-postgres", "web-history", "web-image"] }
     "romaine-life/chrome-tab"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
+    "ix/claude-harness"                           = { topics = ["ci-c"], world = true }
     "ix/claude-pane"                              = { topics = ["ci-c"], world = true }
     "romaine-life/c-checker"                      = { topics = ["ci-c"] }
     "romaine-life/claude-transcripts"             = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
@@ -1309,4 +1309,27 @@ moved {
 moved {
   from = forgejo_branch_protection.listed["romaine-life/at-update"]
   to   = forgejo_branch_protection.listed["romaine-life/package-tool"]
+}
+
+# ix/at-claude became ix/claude-harness (ORD-984, kb no-at-brand-only-ix-and-fzt), renamed on
+# Forgejo, which redirects the old name.
+
+moved {
+  from = forgejo_repository_topics.listed["ix/at-claude"]
+  to   = forgejo_repository_topics.listed["ix/claude-harness"]
+}
+
+moved {
+  from = forgejo_repository_manual_merge.anvil["ix/at-claude"]
+  to   = forgejo_repository_manual_merge.anvil["ix/claude-harness"]
+}
+
+moved {
+  from = forgejo_collaborator.bump_pusher["ix/at-claude"]
+  to   = forgejo_collaborator.bump_pusher["ix/claude-harness"]
+}
+
+moved {
+  from = forgejo_branch_protection.bumped["ix/at-claude"]
+  to   = forgejo_branch_protection.bumped["ix/claude-harness"]
 }
