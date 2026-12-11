@@ -89,7 +89,7 @@ locals {
     "romaine-life/agalmata"                       = { topics = ["ci-docs"] }
     "ix/agent-guidance"                           = { topics = ["anvil-sets", "ci-go", "ci-release", "go-test-windows", "release-module"], archived = true }
     "ix/alertstate"                               = { topics = ["ci-c"], world = true }
-    "ix/ambience"                                 = { topics = ["ci-go", "ci-tofu", "ci-web-app", "library", "web-image"] }
+    "ix/ambience"                                 = { topics = ["ci-c"], world = true }
     "romaine-life/anvil"                          = { topics = ["c-test-linux", "ci-c", "ci-cluster-service", "cluster-image"] }
     "romaine-life/anvil-proof-app"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-test-windows"], world = true }
     "romaine-life/ammon"                          = { topics = ["c-release-linux", "ci-c", "ci-release", "release-artifact-keeper", "release-c"] }
