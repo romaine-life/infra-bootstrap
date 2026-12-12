@@ -134,7 +134,7 @@ locals {
     "romaine-life/chrome-tab"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "ix/claude-harness"                           = { topics = ["ci-c"], world = true }
     "ix/claude-pane"                              = { topics = ["ci-c"], world = true }
-    "romaine-life/c-checker"                      = { topics = ["ci-c"] }
+    "romaine-life/c-checker"                      = { topics = ["c-release-linux", "ci-c", "ci-release", "release-artifact-keeper", "release-c"] }
     "romaine-life/claude-transcripts"             = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "ix/claudeplugin"                             = { topics = ["ci-c"], world = true }
     "ix/cluster"                                  = { topics = ["ci-c"], world = true }
