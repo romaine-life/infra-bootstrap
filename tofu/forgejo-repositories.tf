@@ -93,7 +93,7 @@ locals {
     "romaine-life/ambience-site"                  = { topics = ["ci-go", "ci-tofu", "ci-web-app", "web-image"] }
     "romaine-life/anvil"                          = { topics = ["c-test-linux", "ci-c", "ci-cluster-service", "cluster-image"] }
     "romaine-life/anvil-proof-app"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-test-windows"], world = true }
-    "romaine-life/ammon"                          = { topics = ["c-release-linux", "ci-c", "ci-release", "release-artifact-keeper", "release-c"] }
+    "romaine-life/ammon"                          = { topics = ["c-release-linux", "c-test-linux", "c-test-windows", "ci-c", "ci-release", "release-artifact-keeper", "release-c"] }
     "romaine-life/anvil-proof-lib"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
     "romaine-life/at"                             = { topics = ["app", "ci-powershell", "ci-release", "release-powershell", "windows-powershell"] }
     "ix/base"                                     = { topics = ["ci-c"], world = true }
@@ -169,7 +169,7 @@ locals {
     "ix/guitar-tabs"                              = { topics = ["ci-c"], world = true }
     "ix/gvoice-tui"                               = { topics = ["ci-c"], world = true }
     "romaine-life/home-sync"                      = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
-    "ix/homesvc"                                  = { topics = ["ci-c"], world = true }
+    "ix/homesvc"                                  = { topics = ["c-test-linux", "c-test-windows", "ci-c"], world = true }
     "romaine-life/ics-to-gcal"                    = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/infra-bootstrap"                = { topics = ["ci-tofu"] }
     "romaine-life/inventory"                      = { topics = ["app", "ci-cluster-service", "ci-release", "ci-rust", "cluster-image", "release-rust", "rust-build-windows-amd64", "rust-test-linux", "rust-test-windows"] }
