@@ -84,6 +84,7 @@ locals {
     "ix/shows-control"                            = { topics = ["ci-c"], world = true }
     "nelsong6/shows-phone"                        = { topics = ["ci-release", "release-external"] }
     "ix/shows-remote"                             = { topics = ["ci-c"], world = true }
+    "nelsong6/shows-remote-phone"                 = { topics = ["ci-android", "ci-release", "release-android"] }
     "ix/spotify-player"                           = { topics = ["ci-c"], world = true }
     "nelsong6/torrent"                            = { topics = ["ci-cluster-service", "cluster-image"] }
     "ix/tuner"                                    = { topics = ["ci-c"], world = true }
