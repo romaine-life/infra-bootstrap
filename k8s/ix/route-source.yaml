@@ -1,0 +1,45 @@
+# ix.romaine.life/source: ix/source, the world's git service, on upstairspc. Dual parentRef
+# as k8s/argocd's route: the ListenerSet for HTTPS, and Gateway main, which ExternalDNS reads
+# to make the A record (v0.20 doesn't follow ListenerSet parents).
+#
+# The folder is taken off before source sees the path: source serves its repos at its root
+# (`source serve`, prefix ""), so /source/ix/house.git/info/refs reaches it as
+# /ix/house.git/info/refs. No sign-in here: source answers for its own tokens, and anyone
+# may read a public repo.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: source
+spec:
+  hostnames:
+    - ix.romaine.life
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: main
+      namespace: envoy-gateway-system
+    - group: gateway.networking.k8s.io
+      kind: ListenerSet
+      name: ix
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /source
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            path:
+              type: ReplacePrefixMatch
+              replacePrefixMatch: /
+      # No request timeout: a clone or push of a big repo runs past Envoy's default 15s,
+      # as Argo CD's watch stream did (AUT-13).
+      timeouts:
+        request: "0s"
+        backendRequest: "0s"
+      backendRefs:
+        - group: ""
+          kind: Service
+          name: upstairspc
+          port: 9419
+          weight: 1

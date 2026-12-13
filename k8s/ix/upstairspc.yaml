@@ -1,0 +1,20 @@
+# upstairspc as the gateway reaches it. The pods behind it are the tailnet connector, which
+# forwards every port to upstairspc's tailnet address; upstairspc's firewall admits the
+# world's web port only from the connector (kb web-front-door-aks-tailnet). Until the
+# connector runs there are no endpoints, and the gateway answers 503.
+#
+# 9419: source's port on upstairspc (`source serve --port 9419`), plain HTTP, since TLS
+# ends at the gateway.
+apiVersion: v1
+kind: Service
+metadata:
+  name: upstairspc
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tailnet-connector
+  ports:
+    - name: source
+      port: 9419
+      targetPort: 9419
+      protocol: TCP

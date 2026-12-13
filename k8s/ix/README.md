@@ -1,0 +1,20 @@
+# ix.romaine.life
+
+The front door of the world's web pages (kb web-front-door-aks-tailnet,
+ix-romaine-life-one-host-folders). Everything the world serves is a folder under the one
+hostname ix.romaine.life. The shared Envoy gateway ends TLS here and passes each folder over
+the tailnet to the world on a home PC, which serves it. Nothing of the world runs on AKS
+beyond the tailnet connector.
+
+- `certificate.yaml`, `listenerset.yaml`: the hostname's one certificate and HTTPS listener,
+  as k8s/argocd and every app have theirs.
+- `route-source.yaml`: `/source` (ix/source, the git service replacing Forgejo) goes to
+  upstairspc with `/source` taken off, so source sees `/ix/house.git/info/refs` for
+  `https://ix.romaine.life/source/ix/house.git`. Each new folder is a route of its own.
+- `upstairspc.yaml`: the Service the routes name for upstairspc. Its pods are the tailnet
+  connector, which forwards whatever reaches it to upstairspc's tailnet address; until the
+  connector runs the Service has no endpoints and the gateway answers 503.
+
+ExternalDNS makes ix.romaine.life's A record from the route's parent on Gateway `main`
+(ExternalDNS doesn't follow ListenerSet parents), and cert-manager answers HTTP-01 through
+that Gateway's port 80 listener.

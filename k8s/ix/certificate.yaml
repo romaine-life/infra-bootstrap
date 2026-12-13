@@ -1,0 +1,13 @@
+# ix.romaine.life's one certificate, from Let's Encrypt through the Gateway's HTTP listener
+# (HTTP-01). Every folder under the hostname shares it.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: ix-tls
+spec:
+  secretName: ix-tls
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  dnsNames:
+    - ix.romaine.life
