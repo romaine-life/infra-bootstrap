@@ -6,3 +6,4 @@ resources:
   - listenerset.yaml
   - route-source.yaml
   - upstairspc.yaml
+  - tailnet-connector.yaml

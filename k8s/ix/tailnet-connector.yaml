@@ -1,0 +1,116 @@
+# The tailnet connector: the one thing of the world's front door that runs on AKS (kb
+# web-front-door-aks-tailnet). A Tailscale node in kernel mode whose every incoming
+# connection is forwarded to upstairspc's tailnet address (TS_TAILNET_TARGET_FQDN), so the
+# gateway reaches upstairspc through the `upstairspc` Service in front of it. Its node key
+# lives in the Secret tailnet-connector-state, so it keeps one tailnet address across
+# restarts: the address upstairspc's firewall admits on the world's web port.
+#
+# It joins with no stored key, by Tailscale's workload identity federation: the pod's own
+# service account token (issuer: infra-aks's OIDC issuer, subject
+# system:serviceaccount:ix:tailnet-connector) goes to Tailscale's trust credential, which
+# makes a one-use auth key for tag:front-door. The token's audience is the credential's,
+# api.tailscale.com/<client id>. `?ephemeral=false` keeps the node when the pod is away
+# (federated keys are ephemeral otherwise, and the address would change).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tailnet-connector
+  labels:
+    app.kubernetes.io/name: tailnet-connector
+spec:
+  replicas: 1
+  # One node key, so never two pods at once.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tailnet-connector
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tailnet-connector
+    spec:
+      serviceAccountName: tailnet-connector
+      containers:
+        - name: tailscale
+          image: tailscale/tailscale:v1.104.7
+          env:
+            - name: TS_KUBE_SECRET
+              value: tailnet-connector-state
+            - name: TS_USERSPACE
+              value: "false"
+            - name: TS_HOSTNAME
+              value: aks-front-door
+            - name: TS_TAILNET_TARGET_FQDN
+              value: upstairspc.taileb0dfc.ts.net
+            - name: TS_CLIENT_ID
+              value: T6vFBk1dAa11CNTRL-kpmfD1MK6m11CNTRL?ephemeral=false&preauthorized=true
+            - name: TS_ID_TOKEN
+              value: file:/var/run/secrets/tailscale/token
+            - name: TS_EXTRA_ARGS
+              value: --advertise-tags=tag:front-door
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_UID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.uid
+          volumeMounts:
+            - name: tailscale-token
+              mountPath: /var/run/secrets/tailscale
+              readOnly: true
+          securityContext:
+            privileged: true
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+      volumes:
+        # The ID token Tailscale takes, for its audience alone; kubelet renews it.
+        - name: tailscale-token
+          projected:
+            sources:
+              - serviceAccountToken:
+                  audience: api.tailscale.com/T6vFBk1dAa11CNTRL-kpmfD1MK6m11CNTRL
+                  expirationSeconds: 3600
+                  path: token
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tailnet-connector
+---
+# What containerboot needs: to make its state Secret on first start, then read and write
+# only that one, and to post events.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: tailnet-connector
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["create"]
+  - apiGroups: [""]
+    resources: ["secrets"]
+    resourceNames: ["tailnet-connector-state"]
+    verbs: ["get", "update", "patch"]
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["create", "patch", "get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: tailnet-connector
+subjects:
+  - kind: ServiceAccount
+    name: tailnet-connector
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: tailnet-connector

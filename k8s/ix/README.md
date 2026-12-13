@@ -18,3 +18,8 @@ beyond the tailnet connector.
 ExternalDNS makes ix.romaine.life's A record from the route's parent on Gateway `main`
 (ExternalDNS doesn't follow ListenerSet parents), and cert-manager answers HTTP-01 through
 that Gateway's port 80 listener.
+
+`tailnet-connector.yaml` is that connector: a Tailscale node in kernel mode
+(TS_TAILNET_TARGET_FQDN upstairspc), its node key kept in the Secret tailnet-connector-state.
+It joins as tag:front-door through Tailscale's workload identity federation, with its own
+service account token, so no key is stored anywhere.
