@@ -15,7 +15,9 @@
 # Cargo.lock takes crates from, merge-queue's world queue, MQ-28) is written by merge-queue alone:
 # its default branch's merges too, which its batches land. An empty repository is protected once its first commit is pushed, since a
 # protected one could never take it. archived = true archives the repository; taking it out
-# unarchives it.
+# unarchives it. public = true makes the repository public and keeps it so; an entry without it
+# is left as it is, and taking it out leaves the repository as it then is (Forgejo is public, and
+# only nelsong6 and repositories holding secrets stay private: kb forgejo-public-from-house).
 #
 # A fork of an upstream project, <owner>/<upstream>-source (upstream's history with our commits
 # on ours/<tag>, FRUN-3), carries no topics: no suite fits upstream's tree, so its own
@@ -93,7 +95,7 @@ locals {
     "romaine-life/ambience-site"                  = { topics = ["ci-go", "ci-tofu", "ci-web-app", "web-image"] }
     "romaine-life/anvil"                          = { topics = ["c-test-windows", "ci-c"] }
     "romaine-life/anvil-proof-app"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-test-windows"], world = true }
-    "romaine-life/ammon"                          = { topics = ["c-release-linux", "c-test-linux", "c-test-windows", "ci-c", "ci-release", "release-artifact-keeper", "release-c"] }
+    "romaine-life/ammon"                          = { topics = ["c-release-linux", "c-test-linux", "c-test-windows", "ci-c", "ci-release", "release-artifact-keeper", "release-c"], public = true }
     "romaine-life/anvil-proof-lib"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
     "romaine-life/at"                             = { topics = ["app", "ci-powershell", "ci-release", "release-powershell", "windows-powershell"] }
     "ix/base"                                     = { topics = ["ci-c"], world = true }
@@ -290,6 +292,15 @@ resource "forgejo_repository_archive" "listed" {
   # Forgejo freezes an archived repository's branch protection (it refuses a change with 423),
   # so protection is set before the repository is archived. Topics can change either way.
   depends_on = [forgejo_branch_protection.listed, forgejo_branch_protection.bumped]
+}
+
+# A repository declared public (romaine-life/terraform-provider-forgejo
+# forgejo_repository_visibility): made public, and public again if it is made private by hand.
+resource "forgejo_repository_visibility" "public" {
+  for_each = { for name, repo in local.forgejo_repositories : name => repo if try(repo.public, false) }
+  owner    = split("/", each.key)[0]
+  name     = split("/", each.key)[1]
+  private  = false
 }
 
 locals {
