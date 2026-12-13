@@ -123,7 +123,7 @@ locals {
     "ix/language"                                 = { topics = ["ci-c"], world = true }
     "ix/window"                                   = { topics = ["ci-c"], world = true }
     "ix/attend"                                   = { topics = ["ci-c"], world = true }
-    "ix/auth"                                     = { topics = ["ci-c"], world = true }
+    "ix/auth"                                     = { topics = ["c-test-linux", "c-test-windows", "ci-c"], world = true } # Linux for its AKS copy alone (ORD-1174, kb c-world-linux-paused)
     "ix/auth-client"                              = { topics = ["ci-c"], world = true }
     "romaine-life/auth-service"                   = { topics = ["ci-tofu", "ci-web-app", "web-image"] }
     "romaine-life/authenticode"                   = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-windows"] }
