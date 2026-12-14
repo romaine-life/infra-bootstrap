@@ -200,7 +200,7 @@ locals {
     "ix/owner-guard"                              = { topics = ["ci-c"], world = true }
     "romaine-life/ownsettings"                    = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-linux", "rust-test-windows"] }
     "ix/ozzy-mari-extravaganza"                   = { topics = ["ci-c"], world = true }
-    "romaine-life/package-tool"                   = { topics = ["c-test-windows", "ci-c"] }
+    "romaine-life/package-tool"                   = { topics = ["app", "c-test-windows", "ci-c"] }
     "romaine-life/pcloud-backup"                  = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "ix/phone"                                    = { topics = ["ci-c"], world = true }
     "romaine-life/pipeline-templates"             = { topics = ["ci-release", "release-module"], checks = ["CI / * (pull_request)"] }
