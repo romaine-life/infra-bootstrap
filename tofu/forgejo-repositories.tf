@@ -265,6 +265,29 @@ locals {
       for topic in repo.topics : trimprefix(topic, "ci-") if startswith(topic, "ci-")
     ])
   }
+
+  # Bootstrapping (ORD-1198): while the house is built and tested by its agents locally, with the
+  # bootstrap, CI builds, tests, releases and delivers nothing. Each repository's ci- and release-
+  # topics are taken off, so Forgejo starts no suite of theirs, and its default branch requires no
+  # check, so a pull request waits on none that never comes. Every other topic stays: `app` among
+  # them, whose loss would have package-tool retire, and so uninstall, the app on every PC. The
+  # list above, the suites and the rules' other settings are unchanged, so false puts back exactly
+  # what was there. infra-bootstrap keeps its own suite: its tofu run on main applies this both
+  # ways. What it doesn't stop: Forgejo's injected default suite, repositories' own workflows
+  # (shell-config's home-sync.yml among them) and anvil's dispatches.
+  bootstrapping       = true
+  bootstrapping_keeps = ["romaine-life/infra-bootstrap"]
+  # An archived repository is left out: it takes no push, so it runs nothing, and Forgejo refuses
+  # any change to its branch protection (423).
+  forgejo_paused = toset([
+    for name, repo in local.forgejo_repositories : name
+    if local.bootstrapping && !contains(local.bootstrapping_keeps, name) && !try(repo.archived, false)
+  ])
+  forgejo_live_topics = {
+    for name, repo in local.forgejo_repositories : name => contains(local.forgejo_paused, name) ? [
+      for topic in repo.topics : topic if !startswith(topic, "ci-") && !startswith(topic, "release-")
+    ] : repo.topics
+  }
 }
 
 data "forgejo_repository" "listed" {
@@ -277,7 +300,7 @@ resource "forgejo_repository_topics" "listed" {
   for_each = local.forgejo_repositories
   owner    = split("/", each.key)[0]
   name     = split("/", each.key)[1]
-  topics   = each.value.topics
+  topics   = local.forgejo_live_topics[each.key]
 }
 
 # merge-queue lands a library with Cargo users, and each pull request of a set, as its own commit
@@ -338,8 +361,8 @@ resource "forgejo_branch_protection" "listed" {
   repository_id         = data.forgejo_repository.listed[each.key].id
   branch_name           = data.forgejo_repository.listed[each.key].default_branch
   enable_push           = false
-  enable_status_check   = true
-  status_check_contexts = concat([for suite in concat(["default"], each.value) : "Suite ${suite} / * (pull_request)"], try(local.forgejo_repositories[each.key].checks, []))
+  enable_status_check   = !contains(local.forgejo_paused, each.key)
+  status_check_contexts = contains(local.forgejo_paused, each.key) ? [] : concat([for suite in concat(["default"], each.value) : "Suite ${suite} / * (pull_request)"], try(local.forgejo_repositories[each.key].checks, []))
 
   # The list decides which suites a pull request must pass. A new rule also refuses pushes, as
   # Fleet made them; after that, whether pushes are taken (romaine-life/at takes fzt-frontend's
@@ -426,8 +449,8 @@ resource "forgejo_branch_protection" "bumped" {
   enable_merge_whitelist     = try(local.forgejo_repositories[each.key].world, false)
   merge_whitelist_usernames  = try(local.forgejo_repositories[each.key].world, false) ? [local.forgejo_bump_pusher] : []
   merge_whitelist_teams      = try(local.forgejo_repositories[each.key].world, false) && contains(local.forgejo_landers_rules, each.key) ? [local.forgejo_landers_team] : []
-  enable_status_check        = true
-  status_check_contexts      = concat([for suite in concat(["default"], each.value) : "Suite ${suite} / * (pull_request)"], try(local.forgejo_repositories[each.key].checks, []))
+  enable_status_check        = !contains(local.forgejo_paused, each.key)
+  status_check_contexts      = contains(local.forgejo_paused, each.key) ? [] : concat([for suite in concat(["default"], each.value) : "Suite ${suite} / * (pull_request)"], try(local.forgejo_repositories[each.key].checks, []))
 
   lifecycle {
     ignore_changes = [
