@@ -11,6 +11,9 @@ beyond the tailnet connector.
 - `route-source.yaml`: `/source` (ix/source, the git service replacing Forgejo) goes to
   upstairspc with `/source` taken off, so source sees `/ix/house.git/info/refs` for
   `https://ix.romaine.life/source/ix/house.git`. Each new folder is a route of its own.
+- `route-auth.yaml`: `/auth` (auth's home instance, ix/auth as the house program's auth role)
+  goes to upstairspc's port 9420 with `/auth` taken off. auth puts the folder back on every
+  address it gives a browser, from its issuer `https://ix.romaine.life/auth`.
 - `upstairspc.yaml`: the Service the routes name for upstairspc. Its pods are the tailnet
   connector, which forwards whatever reaches it to upstairspc's tailnet address; until the
   connector runs the Service has no endpoints and the gateway answers 503.
