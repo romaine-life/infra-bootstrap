@@ -36,6 +36,8 @@ resource "azuread_application" "microsoft_login" {
   web {
     redirect_uris = [
       "https://auth.romaine.life/api/auth/callback/microsoft",
+      # auth-next, the C server beside the TypeScript service until cutover (AUT-21).
+      "https://next.auth.dev.romaine.life/api/auth/callback/microsoft",
       "http://localhost:3000/api/auth/callback/microsoft",
     ]
   }
