@@ -1,0 +1,53 @@
+{
+	"tagOwners": {
+		"tag:spirelens-host":         ["autogroup:admin"],
+		"tag:spirelens-orchestrator": ["autogroup:admin"],
+
+		// The home cluster's CI runner, which delivers releases to the PCs (AHT-183).
+		"tag:release-runner": ["autogroup:admin"],
+
+		// Home PCs that join the tailnet with romaine-auth tailnet join (AUT-10).
+		"tag:pc": ["autogroup:admin"],
+
+		// The AKS front door's tailnet connector, which forwards ix.romaine.life to upstairspc (ORD-1171, SES-1014).
+		"tag:front-door": ["autogroup:admin"],
+	},
+
+	"acls": [
+		{
+			"action": "accept",
+			"src":    ["autogroup:member"],
+			"dst":    ["*:*"],
+		},
+		{
+			"action": "accept",
+			"src":    ["tag:spirelens-orchestrator"],
+			"dst":    ["tag:spirelens-host:22"],
+		},
+		{
+			"action": "accept",
+			"src":    ["tag:spirelens-orchestrator"],
+			"dst":    ["tag:spirelens-host:15527"],
+		},
+		// A release reaches the laptop's SSH wherever it is (AHT-183).
+		{
+			"action": "accept",
+			"src":    ["tag:release-runner"],
+			"dst":    ["tag:spirelens-host:22"],
+		},
+		// The AKS front door reaches source on the PCs, and nothing else (ORD-1171).
+		{
+			"action": "accept",
+			"src":    ["tag:front-door"],
+			"dst":    ["tag:pc:9419"],
+		},
+	],
+
+	"grants": [
+		{
+			"src": ["tag:spirelens-host"],
+			"dst": ["autogroup:member", "192.168.50.0/24"],
+			"ip":  ["*"],
+		},
+	],
+}

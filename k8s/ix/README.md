@@ -23,3 +23,8 @@ that Gateway's port 80 listener.
 (TS_TAILNET_TARGET_FQDN upstairspc), its node key kept in the Secret tailnet-connector-state.
 It joins as tag:front-door through Tailscale's workload identity federation, with its own
 service account token, so no key is stored anywhere.
+
+What tag:front-door may reach on the tailnet (one rule per port: tag:pc:9419 for `/source`)
+is in the tailnet's policy file, `tofu/tailnet-policy.hujson`, applied by
+tofu (`tofu/tailnet.tf`, IB-27). A new folder's port is a rule there in the same change as its
+route.
