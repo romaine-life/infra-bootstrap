@@ -4,7 +4,7 @@
 # connector runs there are no endpoints, and the gateway answers 503.
 #
 # 9419: source's port on upstairspc (`source serve --port 9419`), plain HTTP, since TLS
-# ends at the gateway. 9420: auth's (`auth serve`, its config's port), the same.
+# ends at the gateway.
 apiVersion: v1
 kind: Service
 metadata:
@@ -17,8 +17,4 @@ spec:
     - name: source
       port: 9419
       targetPort: 9419
-      protocol: TCP
-    - name: auth
-      port: 9420
-      targetPort: 9420
       protocol: TCP

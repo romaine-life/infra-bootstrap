@@ -5,6 +5,5 @@ resources:
   - certificate.yaml
   - listenerset.yaml
   - route-source.yaml
-  - route-auth.yaml
   - upstairspc.yaml
   - tailnet-connector.yaml
