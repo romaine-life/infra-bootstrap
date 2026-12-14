@@ -172,7 +172,7 @@ locals {
     "ix/gotime"                                   = { topics = ["anvil-sets", "ci-release", "ci-rust", "library", "release-module", "rust-test-linux", "rust-test-windows"], world = true }
     "ix/guitar-tabs"                              = { topics = ["ci-c"], world = true }
     "ix/gvoice-tui"                               = { topics = ["ci-c"], world = true }
-    "romaine-life/home-sync"                      = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
+    "romaine-life/home-sync"                      = { topics = ["app", "c-test-windows", "ci-c"] }
     "ix/homesvc"                                  = { topics = ["c-test-linux", "c-test-windows", "ci-c"], world = true }
     "romaine-life/ics-to-gcal"                    = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "romaine-life/infra-bootstrap"                = { topics = ["ci-tofu"] }
