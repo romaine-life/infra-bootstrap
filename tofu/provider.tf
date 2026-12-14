@@ -29,6 +29,10 @@ terraform {
     kubernetes = {
       source = "hashicorp/kubernetes"
     }
+    # tailnet.tf: the tailnet's policy file (IB-27).
+    tailscale = {
+      source = "tailscale/tailscale"
+    }
   }
   backend "azurerm" {
     resource_group_name  = "infra"

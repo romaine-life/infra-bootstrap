@@ -1,0 +1,62 @@
+{
+	"tagOwners": {
+		"tag:spirelens-host":         ["autogroup:admin"],
+		"tag:spirelens-orchestrator": ["autogroup:admin"],
+
+		// The home cluster's CI runner, which delivers releases to the PCs (AHT-183).
+		"tag:release-runner": ["autogroup:admin"],
+
+		// Home PCs that join the tailnet with romaine-auth tailnet join (AUT-10).
+		"tag:pc": ["autogroup:admin"],
+
+		// The AKS front door's tailnet connector, which forwards ix.romaine.life to upstairspc (ORD-1171, SES-1014).
+		"tag:front-door": ["autogroup:admin"],
+	},
+
+	"acls": [
+		{
+			"action": "accept",
+			"src":    ["autogroup:member"],
+			"dst":    ["*:*"],
+		},
+		{
+			"action": "accept",
+			"src":    ["tag:spirelens-orchestrator"],
+			"dst":    ["tag:spirelens-host:22"],
+		},
+		{
+			"action": "accept",
+			"src":    ["tag:spirelens-orchestrator"],
+			"dst":    ["tag:spirelens-host:15527"],
+		},
+		// A release reaches the laptop's SSH wherever it is (AHT-183).
+		{
+			"action": "accept",
+			"src":    ["tag:release-runner"],
+			"dst":    ["tag:spirelens-host:22"],
+		},
+		// The AKS front door reaches source on the PCs, and nothing else (ORD-1171).
+		{
+			"action": "accept",
+			"src":    ["tag:front-door"],
+			"dst":    ["tag:pc:9419"],
+		},
+		// The PCs reach auth's home instance on upstairspc (AUT-21): device and user adoption, the
+		// grants mirror and their tokens, at http://upstairspc.taileb0dfc.ts.net:9420. Tagged PCs are no
+		// autogroup:member, so without this they don't see each other at all. Each PC's firewall
+		// also admits 9420 only from the tailnet and the LAN (converge's roles).
+		{
+			"action": "accept",
+			"src":    ["tag:pc"],
+			"dst":    ["tag:pc:9420"],
+		},
+	],
+
+	"grants": [
+		{
+			"src": ["tag:spirelens-host"],
+			"dst": ["autogroup:member", "192.168.50.0/24"],
+			"ip":  ["*"],
+		},
+	],
+}
