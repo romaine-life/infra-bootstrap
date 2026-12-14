@@ -134,7 +134,10 @@ locals {
     "romaine-life/authenticode"                   = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-windows"] }
     "ix/browser-test"                             = { topics = ["ci-c"], world = true }
     "romaine-life/browser-test-driver"            = { topics = ["ci-cluster-service", "ci-rust", "cluster-image", "rust-test-linux"] }
+    "romaine-life/bs-kb"                          = { topics = ["c-test-windows", "ci-c", "ci-release", "release-artifact-keeper", "release-c"], public = true }
     "romaine-life/bs-land"                        = { topics = ["c-test-windows", "ci-c"], public = true }
+    "romaine-life/bs-search"                      = { topics = ["c-test-windows", "ci-c", "ci-release", "release-artifact-keeper", "release-c"], public = true }
+    "romaine-life/bs-work-item-management"        = { topics = ["c-test-windows", "ci-c", "ci-release", "release-artifact-keeper", "release-c"], public = true }
     "ix/buildinfo"                                = { topics = ["ci-c"], world = true }
     "romaine-life/chess-tactics"                  = { topics = ["chess", "ci-cluster-service", "ci-tofu", "ci-web-app", "game", "roguelike", "service-postgres", "web-history", "web-image"] }
     "romaine-life/chrome-tab"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
