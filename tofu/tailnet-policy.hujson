@@ -50,6 +50,14 @@
 			"src":    ["tag:pc"],
 			"dst":    ["tag:pc:9420"],
 		},
+		// The PCs reach each other's SSH, as they always did on the LAN: a release copies the build to
+		// upstairspc and runs its switch over SSH (anvil/anvil bootstrap.c release_pcs), and the PCs' own
+		// tools name each other by short name, which MagicDNS now answers with the tailnet address (IB-27).
+		{
+			"action": "accept",
+			"src":    ["tag:pc"],
+			"dst":    ["tag:pc:22"],
+		},
 	],
 
 	"grants": [
