@@ -5,6 +5,9 @@
 #
 # 9419: source's port on upstairspc (`source serve --port 9419`), plain HTTP, since TLS
 # ends at the gateway.
+#
+# 9443: source's port for this gateway alone, over TLS that only the certificate in
+# front-door-certificate.yaml gets through. It takes over from 9419.
 apiVersion: v1
 kind: Service
 metadata:
@@ -17,4 +20,8 @@ spec:
     - name: source
       port: 9419
       targetPort: 9419
+      protocol: TCP
+    - name: source-tls
+      port: 9443
+      targetPort: 9443
       protocol: TCP

@@ -14,6 +14,14 @@ beyond the tailnet connector.
 - `upstairspc.yaml`: the Service the routes name for upstairspc. Its pods are the tailnet
   connector, which forwards whatever reaches it to upstairspc's tailnet address; until the
   connector runs the Service has no endpoints and the gateway answers 503.
+- `front-door-certificate.yaml`: how upstairspc knows a request comes from this gateway (kb
+  ix-takes-no-anonymous-calls). A private CA of this namespace's, used for nothing else, signs the
+  one certificate Envoy shows ix, `front-door`, and cert-manager renews it. ix trusts that CA and
+  that name alone, both built into it. The CA's certificate, which is public, goes into ix/source's
+  `release/access.json` as the gateway's `client_ca`. It is read from the certificate's request, so
+  that no Secret is read for it:
+  `kubectl -n ix get certificaterequests -o jsonpath='{range .items[?(@.spec.issuerRef.name=="front-door-ca")]}{.status.ca}{"\n"}{end}' | tail -1 | base64 -d`
+- `network-policy.yaml`: only the gateway's Envoy pods may reach the connector.
 
 ExternalDNS makes ix.romaine.life's A record from the route's parent on Gateway `main`
 (ExternalDNS doesn't follow ListenerSet parents), and cert-manager answers HTTP-01 through

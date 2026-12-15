@@ -3,7 +3,9 @@ kind: Kustomization
 namespace: ix
 resources:
   - certificate.yaml
+  - front-door-certificate.yaml
   - listenerset.yaml
   - route-source.yaml
   - upstairspc.yaml
   - tailnet-connector.yaml
+  - network-policy.yaml

@@ -1,0 +1,32 @@
+# Who may reach the tailnet connector, which forwards whatever reaches it to upstairspc: the shared
+# gateway's Envoy pods, and no other pod in the cluster. Calico enforces it (tofu/aks.tf). It is a second
+# lock: what proves the gateway to ix is its certificate (front-door-certificate.yaml).
+#
+# The labels are the ones Envoy Gateway v1.9.4 puts on a Gateway's proxy pods. Calico lets a node
+# reach its own pods whatever a policy says, so a pod on the host's network isn't stopped here.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: tailnet-connector
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: tailnet-connector
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: envoy-gateway-system
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: envoy
+              app.kubernetes.io/component: proxy
+              gateway.envoyproxy.io/owning-gateway-namespace: envoy-gateway-system
+              gateway.envoyproxy.io/owning-gateway-name: main
+      ports:
+        - protocol: TCP
+          port: 9419
+        - protocol: TCP
+          port: 9443
