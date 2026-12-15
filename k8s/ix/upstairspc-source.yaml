@@ -1,0 +1,34 @@
+# source on upstairspc as this gateway reaches it: over TLS to its port 9443, through the Service
+# `upstairspc` and the tailnet connector behind it.
+#
+# A Backend, not the Service with a BackendTLSPolicy, because the client certificate belongs to this one
+# destination: Envoy Gateway sets it on a Backend, or else for every backend of the Gateway at once.
+# - clientCertificateRef: the certificate Envoy shows ix (front-door-certificate.yaml).
+# - caCertificateRefs: the one certificate Envoy takes from ix, which ix made with its own key and signed
+#   itself: no CA of anyone's can stand in for it. Its file here is upstairspc-source.crt, a copy of
+#   D:\Programs\ix\source\gateway.crt on upstairspc, which is public.
+# - sni: the name in that certificate, which Envoy checks too.
+# With either reference missing Envoy Gateway answers 500: it never falls back to plain HTTP.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: Backend
+metadata:
+  name: upstairspc-source
+spec:
+  endpoints:
+    - fqdn:
+        hostname: upstairspc.ix.svc.cluster.local
+        port: 9443
+  tls:
+    sni: source.ix.internal
+    caCertificateRefs:
+      - group: ""
+        kind: ConfigMap
+        name: upstairspc-source-certificate
+    clientCertificateRef:
+      group: ""
+      kind: Secret
+      name: front-door
+    minVersion: "1.3"
+    maxVersion: "1.3"
+    alpnProtocols:
+      - http/1.1

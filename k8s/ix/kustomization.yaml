@@ -7,5 +7,15 @@ resources:
   - listenerset.yaml
   - route-source.yaml
   - upstairspc.yaml
+  - upstairspc-source.yaml
   - tailnet-connector.yaml
   - network-policy.yaml
+# The certificate ix shows this gateway. Until upstairspc-source.crt is here the folder doesn't build,
+# so Argo CD keeps what is running rather than route to an ix it can't check.
+configMapGenerator:
+  - name: upstairspc-source-certificate
+    files:
+      - ca.crt=upstairspc-source.crt
+generatorOptions:
+  # The Backend names the ConfigMap, and kustomize doesn't follow names in a Backend.
+  disableNameSuffixHash: true

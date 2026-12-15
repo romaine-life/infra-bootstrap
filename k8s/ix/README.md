@@ -21,6 +21,9 @@ beyond the tailnet connector.
   `release/access.json` as the gateway's `client_ca`. It is read from the certificate's request, so
   that no Secret is read for it:
   `kubectl -n ix get certificaterequests -o jsonpath='{range .items[?(@.spec.issuerRef.name=="front-door-ca")]}{.status.ca}{"\n"}{end}' | tail -1 | base64 -d`
+- `upstairspc-source.yaml`: source's port as Envoy reaches it, showing that certificate and taking only
+  ix's own, `upstairspc-source.crt`: a copy of `D:\Programs\ix\source\gateway.crt` on upstairspc, which
+  is public. ix makes its key there once, and it never leaves the PC.
 - `network-policy.yaml`: only the gateway's Envoy pods may reach the connector.
 
 ExternalDNS makes ix.romaine.life's A record from the route's parent on Gateway `main`
