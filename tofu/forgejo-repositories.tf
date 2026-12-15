@@ -224,10 +224,10 @@ locals {
     "ix/routerfw"                                 = { topics = ["ci-c"], world = true }
     "ix/search"                                   = { topics = ["ci-c"], world = true }
     "ix/sessionnote"                              = { topics = ["ci-c"], world = true }
-    "romaine-life/shell-config"                   = { topics = ["ci-powershell"] }
-    "romaine-life/shell-config-profile-1"         = { topics = ["ci-powershell", "windows-powershell"] }
-    "romaine-life/shell-config-profile-5"         = { topics = ["ci-powershell", "windows-powershell"] }
-    "romaine-life/shell-config-profile-home"      = { topics = ["ci-powershell", "windows-powershell"] }
+    "romaine-life/shell-config"                   = { topics = ["ci-powershell"], archived = true }
+    "romaine-life/shell-config-profile-1"         = { topics = ["ci-powershell", "windows-powershell"], archived = true }
+    "romaine-life/shell-config-profile-5"         = { topics = ["ci-powershell", "windows-powershell"], archived = true }
+    "romaine-life/shell-config-profile-home"      = { topics = ["ci-powershell", "windows-powershell"], archived = true }
     "romaine-life/sign-build"                     = { topics = ["app", "ci-release", "ci-rust", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
     "ix/site-login"                               = { topics = ["ci-c"], world = true }
     "ix/spawn"                                    = { topics = ["ci-c"], world = true }
