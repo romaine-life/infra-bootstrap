@@ -22,29 +22,6 @@ spec:
       kind: ListenerSet
       name: ix
   rules:
-    # The way through the front door's certificate, tried first by whoever asks for it by this header:
-    # git -c http.extraHeader="X-Ix-Try: front-door" ls-remote https://ix.romaine.life/source/ix/platform
-    - matches:
-        - path:
-            type: PathPrefix
-            value: /source
-          headers:
-            - name: X-Ix-Try
-              value: front-door
-      filters:
-        - type: URLRewrite
-          urlRewrite:
-            path:
-              type: ReplacePrefixMatch
-              replacePrefixMatch: /
-      timeouts:
-        request: "0s"
-        backendRequest: "0s"
-      backendRefs:
-        - group: gateway.envoyproxy.io
-          kind: Backend
-          name: upstairspc-source
-          weight: 1
     - matches:
         - path:
             type: PathPrefix
@@ -61,8 +38,7 @@ spec:
         request: "0s"
         backendRequest: "0s"
       backendRefs:
-        - group: ""
-          kind: Service
-          name: upstairspc
-          port: 9419
+        - group: gateway.envoyproxy.io
+          kind: Backend
+          name: upstairspc-source
           weight: 1
