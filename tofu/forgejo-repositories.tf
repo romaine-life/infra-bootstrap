@@ -46,7 +46,7 @@ locals {
     "ix/ripgrep"                                  = { topics = ["ci-c"], world = true }
     "ix/lsd"                                      = { topics = ["ci-c"], world = true }
     "ix/bat"                                      = { topics = ["ci-c"], world = true }
-    "ix/ix"                                       = { topics = ["app", "ci-c", "ci-release", "release-c"], world = true }
+    "ix/ix"                                       = { topics = ["anvil-builds-world", "app", "ci-c", "ci-release", "release-c"], world = true }
     "nelsong6/avatar-pack"                        = { topics = ["applier-avatars.home", "ci-release", "ci-rust", "release-module"] }
     "nelsong6/avatars"                            = { topics = ["ci-cluster-service", "ci-rust", "cluster-image", "rust-test-linux"] }
     "nelsong6/emulation-screensaver"              = { topics = ["ci-docs"] }
@@ -98,7 +98,7 @@ locals {
     "romaine-life/anvil-proof-app"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-test-windows"], world = true }
     "anvil/ammon"                                 = { topics = ["c-release-linux", "c-test-linux", "c-test-windows", "ci-c", "ci-release", "release-artifact-keeper", "release-c"], public = true, world = true }
     "romaine-life/anvil-proof-lib"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
-    "anvil/anvil"                                 = { topics = ["anvil-builds-world", "c-test-windows", "ci-c"], public = true, world = true }
+    "anvil/anvil"                                 = { topics = ["c-test-windows", "ci-c"], public = true, world = true }
     "anvil/converge"                              = { topics = [], world = true }
     "romaine-life/bs-lib"                         = { topics = ["c-test-windows", "ci-c"], public = true }
     "romaine-life/at"                             = { topics = ["app", "ci-powershell", "ci-release", "release-powershell", "windows-powershell"] }
