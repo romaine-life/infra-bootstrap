@@ -27,6 +27,4 @@ spec:
               gateway.envoyproxy.io/owning-gateway-name: main
       ports:
         - protocol: TCP
-          port: 9419
-        - protocol: TCP
           port: 9443

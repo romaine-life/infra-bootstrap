@@ -1,6 +1,6 @@
 # The romaine.life tailnet's policy file (IB-27): its ACLs, tag owners and grants, kept in
 # tailnet-policy.hujson and changed only by pull request. Before this it lived in the admin
-# console alone, and each front-door port (tag:front-door -> tag:pc:9419 for /source, k8s/ix)
+# console alone, and each front-door port (tag:front-door -> tag:pc:9443 for /source, k8s/ix)
 # was added there by hand.
 #
 # tofu signs in to Tailscale with no stored secret, the way forgejo-variables.tf signs in to

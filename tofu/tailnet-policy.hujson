@@ -36,11 +36,11 @@
 			"dst":    ["tag:spirelens-host:22"],
 		},
 		// The AKS front door reaches source on the PCs, and nothing else (ORD-1171): 9443, where source
-		// answers its certificate alone (k8s/ix/front-door-certificate.yaml), and 9419 until that takes over.
+		// answers its certificate alone (k8s/ix/front-door-certificate.yaml).
 		{
 			"action": "accept",
 			"src":    ["tag:front-door"],
-			"dst":    ["tag:pc:9419", "tag:pc:9443"],
+			"dst":    ["tag:pc:9443"],
 		},
 		// The PCs reach auth's home instance on upstairspc (AUT-21): device and user adoption, the
 		// grants mirror and their tokens, at http://upstairspc.taileb0dfc.ts.net:9420. Tagged PCs are no
