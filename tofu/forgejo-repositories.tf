@@ -98,7 +98,7 @@ locals {
     "romaine-life/anvil-proof-app"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-rust", "rust-build-linux-amd64", "rust-test-windows"], world = true }
     "anvil/ammon"                                 = { topics = ["c-release-linux", "c-test-linux", "c-test-windows", "ci-c", "ci-release", "release-artifact-keeper", "release-c"], public = true, world = true }
     "romaine-life/anvil-proof-lib"                = { topics = ["anvil-cargo", "ci-release", "ci-rust", "release-module", "rust-test-windows"], world = true }
-    "anvil/anvil"                                 = { topics = ["c-test-windows", "ci-c"], public = true, world = true }
+    "anvil/anvil"                                 = { topics = ["c-test-windows", "ci-c"], public = true, world = true, archived = true } # retired: moved to ix/ix (join-design J8)
     "anvil/converge"                              = { topics = [], world = true }
     "romaine-life/bs-lib"                         = { topics = ["c-test-windows", "ci-c"], public = true }
     "romaine-life/at"                             = { topics = ["app", "ci-powershell", "ci-release", "release-powershell", "windows-powershell"] }
