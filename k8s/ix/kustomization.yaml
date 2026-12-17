@@ -4,6 +4,8 @@ namespace: ix
 resources:
   - certificate.yaml
   - listenerset.yaml
-  - route-source.yaml
+  # route-source.yaml is left out: nothing from the internet reaches ix until the gateway proves
+  # itself to ix with its certificate and signs people in (kb ix-takes-no-anonymous-calls,
+  # service-placement-aks). It passed strangers through to the one process that holds everything.
   - upstairspc.yaml
   - tailnet-connector.yaml
