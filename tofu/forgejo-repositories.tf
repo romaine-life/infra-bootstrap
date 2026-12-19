@@ -135,6 +135,7 @@ locals {
     "romaine-life/authenticode"                   = { topics = ["ci-release", "ci-rust", "release-module", "rust-test-windows"] }
     "ix/browser-test"                             = { topics = ["ci-c"], world = true }
     "romaine-life/browser-test-driver"            = { topics = ["ci-cluster-service", "ci-rust", "cluster-image", "rust-test-linux"] }
+    "romaine-life/bs-azure"                       = { topics = ["c-test-windows", "ci-c"], public = true }
     "romaine-life/bs-kb"                          = { topics = ["c-test-windows", "ci-c", "ci-release", "release-artifact-keeper", "release-c"], public = true }
     "romaine-life/bs-land"                        = { topics = ["c-test-windows", "ci-c"], public = true }
     "romaine-life/bs-search"                      = { topics = ["c-test-windows", "ci-c", "ci-release", "release-artifact-keeper", "release-c"], public = true }
