@@ -78,6 +78,7 @@ locals {
     "nelsong6/openproject"                        = { topics = ["ci-cluster-service", "ci-tofu", "cluster-image", "service-postgres"] }
     "nelsong6/pcloud-sync"                        = { topics = ["ci-python", "nas"] }
     "nelsong6/phone-helper"                       = { topics = ["ci-release", "release-external"] }
+    "nelsong6/phone-key"                          = { topics = ["nas"] }
     "nelsong6/session-index"                      = { topics = ["ci-cluster-service", "ci-rust", "cluster-image", "rust-test-linux", "service-manticore"] }
     "nelsong6/sf6-nelson-lab"                     = { topics = ["ci-python"] }
     "nelsong6/shows"                              = { topics = ["app", "ci-powershell", "ci-release", "ci-rust", "release-archive", "release-rust", "rust-build-windows-amd64", "rust-test-windows"] }
