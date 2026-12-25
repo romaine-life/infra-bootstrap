@@ -11,6 +11,10 @@
 
 		// The AKS front door's tailnet connector, which forwards ix.romaine.life to upstairspc (ORD-1171, SES-1014).
 		"tag:front-door": ["autogroup:admin"],
+
+		// auth-service's image on its way from the home cluster to AKS (auth-service README, "Releasing by hand", SES-1037).
+		"tag:auth-image-home": ["autogroup:admin"],
+		"tag:auth-image-aks":  ["autogroup:admin"],
 	},
 
 	"acls": [
@@ -40,6 +44,12 @@
 			"action": "accept",
 			"src":    ["tag:front-door"],
 			"dst":    ["tag:pc:9419"],
+		},
+		// The Job on AKS takes auth-service's image from the pod at home that made it, and reaches nothing else (SES-1037).
+		{
+			"action": "accept",
+			"src":    ["tag:auth-image-aks"],
+			"dst":    ["tag:auth-image-home:8080"],
 		},
 		// The PCs reach auth's home instance on upstairspc (AUT-21): device and user adoption, the
 		// grants mirror and their tokens, at http://upstairspc.taileb0dfc.ts.net:9420. Tagged PCs are no
