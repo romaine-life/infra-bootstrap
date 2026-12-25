@@ -1,0 +1,92 @@
+# For one hour of 12-25, then gone again (git log has it): the two public names of forgejo-sync go from the zone. The service is out of the home
+# cluster, and tofu/ has them no more (f9b2b0d), but its apply runs in CI, which is off. forgejo-sync.romaine.life points at forgejo.romaine.life, so
+# whoever at home looks it up gets Forgejo's public address with the answer and keeps it for five minutes, in which git and every download fail.
+#
+# ExternalDNS itself touches only what it made, so its own identity does it here, in its own namespace: the one that may take names out of this zone.
+# Exactly these two, and each only while it points where tofu had it point. The next apply finds them gone and has nothing to destroy.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: forgejo-sync-names-once
+spec:
+  backoffLimit: 2
+  activeDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: forgejo-sync-names-once
+        azure.workload.identity/use: "true"
+    spec:
+      serviceAccountName: external-dns
+      automountServiceAccountToken: false # it asks nothing of the cluster
+      enableServiceLinks: false
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: names
+          image: python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+          env:
+            - {name: ARM, value: "https://management.azure.com"}
+          command:
+            - python3
+            - -I
+            - -c
+            - |
+              import json, os, sys, urllib.error, urllib.parse, urllib.request
+
+              GOES = {
+                  "forgejo-sync": "forgejo.romaine.life",
+                  "_acme-challenge.forgejo-sync": "_acme-challenge.forgejo-sync.romaine.life.home-acme.romaine.life",
+              }
+
+              def ask(method, url, body=None, headers=None):
+                  with urllib.request.urlopen(urllib.request.Request(url, body, headers or {}, method=method), timeout=30) as answer:
+                      text = answer.read()
+                      return json.loads(text) if text else {}
+
+              here = json.load(open("/etc/azure/azure.json"))
+              arm = os.environ["ARM"]
+              signed = ask("POST", os.environ["AZURE_AUTHORITY_HOST"] + os.environ["AZURE_TENANT_ID"] + "/oauth2/v2.0/token", urllib.parse.urlencode({
+                  "grant_type": "client_credentials",
+                  "client_id": os.environ["AZURE_CLIENT_ID"],
+                  "scope": "https://management.azure.com/.default",
+                  "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+                  "client_assertion": open(os.environ["AZURE_FEDERATED_TOKEN_FILE"]).read(),
+              }).encode())
+              auth = {"Authorization": "Bearer " + signed["access_token"]}
+              zone = f"{arm}/subscriptions/{here['subscriptionId']}/resourceGroups/{here['resourceGroup']}/providers/Microsoft.Network/dnsZones/romaine.life/CNAME"
+              for name, target in GOES.items():
+                  url = f"{zone}/{name}?api-version=2018-05-01"
+                  try:
+                      record = ask("GET", url, headers=auth)
+                  except urllib.error.HTTPError as e:
+                      if e.code != 404:
+                          raise
+                      print(name, "isn't there")
+                      continue
+                  points = record["properties"]["CNAMERecord"]["cname"].rstrip(".")
+                  if points != target:
+                      sys.exit(f"{name} points at {points}: it is left as it is")
+                  ask("DELETE", url, headers=auth | {"If-Match": record["etag"]})
+                  print(name, "is gone")
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests: {cpu: 10m, memory: 32Mi}
+            limits: {cpu: 200m, memory: 128Mi}
+          volumeMounts:
+            - {name: azure, mountPath: /etc/azure, readOnly: true}
+      volumes:
+        - name: azure
+          secret:
+            secretName: azure-config-file
+            defaultMode: 0440
