@@ -19,8 +19,9 @@ data "external" "forgejo_job" {
   }
 }
 
+# Forgejo by its own name: the first name leads to ix once ix leads (nelsong6/forgejo, Two names), and this writes Forgejo's own settings.
 provider "forgejo" {
-  host      = "https://forgejo.romaine.life"
+  host      = "https://forgejo.home.romaine.life"
   api_token = data.external.forgejo_job.result.forgejo_jwt
 }
 
