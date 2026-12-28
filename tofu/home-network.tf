@@ -39,6 +39,16 @@ resource "azurerm_dns_cname_record" "home_acme_challenge" {
   record              = "wildcard.${azurerm_dns_zone.home_acme.name}"
 }
 
+# ix's own address (ix.home.romaine.life), the same way, with a certificate for that one name: cert-manager in the home cluster gets it and hands
+# it to ix (nelsong6/home-cluster, k8s/ix-address).
+resource "azurerm_dns_cname_record" "ix_acme_challenge" {
+  name                = "_acme-challenge.ix.home"
+  zone_name           = azurerm_dns_zone.main.name
+  resource_group_name = data.azurerm_resource_group.main.name
+  ttl                 = 300
+  record              = "ix.${azurerm_dns_zone.home_acme.name}"
+}
+
 resource "azuread_application" "nas_acme" {
   display_name = "nas-acme"
   owners       = [data.azuread_client_config.current.object_id]
