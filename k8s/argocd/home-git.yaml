@@ -1,7 +1,7 @@
 # Argo CD's sign-in to our own git at home, git.home.romaine.life, which it reaches through the tailnet (k8s/ix/home-git.yaml): no key is stored. External
 # Secrets signs in to OpenBao as the service account git-read, with a token of this cluster's, which OpenBao checks against this cluster's public keys
 # (nelsong6/openbao, tofu/setup/azure), and gets an hour's token that reads the twelve repos our Applications name, made anew every 10 minutes.
-# With home away nothing here changes: the sites run on, and Argo CD sees no new release until it is back. scripts/argo-source.sh turns them all to
+# With home away nothing here changes: the sites run on, and Argo CD sees no new release until it is back. nelsong6/home-cluster has switch/azure-source.sh, which turns them all to
 # GitHub's copies and back, for when our git is in trouble for longer.
 #
 # The two names inside this cluster: the public DNS has none for them. AKS's CoreDNS reads this ConfigMap, which AKS makes empty and leaves alone; it
