@@ -8,7 +8,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/romaine-life/kill-me.git
+    repoURL: https://git.home.romaine.life/romaine-life/kill-me.git
     targetRevision: main
     path: k8s
   destination:

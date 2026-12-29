@@ -15,7 +15,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/romaine-life/ambience-site.git
+    repoURL: https://git.home.romaine.life/romaine-life/ambience-site.git
     targetRevision: main
     path: chart/ambience
     helm:

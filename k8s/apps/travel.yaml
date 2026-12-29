@@ -8,7 +8,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/romaine-life/travel.git
+    repoURL: https://git.home.romaine.life/romaine-life/travel.git
     targetRevision: main
     path: k8s
   destination:

@@ -8,7 +8,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/romaine-life/dungeon-crawler.git
+    repoURL: https://git.home.romaine.life/romaine-life/dungeon-crawler.git
     targetRevision: main
     path: k8s
   destination:
