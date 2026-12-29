@@ -8,7 +8,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/romaine-life/pokosmari.git
+    repoURL: https://git.home.romaine.life/romaine-life/pokosmari.git
     targetRevision: main
     path: k8s
   destination:
