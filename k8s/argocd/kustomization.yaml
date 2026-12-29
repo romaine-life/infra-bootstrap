@@ -14,3 +14,4 @@ resources:
   - argocd-secretstore.yaml
   - argocd-github-app-externalsecret.yaml
   - argocd-alerts.yaml
+  - home-git.yaml

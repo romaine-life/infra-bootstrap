@@ -1,0 +1,122 @@
+# Argo CD's sign-in to our own git at home, git.home.romaine.life, which it reaches through the tailnet (k8s/ix/home-git.yaml): no key is stored. External
+# Secrets signs in to OpenBao as the service account git-read, with a token of this cluster's, which OpenBao checks against this cluster's public keys
+# (nelsong6/openbao, tofu/setup/azure), and gets an hour's token that reads the twelve repos our Applications name, made anew every 10 minutes.
+# With home away nothing here changes: the sites run on, and Argo CD sees no new release until it is back. scripts/argo-source.sh turns them all to
+# GitHub's copies and back, for when our git is in trouble for longer.
+#
+# The two names inside this cluster: the public DNS has none for them. AKS's CoreDNS reads this ConfigMap, which AKS makes empty and leaves alone; it
+# takes a change by itself.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: coredns-custom
+  namespace: kube-system
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+data:
+  home.override: |
+    rewrite name exact git.home.romaine.life home-git.ix.svc.cluster.local
+    rewrite name exact bao.home.romaine.life home-git.ix.svc.cluster.local
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: git-read
+  namespace: argocd
+automountServiceAccountToken: false
+---
+apiVersion: generators.external-secrets.io/v1alpha1
+kind: VaultDynamicSecret
+metadata:
+  name: git-read
+  namespace: argocd
+spec:
+  method: GET
+  path: identity/oidc/token/git-azure
+  resultType: Data
+  provider:
+    server: https://bao.home.romaine.life
+    auth:
+      jwt:
+        path: azure
+        role: argocd
+        kubernetesServiceAccountToken:
+          serviceAccountRef:
+            name: git-read
+          audiences:
+            - https://bao.home.romaine.life
+          expirationSeconds: 600
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: home-git-repo-creds
+  namespace: argocd
+spec:
+  refreshInterval: 10m
+  target:
+    name: home-git-repo-creds
+    creationPolicy: Owner
+    deletionPolicy: Retain
+    template:
+      metadata:
+        labels:
+          argocd.argoproj.io/secret-type: repo-creds
+      data:
+        type: git
+        url: https://git.home.romaine.life/romaine-life
+        username: azure
+        password: "{{ .token }}"
+  dataFrom:
+    - sourceRef:
+        generatorRef:
+          apiVersion: generators.external-secrets.io/v1alpha1
+          kind: VaultDynamicSecret
+          name: git-read
+---
+# What git-service signs its message about a push with (Gogs's form, which Argo CD reads for any git server).
+apiVersion: external-secrets.io/v1
+kind: SecretStore
+metadata:
+  name: home-openbao
+  namespace: argocd
+spec:
+  provider:
+    vault:
+      server: https://bao.home.romaine.life
+      path: secret
+      version: v2
+      auth:
+        jwt:
+          path: azure
+          role: argocd
+          kubernetesServiceAccountToken:
+            serviceAccountRef:
+              name: git-read
+            audiences:
+              - https://bao.home.romaine.life
+            expirationSeconds: 600
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: argocd-secret-webhook-home
+  namespace: argocd
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    name: home-openbao
+    kind: SecretStore
+  target:
+    name: argocd-secret
+    creationPolicy: Merge
+    deletionPolicy: Retain
+  data:
+    - secretKey: webhook.gogs.secret
+      remoteRef:
+        key: services/argocd-azure
+        property: webhook-secret
+        conversionStrategy: Default
+        decodingStrategy: None
+        metadataPolicy: None
+        nullBytePolicy: Ignore

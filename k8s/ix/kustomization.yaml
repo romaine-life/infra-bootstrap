@@ -8,4 +8,5 @@ resources:
   # itself to ix with its certificate and signs people in (kb ix-takes-no-anonymous-calls,
   # service-placement-aks). It passed strangers through to the one process that holds everything.
   - upstairspc.yaml
+  - home-git.yaml
   - tailnet-connector.yaml
