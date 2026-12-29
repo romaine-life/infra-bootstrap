@@ -37,3 +37,12 @@ Install it on the `romaine-life` organization, all repositories. After
 creation, write the app id, installation id, and private key into the Key Vault
 secrets above, and set the app webhook secret to the value in
 `argocd-github-webhook-secret`.
+
+# Our own git
+
+Since 2026-12-29 every Application of ours reads from git-service at home, https://git.home.romaine.life, through the tailnet, and no longer from GitHub's
+copies: `home-git.yaml` here is the sign-in, `k8s/ix/home-git.yaml` the way. git-service tells Argo CD of each push (Gogs's message, signed with
+`webhook.gogs.secret`), and Argo CD deploys it seconds later; it also looks by itself every five minutes. With home away the sites run on and see no new
+release. nelsong6/home-cluster's `switch/azure-source.sh` turns all of them to GitHub's copies and back.
+
+The GitHub App above is what Argo CD reads those copies with. It stays for that.

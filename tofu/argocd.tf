@@ -87,7 +87,9 @@ resource "kubernetes_manifest" "root_app" {
     spec = {
       project = "default"
       source = {
-        repoURL        = "https://github.com/romaine-life/infra-bootstrap.git"
+        # Our own git, by the tailnet (k8s/argocd/home-git.yaml). A new cluster has no way there yet: nelsong6/home-cluster's switch/azure-source.sh fills
+        # GitHub's copies and turns everything to them, until k8s/ix and k8s/argocd are in.
+        repoURL        = "https://git.home.romaine.life/romaine-life/infra-bootstrap.git"
         targetRevision = "main"
         path           = "k8s/apps"
       }
